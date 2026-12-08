@@ -94,6 +94,7 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
     const titles: Record<string, string> = {
       "/": "",
       [catalogSections.buttonPath]: "Button",
+      [catalogSections.iconButtonPath]: "IconButton",
       [catalogSections.comboBoxPath]: "ComboBox",
       [catalogSections.checkboxPath]: "Checkbox",
       [catalogSections.textFieldPath]: "TextField",

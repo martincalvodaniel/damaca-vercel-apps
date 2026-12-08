@@ -151,7 +151,8 @@
 
 @layer damaca {
   .damaca-text-field,
-  .damaca-combo-box {
+  .damaca-combo-box,
+  .damaca-search-field {
     display: grid;
     min-inline-size: 0;
     gap: var(--damaca-space-1);
@@ -161,7 +162,8 @@
   }
 
   .damaca-text-field label,
-  .damaca-combo-box label {
+  .damaca-combo-box label,
+  .damaca-search-field label {
     font-weight: 650;
   }
 
@@ -322,5 +324,38 @@
   .damaca-checkbox input:focus-visible {
     outline: 2px solid var(--damaca-focus);
     outline-offset: 3px;
+  }
+}
+
+@layer damaca {
+  .damaca-search-control {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .damaca-search-control .damaca-text-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .damaca-search-control .damaca-text-input[data-clearable="true"] {
+    padding-inline-end: 2.75rem;
+  }
+
+  .damaca-search-control .damaca-search-clear {
+    --_background: transparent;
+    --_hover: var(--damaca-subtle);
+    --_active: var(--damaca-subtle);
+    --_border: transparent;
+    --_text: var(--damaca-danger);
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .damaca-search-control .damaca-search-clear:focus-visible {
+    outline-offset: -3px;
   }
 }

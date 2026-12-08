@@ -4,6 +4,7 @@ export const catalogSections = {
   examples: "examples",
   button: "button",
   iconButton: "icon-button",
+  iconButtonPath: "/components/icon-button/",
   checkboxPath: "/components/checkbox/",
   comboBoxPath: "/components/combo-box/",
   buttonPath: "/components/button/",
@@ -21,7 +22,7 @@ export const catalogComponents = [
   },
   {
     title: "IconButton",
-    href: `${catalogSections.buttonPath}#${catalogSections.iconButton}`,
+    href: catalogSections.iconButtonPath,
     category: "actions",
     description: "iconButton",
   },

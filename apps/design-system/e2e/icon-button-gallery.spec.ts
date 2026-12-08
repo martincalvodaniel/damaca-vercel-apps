@@ -26,7 +26,7 @@ const expectedPositions = new Map([
 it("renders exactly the chosen variants in order and previews their pressed state", async ({
   page,
 }) => {
-  await page.goto("/components/button/#icon-button")
+  await page.goto("/components/icon-button/")
   const gallery = page.getByRole("region", { name: "Galería de iconos" })
   const groups = await gallery.getByRole("listitem").evaluateAll((items) =>
     items.map((item) => ({

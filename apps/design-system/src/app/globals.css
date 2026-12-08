@@ -631,7 +631,7 @@ pre {
   gap: var(--damaca-space-2) var(--damaca-space-3);
 }
 
-.component-filters > .damaca-text-field {
+.component-filters > .damaca-search-field {
   flex: 1 1 16rem;
   max-width: 26rem;
 }

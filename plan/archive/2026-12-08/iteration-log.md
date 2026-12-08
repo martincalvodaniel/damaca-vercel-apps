@@ -55,3 +55,11 @@ Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
 - Pasaron Biome, TypeScript y el build Webpack. Se verificaron los tres tamaños del ICO, las dimensiones PNG, los metadatos de la página de acceso y HTTP 200 para cada recurso y el manifiesto.
 - La API de Vercel confirmó la carga y la lectura posterior del avatar de Damaca Secrets. La instalación en un dispositivo real sigue pendiente.
 - El commit queda local porque `int` contiene el commit ajeno sin publicar `44e6431`.
+
+## AGW-28 — Instalación uniforme de webapps
+
+- [Alcance y aceptación](../../iterations.md#agw-28--instalación-uniforme-de-webapps). Inicio en `int`, árbol limpio y base remota `f3830f7`. Capacidad inicial del 89% en 5h y 23% en 7d.
+- Diez manifiestos con los nombres acordados y sufijo de integración. Metadatos de instalación alineados, arte local para los manifiestos nuevos y referencia Git incluida en la clave de caché. La regla se aplica en las dos bases del generador y está documentada en AGENTS.md.
+- Biome, tipos, pruebas de los 10 workspaces con suites y seis pruebas del generador correctos. Las integraciones que requieren MongoDB aislado conservaron sus exclusiones. El primer pase restringido no pudo abrir el puerto local que usa la suite de identidad y pasó al ejecutarla con acceso a ese puerto.
+- Compiladas las diez apps para cada rama y contrastados los 20 manifiestos generados. Se usó Webpack donde Turbopack falló por fuentes o puertos locales. Las rutas de inicio y los identificadores existentes se conservaron.
+- Por HTTP local con el build de `int` se verificaron en las diez apps los manifiestos e iconos públicos y el enlace al manifiesto, `application-name` y título Apple en el HTML. Los procesos que sirven rutas dinámicas recibieron la misma referencia Git que el build. No se realizó una instalación en un dispositivo Android.

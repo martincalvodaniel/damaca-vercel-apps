@@ -105,13 +105,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-27 — Iconos de Damaca Secrets](archive/2026-12-08/iteration-log.md#agw-27--iconos-de-damaca-secrets).
 
-## AGW-28 — Instalación uniforme de webapps
+<a id="agw-28--instalación-uniforme-de-webapps"></a>
 
-- [Alcance y aceptación](iterations.md#agw-28--instalación-uniforme-de-webapps). Inicio en `int`, árbol limpio y base remota `f3830f7`. Capacidad inicial del 89% en 5h y 23% en 7d.
-- Diez manifiestos con los nombres acordados y sufijo de integración. Metadatos de instalación alineados, arte local para los manifiestos nuevos y referencia Git incluida en la clave de caché. La regla se aplica en las dos bases del generador y está documentada en AGENTS.md.
-- Biome, tipos, pruebas de los 10 workspaces con suites y seis pruebas del generador correctos. Las integraciones que requieren MongoDB aislado conservaron sus exclusiones. El primer pase restringido no pudo abrir el puerto local que usa la suite de identidad y pasó al ejecutarla con acceso a ese puerto.
-- Compiladas las diez apps para cada rama y contrastados los 20 manifiestos generados. Se usó Webpack donde Turbopack falló por fuentes o puertos locales. Las rutas de inicio y los identificadores existentes se conservaron.
-- Por HTTP local con el build de `int` se verificaron en las diez apps los manifiestos e iconos públicos y el enlace al manifiesto, `application-name` y título Apple en el HTML. Los procesos que sirven rutas dinámicas recibieron la misma referencia Git que el build. No se realizó una instalación en un dispositivo Android.
+- [AGW-28 — Instalación uniforme de webapps](archive/2026-12-08/iteration-log.md#agw-28--instalación-uniforme-de-webapps).
 
 ## AGW-29 — Actualizar dependencias del monorepo
 
@@ -189,3 +185,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - La barra móvil muestra Componentes, Ejemplos y Fundamentos. El índice busca por nombre o descripción, agrupa las fichas y filtra Acciones o Formularios. Los accesos directos se mantienen en el lateral de escritorio.
 - La suite detectó que un título prerenderizado podía reemplazar el título traducido en una navegación cliente. Un observador de la cabecera vuelve a aplicar el título y la descripción activos.
 - Pasaron Biome, tipos, siete pruebas unitarias, build estático y veinte pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó los tres destinos visibles en móvil y el índice con búsqueda y categorías en ambos tamaños.
+
+## AGW-38 — SearchField reutilizable y ficha de IconButton
+
+- El índice usa SearchField. La × se mantiene visible con texto y toma el color de `--damaca-danger`. Las sugerencias siguen la categoría activa, usan los estilos de ComboBox y abren las fichas al seleccionarlas. Se pueden omitir mediante la API del componente.
+- La ficha de IconButton, su ejemplo y las 72 variantes se sirven en `/components/icon-button/`. El ancla anterior abre la nueva ruta y conserva un enlace directo en Button.
+- Pasaron los tipos de ambas áreas, las 9 pruebas de `@damaca/ui`, la exportación estática y las 28 pruebas de Chromium a 320 px y en escritorio. La comparación visual y de estilos calculados confirmó las mismas dimensiones para las opciones de ambos controles y la ausencia de desplazamiento horizontal.

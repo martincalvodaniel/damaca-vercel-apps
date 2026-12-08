@@ -24,6 +24,8 @@ La sección de IconButton muestra una vista previa de sol y luna con tema local 
 
 La galería de IconButton muestra las 72 variantes seleccionadas de las 52 entradas del inventario, con nombres bilingües y estado pulsado de prueba. Los puntos de uso originales se conservan en la [lista de migración](icon-button-migration.md). [DS-07](iterations.md#ds-07--galería-de-variantes-de-iconbutton).
 
+El índice usa SearchField con sugerencias que abren las fichas. IconButton tiene una ruta propia para el ejemplo y la galería. [AGW-38](../../../plan/iterations.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

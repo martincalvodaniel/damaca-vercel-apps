@@ -353,3 +353,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: etiqueta pulsable, foco visible, estados marcado y desactivado, y ficha con ejemplo copiable en ambos idiomas. En móvil se muestran Componentes, Ejemplos y Fundamentos. El índice enlaza todas las fichas y permite buscar y filtrar por categoría.
 - Validación: Biome, tipos, build y pruebas del paquete y Chromium a 320 px y en escritorio.
 - [Evidencia](iteration-log.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo).
+
+## AGW-38 — SearchField reutilizable y ficha de IconButton
+
+- Estado: `validated`.
+- Objetivo: extraer el buscador del índice y mover IconButton a una ficha independiente.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: controles compartidos, estilos de ComboBox, React y exportación estática. Capacidad inicial el 8 de diciembre de 2026: 25% de 5 h y 78% de 7 d restantes.
+- Aceptación: el botón de limpiar usa el token de peligro y sigue visible con texto aunque se pierda el foco. Las sugerencias se ofrecen opcionalmente, comparten el estilo de ComboBox y permiten abrir una ficha por teclado o puntero. IconButton tiene ruta propia y el enlace anterior conduce a ella.
+- Validación: Biome, tipos, pruebas de `@damaca/ui`, exportación estática y Chromium en escritorio y a 320 px.
+- [Evidencia](iteration-log.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton).

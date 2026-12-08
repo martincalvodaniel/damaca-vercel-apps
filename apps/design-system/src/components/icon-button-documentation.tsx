@@ -8,7 +8,7 @@ import { useCatalogMessages } from "@/config/catalog-locale"
 import { catalogSections } from "@/config/catalog-sections"
 
 export function IconButtonDocumentation() {
-  const { docs, shell } = useCatalogMessages()
+  const { docs, preview, shell } = useCatalogMessages()
   const [dark, setDark] = useState(false)
 
   const toggleTheme = useCallback(() => {
@@ -16,21 +16,29 @@ export function IconButtonDocumentation() {
   }, [])
 
   return (
-    <section className="panel icon-button-docs" id={catalogSections.iconButton}>
-      <div className="panel-title">
-        <h2>IconButton</h2>
+    <div className="component-section">
+      <div className="section-intro">
+        <p className="section-category">{docs.button.category}</p>
+        <h1>IconButton</h1>
         <p>{docs.iconButton}</p>
       </div>
-      <div className="preview" data-damaca-theme={dark ? "dark" : "light"}>
-        <IconButton
-          icon={dark ? "☀︎" : "☾"}
-          label={dark ? shell.light : shell.dark}
-          onClick={toggleTheme}
-          variant="secondary"
-        />
-      </div>
-      <CodeExample
-        code={`"use client"
+      <section
+        className="panel icon-button-docs"
+        id={catalogSections.iconButton}
+      >
+        <div className="panel-title">
+          <h2>{preview.title}</h2>
+        </div>
+        <div className="preview" data-damaca-theme={dark ? "dark" : "light"}>
+          <IconButton
+            icon={dark ? "☀︎" : "☾"}
+            label={dark ? shell.light : shell.dark}
+            onClick={toggleTheme}
+            variant="secondary"
+          />
+        </div>
+        <CodeExample
+          code={`"use client"
 
 import { IconButton } from "@damaca/ui/icon-button"
 import "@damaca/ui/styles.css"
@@ -54,8 +62,9 @@ export function Example() {
     </div>
   )
 }`}
-      />
-      <IconButtonGallery />
-    </section>
+        />
+        <IconButtonGallery />
+      </section>
+    </div>
   )
 }

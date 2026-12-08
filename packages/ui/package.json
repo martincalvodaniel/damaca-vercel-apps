@@ -8,6 +8,7 @@
     "./checkbox": "./src/checkbox.tsx",
     "./combo-box": "./src/combo-box.tsx",
     "./icon-button": "./src/icon-button.tsx",
+    "./search-field": "./src/search-field.tsx",
     "./styles.css": "./src/styles.css",
     "./text-field": "./src/text-field.tsx"
   },

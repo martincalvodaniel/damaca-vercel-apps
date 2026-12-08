@@ -1,9 +1,10 @@
 "use client"
 
 import { Button } from "@damaca/ui/button"
-import { TextField } from "@damaca/ui/text-field"
+import { SearchField } from "@damaca/ui/search-field"
 import Link from "next/link"
-import { type ChangeEvent, type MouseEvent, useCallback, useState } from "react"
+import { useRouter } from "next/navigation"
+import { type MouseEvent, useCallback, useState } from "react"
 import { useCatalogMessages } from "@/config/catalog-locale"
 import { catalogComponents, catalogSections } from "@/config/catalog-sections"
 
@@ -20,6 +21,7 @@ function searchable(value: string) {
 
 export function ComponentIndex() {
   const { home } = useCatalogMessages()
+  const router = useRouter()
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState<CategoryFilter>("all")
   const search = searchable(query.trim())
@@ -34,9 +36,13 @@ export function ComponentIndex() {
     return entries.length ? [{ group, entries }] : []
   })
 
-  const changeQuery = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setQuery(event.currentTarget.value)
-  }, [])
+  const openComponent = useCallback(
+    ({ value }: { value: string }) => {
+      const component = catalogComponents.find(({ href }) => href === value)
+      if (component) router.push(component.href)
+    },
+    [router]
+  )
 
   const selectCategory = useCallback((event: MouseEvent<HTMLButtonElement>) => {
     const next = filters.find(
@@ -52,10 +58,21 @@ export function ComponentIndex() {
         <p>{home.introduction}</p>
       </div>
       <div className="component-filters">
-        <TextField
+        <SearchField
+          clearLabel={home.clearSearch}
           label={home.search}
-          onChange={changeQuery}
-          type="search"
+          onValueChange={setQuery}
+          suggestions={{
+            options: search
+              ? groups.flatMap(({ entries }) =>
+                  entries.map(({ href, title }) => ({
+                    label: title,
+                    value: href,
+                  }))
+                )
+              : [],
+            onSelect: openComponent,
+          }}
           value={query}
         />
         <fieldset className="component-categories">
