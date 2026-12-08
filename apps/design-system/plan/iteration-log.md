@@ -48,3 +48,8 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 [Registro de AGW-36](../../../plan/iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles) recoge las dimensiones medidas y la navegación.
 
 [Registro de AGW-37](../../../plan/iteration-log.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) recoge el Checkbox y la navegación probada en móvil y escritorio.
+
+## DS-06 — Demostración interactiva de IconButton
+
+- El índice lleva a un IconButton visible en la ficha de Button. Su acción cambia el tema de la muestra y el código copiable reproduce la interacción.
+- Biome, comprobación de tipos y exportación estática correctos. Las 22 pruebas de Chromium pasaron a 320 px y en escritorio. La prueba nueva verifica el ancla desde el índice, el teclado, el ámbito del tema y la etiqueta traducida.

@@ -20,6 +20,8 @@ Button, TextField y ComboBox se comparan con las mismas dimensiones en sus ficha
 
 En móvil la barra mantiene tres destinos fijos: Componentes, Ejemplos y Fundamentos. El índice de componentes combina búsqueda y categorías. En escritorio el lateral también enlaza las fichas. Checkbox está documentado y se reutiliza en las vistas previas de Button y TextField. [AGW-37](../../../plan/iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo).
 
+La sección de IconButton muestra una vista previa de sol y luna con tema local y código copiable en ambos idiomas. [DS-06](iterations.md#ds-06--demostración-interactiva-de-iconbutton).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

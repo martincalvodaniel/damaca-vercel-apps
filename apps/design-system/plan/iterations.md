@@ -53,3 +53,13 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 [AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) cubre el enlace y los tokens compartidos de los tres controles.
 
 [AGW-37](../../../plan/iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) cubre el Checkbox compartido y el índice con búsqueda y categorías.
+
+## DS-06 — Demostración interactiva de IconButton
+
+- Estado: `validated`.
+- Objetivo: mostrar un IconButton interactivo en su sección del catálogo.
+- Rutas: `apps/design-system/src/**`, `apps/design-system/e2e/**` y planificación de la app.
+- Dependencias: API pública de `@damaca/ui` y preferencias del catálogo. Capacidad inicial el 8 de diciembre de 2026: 45% de 5 h y 81% de 7 d restantes.
+- Aceptación: el enlace del índice lleva a un botón visible y accionable por teclado. Cambia el tema de la muestra y el nombre accesible se traduce.
+- Validación: Biome, tipos y pruebas de Chromium en escritorio y a 320 px.
+- [Evidencia](iteration-log.md#ds-06--demostración-interactiva-de-iconbutton).
