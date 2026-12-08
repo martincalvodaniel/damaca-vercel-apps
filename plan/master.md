@@ -104,3 +104,5 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-37](iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) añade Checkbox y agrupa la navegación móvil en Componentes, Ejemplos y Fundamentos.
 
 [AGW-38](iterations.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton) incorpora SearchField con sugerencias opcionales y da a IconButton una ficha independiente.
+
+[AGW-39](iterations.md#agw-39--controles-más-compactos) reduce las alturas comunes a 36 y 30 px y compacta el padding.

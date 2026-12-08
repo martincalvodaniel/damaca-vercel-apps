@@ -363,3 +363,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: el botón de limpiar usa el token de peligro y sigue visible con texto aunque se pierda el foco. Las sugerencias se ofrecen opcionalmente, comparten el estilo de ComboBox y permiten abrir una ficha por teclado o puntero. IconButton tiene ruta propia y el enlace anterior conduce a ella.
 - Validación: Biome, tipos, pruebas de `@damaca/ui`, exportación estática y Chromium en escritorio y a 320 px.
 - [Evidencia](iteration-log.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton).
+
+## AGW-39 — Controles más compactos
+
+- Estado: `validated`.
+- Objetivo: reducir la altura y el padding de los controles compartidos y retirar el enlace visible a IconButton de Button.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: tokens compartidos y catálogo. Capacidad inicial: 17% de 5 h y 77% de 7 d restantes.
+- Aceptación: controles de 36 y 30 px según tamaño, con medidas comunes. El enlace anterior por ancla sigue redirigiendo.
+- Validación: Biome, tipos y pruebas de Chromium en ambos tamaños de pantalla.
+- [Evidencia](iteration-log.md#agw-39--controles-más-compactos).

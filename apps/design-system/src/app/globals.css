@@ -99,8 +99,8 @@ body {
 }
 
 .language-toggle {
-  min-block-size: 2.75rem;
-  inline-size: 2.75rem;
+  min-block-size: 2.5rem;
+  inline-size: 2.5rem;
   padding-inline: 0;
 }
 
@@ -583,8 +583,8 @@ pre {
 
 .button-playground .preview,
 .icon-button-docs .preview {
-  min-height: 7rem;
-  padding-block: 0.875rem;
+  min-height: 6rem;
+  padding-block: 0.625rem;
   align-content: center;
   gap: var(--damaca-space-2);
 }

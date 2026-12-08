@@ -63,3 +63,14 @@ Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
 - Biome, tipos, pruebas de los 10 workspaces con suites y seis pruebas del generador correctos. Las integraciones que requieren MongoDB aislado conservaron sus exclusiones. El primer pase restringido no pudo abrir el puerto local que usa la suite de identidad y pasó al ejecutarla con acceso a ese puerto.
 - Compiladas las diez apps para cada rama y contrastados los 20 manifiestos generados. Se usó Webpack donde Turbopack falló por fuentes o puertos locales. Las rutas de inicio y los identificadores existentes se conservaron.
 - Por HTTP local con el build de `int` se verificaron en las diez apps los manifiestos e iconos públicos y el enlace al manifiesto, `application-name` y título Apple en el HTML. Los procesos que sirven rutas dinámicas recibieron la misma referencia Git que el build. No se realizó una instalación en un dispositivo Android.
+
+## AGW-29 — Actualizar dependencias del monorepo
+
+- [Aceptación](../../iterations.md#agw-29--actualizar-dependencias-del-monorepo). Inicio en `int` con cambios locales en el catálogo y lockfile. Capacidad inicial del 66% en 5h y 19% en 7d.
+- La instalación congelada y los tipos de los 12 workspaces pasan. Los mocks de índices de cuatro apps aceptan las opciones opcionales de MongoDB 7.9 sin cambiar las pruebas de comportamiento. Se sincronizó la versión del esquema de Biome.
+- Pasaron las seis pruebas del generador y nueve de las diez suites del monorepo. Web Push 4 entregó una petición cifrada con VAPID a un servidor HTTPS local y conservó el tipo y el código de error para respuestas 404 y 410.
+- La suite de identidad pasa 18 de 18 en la versión base. En el lote actualizado pasan 12 y fallan 6. El mismo fallo se reproduce en una copia aislada al actualizar únicamente Better Auth y su proveedor OAuth a 1.7.23. El primer fallo devuelve la redirección al Hub en lugar de a la app consumidora.
+- El fallo de autenticación impide validar el lote. Quedan por resolver esa incompatibilidad y pasar los builds. Los cambios se conservan localmente.
+
+- Resolución: la actualización exige HTTPS para los callbacks web. Se conserva el flujo HTTP local con una excepción que solo se activa cuando la URL del Hub es HTTP de loopback y el destino también es de loopback. Better Auth sigue exigiendo que el callback esté registrado. La prueba rechaza destinos HTTP externos y rutas de loopback sin registrar.
+- Validación final: instalación congelada, Biome, tipos en los 12 workspaces, 18 pruebas de identidad, 10 suites, 6 pruebas del generador y builds de las diez apps y los paquetes compartidos. Las pruebas que requieren MongoDB aislado conservan sus omisiones. La autenticación se probó con servidores locales.

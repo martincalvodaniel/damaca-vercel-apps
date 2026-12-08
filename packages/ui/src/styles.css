@@ -24,11 +24,11 @@
     --damaca-space-3: 0.75rem;
     --damaca-space-4: 1rem;
     --damaca-radius: 0.5rem;
-    --damaca-control-height: 2.5rem;
-    --damaca-control-height-small: 2.125rem;
-    --damaca-control-padding-block: var(--damaca-space-1);
-    --damaca-control-padding-inline: var(--damaca-space-3);
-    --damaca-control-padding-inline-small: 0.625rem;
+    --damaca-control-height: 2.25rem;
+    --damaca-control-height-small: 1.875rem;
+    --damaca-control-padding-block: 0.125rem;
+    --damaca-control-padding-inline: 0.625rem;
+    --damaca-control-padding-inline-small: 0.5rem;
     --damaca-control-font-size: 1rem;
   }
 
@@ -110,14 +110,14 @@
   }
 
   .damaca-icon-button {
-    min-block-size: 3rem;
-    inline-size: 3rem;
+    min-block-size: 2.75rem;
+    inline-size: 2.75rem;
     padding-inline: 0;
   }
 
   .damaca-icon-button[data-size="small"] {
-    min-block-size: 2.75rem;
-    inline-size: 2.75rem;
+    min-block-size: 2.5rem;
+    inline-size: 2.5rem;
     padding-inline: 0;
   }
 
@@ -338,7 +338,7 @@
   }
 
   .damaca-search-control .damaca-text-input[data-clearable="true"] {
-    padding-inline-end: 2.75rem;
+    padding-inline-end: 2.5rem;
   }
 
   .damaca-search-control .damaca-search-clear {

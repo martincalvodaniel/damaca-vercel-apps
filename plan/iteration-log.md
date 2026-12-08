@@ -109,16 +109,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-28 — Instalación uniforme de webapps](archive/2026-12-08/iteration-log.md#agw-28--instalación-uniforme-de-webapps).
 
-## AGW-29 — Actualizar dependencias del monorepo
+<a id="agw-29--actualizar-dependencias-del-monorepo"></a>
 
-- [Aceptación](iterations.md#agw-29--actualizar-dependencias-del-monorepo). Inicio en `int` con cambios locales en el catálogo y lockfile. Capacidad inicial del 66% en 5h y 19% en 7d.
-- La instalación congelada y los tipos de los 12 workspaces pasan. Los mocks de índices de cuatro apps aceptan las opciones opcionales de MongoDB 7.9 sin cambiar las pruebas de comportamiento. Se sincronizó la versión del esquema de Biome.
-- Pasaron las seis pruebas del generador y nueve de las diez suites del monorepo. Web Push 4 entregó una petición cifrada con VAPID a un servidor HTTPS local y conservó el tipo y el código de error para respuestas 404 y 410.
-- La suite de identidad pasa 18 de 18 en la versión base. En el lote actualizado pasan 12 y fallan 6. El mismo fallo se reproduce en una copia aislada al actualizar únicamente Better Auth y su proveedor OAuth a 1.7.23. El primer fallo devuelve la redirección al Hub en lugar de a la app consumidora.
-- El fallo de autenticación impide validar el lote. Quedan por resolver esa incompatibilidad y pasar los builds. Los cambios se conservan localmente.
-
-- Resolución: la actualización exige HTTPS para los callbacks web. Se conserva el flujo HTTP local con una excepción que solo se activa cuando la URL del Hub es HTTP de loopback y el destino también es de loopback. Better Auth sigue exigiendo que el callback esté registrado. La prueba rechaza destinos HTTP externos y rutas de loopback sin registrar.
-- Validación final: instalación congelada, Biome, tipos en los 12 workspaces, 18 pruebas de identidad, 10 suites, 6 pruebas del generador y builds de las diez apps y los paquetes compartidos. Las pruebas que requieren MongoDB aislado conservan sus omisiones. La autenticación se probó con servidores locales.
+- [AGW-29 — Actualizar dependencias del monorepo](archive/2026-12-08/iteration-log.md#agw-29--actualizar-dependencias-del-monorepo).
 
 ## AGW-30 — Generar los iconos de Damaca Digest
 
@@ -191,3 +184,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - El índice usa SearchField. La × se mantiene visible con texto y toma el color de `--damaca-danger`. Las sugerencias siguen la categoría activa, usan los estilos de ComboBox y abren las fichas al seleccionarlas. Se pueden omitir mediante la API del componente.
 - La ficha de IconButton, su ejemplo y las 72 variantes se sirven en `/components/icon-button/`. El ancla anterior abre la nueva ruta y conserva un enlace directo en Button.
 - Pasaron los tipos de ambas áreas, las 9 pruebas de `@damaca/ui`, la exportación estática y las 28 pruebas de Chromium a 320 px y en escritorio. La comparación visual y de estilos calculados confirmó las mismas dimensiones para las opciones de ambos controles y la ausencia de desplazamiento horizontal.
+
+## AGW-39 — Controles más compactos
+
+- Los tokens comunes pasan de 40 y 34 px a 36 y 30 px, con padding vertical de 2 px. IconButton pasa a 44 y 40 px. Se redujo el espacio de las vistas previas de Button e IconButton.
+- Se retiró el enlace visible en Button. Se conserva la redirección del ancla anterior.
+- Pasaron los tipos, las 9 pruebas de UI y las 28 pruebas de Chromium, incluidas las medidas y la redirección a 320 px y en escritorio.

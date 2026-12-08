@@ -8,9 +8,9 @@ it("sets the button variant and size with compact custom selectors", async ({
   const size = page.getByRole("combobox", { name: "Tamaño" })
   const primary = page.getByRole("button", { name: "Guardar cambios" })
 
-  await expect(primary).toHaveCSS("min-block-size", "40px")
-  await expect(variant).toHaveCSS("min-block-size", "40px")
-  await expect(size).toHaveCSS("min-block-size", "40px")
+  await expect(primary).toHaveCSS("min-block-size", "36px")
+  await expect(variant).toHaveCSS("min-block-size", "36px")
+  await expect(size).toHaveCSS("min-block-size", "36px")
   await expect(variant).toHaveAttribute("aria-expanded", "false")
 
   await variant.press("ArrowDown")
@@ -32,9 +32,9 @@ it("sets the button variant and size with compact custom selectors", async ({
   await size.click()
   await page.getByRole("option", { name: "Pequeño" }).click()
   await expect(size).toHaveText("Pequeño")
-  await expect(dangerous).toHaveCSS("min-block-size", "34px")
-  await expect(variant).toHaveCSS("min-block-size", "34px")
-  await expect(size).toHaveCSS("min-block-size", "34px")
+  await expect(dangerous).toHaveCSS("min-block-size", "30px")
+  await expect(variant).toHaveCSS("min-block-size", "30px")
+  await expect(size).toHaveCSS("min-block-size", "30px")
   await expect(size).toBeFocused()
 
   await size.press("Space")
@@ -89,10 +89,10 @@ it("matches control dimensions across the catalog and opens ComboBox from the in
   const main = page.getByRole("main")
   const measures = await controlMeasurements(button)
   expect(measures).toMatchObject({
-    height: 40,
+    height: 36,
     fontSize: "16px",
     lineHeight: "20px",
-    padding: "4px 12px",
+    padding: "2px 10px",
     margin: "0px",
   })
 
