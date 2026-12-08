@@ -1,0 +1,9 @@
+# Damaca Design System
+
+Catálogo independiente para probar y documentar los componentes React de `@damaca/ui`, con ejemplos ficticios. El primer corte de la [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28) cubre los temas claro y oscuro, los tokens semánticos y `Button`.
+
+El catálogo arranca provisionalmente con Next.js y exportación estática. El paquete expone React y CSS por separado para que el catálogo pueda evolucionar sin cambiar el componente. Storybook, los temas específicos por marca, el alojamiento y la siguiente tanda de componentes quedan abiertos para el drill. La primera iteración no adopta el paquete en ninguna app existente ni en las plantillas.
+
+- [Iteraciones](iterations.md)
+- [Evidencia](iteration-log.md)
+- [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

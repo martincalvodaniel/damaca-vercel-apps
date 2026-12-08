@@ -14,6 +14,7 @@ Monorepo for independent web applications. Applications stay in their own worksp
 | `@damaca/damaca-hub`                | [`apps/damaca-hub`](apps/damaca-hub/)                               |             3005 |
 | `@damaca/damaca-pocs`               | [`apps/damaca-pocs`](apps/damaca-pocs/)                             |             3008 |
 | `@damaca/damaca-secrets`            | [`apps/damaca-secrets`](apps/damaca-secrets/)                       |             3007 |
+| `@damaca/design-system`             | [`apps/design-system`](apps/design-system/)                         |             3010 |
 | `@damaca/ebrias-patanes-del-jurado` | [`apps/ebrias-patanes-del-jurado`](apps/ebrias-patanes-del-jurado/) |             3020 |
 | `@damaca/lbdp`                      | [`apps/lbdp`](apps/lbdp/)                                           |             3006 |
 | `@damaca/pocha-score`               | [`apps/pocha-score`](apps/pocha-score/)                             |             3003 |

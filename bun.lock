@@ -242,6 +242,22 @@
         "typescript": "catalog:",
       },
     },
+    "apps/design-system": {
+      "name": "@damaca/design-system",
+      "version": "0.1.0",
+      "dependencies": {
+        "@damaca/ui": "workspace:*",
+        "next": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+      },
+      "devDependencies": {
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/ebrias-patanes-del-jurado": {
       "name": "@damaca/ebrias-patanes-del-jurado",
       "version": "0.1.0",
@@ -341,6 +357,21 @@
         "next": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
+      },
+    },
+    "packages/ui": {
+      "name": "@damaca/ui",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@types/bun": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "react": "catalog:",
       },
     },
   },
@@ -448,6 +479,8 @@
 
     "@damaca/database-refresh": ["@damaca/database-refresh@workspace:packages/database-refresh"],
 
+    "@damaca/design-system": ["@damaca/design-system@workspace:apps/design-system"],
+
     "@damaca/ebrias-patanes-del-jurado": ["@damaca/ebrias-patanes-del-jurado@workspace:apps/ebrias-patanes-del-jurado"],
 
     "@damaca/identity": ["@damaca/identity@workspace:packages/identity"],
@@ -455,6 +488,8 @@
     "@damaca/lbdp": ["@damaca/lbdp@workspace:apps/lbdp"],
 
     "@damaca/pocha-score": ["@damaca/pocha-score@workspace:apps/pocha-score"],
+
+    "@damaca/ui": ["@damaca/ui@workspace:packages/ui"],
 
     "@emnapi/core": ["@emnapi/core@1.11.2", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.2", "tslib": "^2.4.0" } }, "sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA=="],
 

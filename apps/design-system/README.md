@@ -1,0 +1,41 @@
+# Damaca Design System
+
+Catálogo de los componentes React de `@damaca/ui`. Cada ejemplo importa el componente desde el paquete compartido. El catálogo incluye una vista interactiva de `Button` y una muestra de los tokens semánticos en modo claro y oscuro.
+
+## Desarrollo
+
+Desde la raíz del monorepo:
+
+```sh
+bun install --frozen-lockfile
+bun run dev --filter=@damaca/design-system
+```
+
+El catálogo se sirve en [localhost:3010](http://localhost:3010).
+
+## Build independiente
+
+```sh
+bun run build --filter=@damaca/design-system
+```
+
+Sirve `apps/design-system/out/` en la raíz de un origen estático. El catálogo se instala como `design-system` o `design-system-int` cuando el build recibe `VERCEL_GIT_COMMIT_REF=int`.
+
+## Importar el componente
+
+Carga la hoja del paquete una vez y envuelve el área que usa los tokens con `data-damaca-theme="light"` o `data-damaca-theme="dark"`.
+
+```tsx
+import { Button } from "@damaca/ui/button"
+import "@damaca/ui/styles.css"
+
+export function Example() {
+  return (
+    <div data-damaca-theme="light">
+      <Button type="submit">Save changes</Button>
+    </div>
+  )
+}
+```
+
+Consulta el [plan](plan/master.md) para el alcance del primer corte.

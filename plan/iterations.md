@@ -203,7 +203,7 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Estado: `validated`.
 - Objetivo/rutas: skill vercel-deploy-alias y registros raíz.
 - Aceptación: main siempre Production e int siempre Preview; invocar main autoriza producción y dominios.
-- Validación: revisión de coherencia, Biome staged y diff check. Sin deployment.
+- Validación: revisión de coherencia, Biome staged y diff check. Sin deployment. [Evidencia](iteration-log.md#agw-20--branch-deployment-environments).
 
 ## AGW-21 — Manifiestos de instalación para Billing y Home Management
 
@@ -293,3 +293,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Rutas: autenticación, reglas y pruebas de la plantilla `mongo-google`.
 - Aceptación: las apps generadas inicializan Better Auth de forma diferida, comparten el intento concurrente y lo descartan si falla. Mantener el modo de sesión por cookie del starter y documentar la conexión previa para adaptadores persistentes.
 - Validación: pruebas del generador y de una app recién generada. Comprobar el acceso habitual y la recuperación local al activar un adaptador MongoDB en una copia de prueba.
+
+## AGW-32 — Esqueleto del sistema de diseño
+
+- Estado: `validated`.
+- Objetivo: entregar `@damaca/ui` y un catálogo web independiente con un primer componente real, según la [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28).
+- Rutas: `packages/ui/**`, `apps/design-system/**`, `bun.lock`, inventario y planificación raíz.
+- Dependencias: Bun, Turbo y Next.js del repositorio. Capacidad inicial el 8 de diciembre de 2026 a las 11:21 CET: 99% de 5 h y 99% de 7 d restantes. Corte estimado dentro de ambas reservas.
+- Aceptación: exportar tokens semánticos y `Button` desde el paquete; documentar uso, variantes, tamaños y estado desactivado; ofrecer ejemplos interactivos en ambos temas; exportar el catálogo como sitio estático instalable; conservar el código, estilos, dependencias y despliegues de las apps existentes.
+- Validación: lint incremental, tipos, tests del paquete, builds para `main` e `int`, metadatos e iconos servidos, navegador a 320 px y en escritorio, interacción por teclado, foco y contraste. Revisar lockfile, enlaces y diff.
+- Evidencia: [registro AGW-32](iteration-log.md#agw-32--esqueleto-del-sistema-de-diseño).
