@@ -60,3 +60,7 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 - Los símbolos y las formas SVG coinciden con los del inventario. La marca de ChatGPT se sirve como recurso local adaptado del icono de Damaca Digest. La comparación visual detectó que faltaba el SVG superpuesto de «Copiar y abrir ChatGPT». Se corrigió y la nueva prueba comprueba que se renderiza.
 - Pasaron la comprobación de tipos, el build estático para `int` y las 24 pruebas de Chromium con `bun run --filter @damaca/design-system test:e2e`. Se verificaron los temas claro y oscuro, la ausencia de desplazamiento horizontal y el recurso local de ChatGPT a 320 px y 1440 px.
 - La [lista de migración](icon-button-migration.md) conserva 94 referencias agrupadas por app con el número de la galería. Las rutas y líneas se comprobaron contra el commit original.
+
+## DS-08 — Fichas de Collapsible y CodeBlock
+
+- El menú lateral, el índice y el buscador enlazan ambas fichas. Se verificaron la navegación y los ejemplos a 320 px y 1440 px. Pasaron los tipos y las 28 pruebas de Chromium.

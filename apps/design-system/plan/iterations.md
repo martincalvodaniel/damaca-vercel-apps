@@ -73,3 +73,12 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: conservar los números y el orden visual del inventario y mostrar solo las variantes elegidas. Guardar los puntos de uso originales como lista de migración. Probar cada control mediante interacción local con nombres accesibles en español e inglés.
 - Validación: cotejar el orden y las variantes con el inventario, ejecutar Biome, tipos y pruebas del catálogo a 320 px y en escritorio. Comprobar los enlaces de la lista de migración contra la revisión original.
 - [Evidencia](iteration-log.md#ds-07--galería-de-variantes-de-iconbutton).
+
+## DS-08 — Fichas de Collapsible y CodeBlock
+
+- Estado: `validated`.
+- Objetivo: añadir ambos componentes al menú, al índice y a la búsqueda.
+- Rutas: catálogo y planificación de la app.
+- Aceptación: fichas bilingües con ejemplos funcionales. Capacidad inicial: 10% de 5 h y 75% de 7 d restantes.
+- Validación: Biome, tipos y Chromium.
+- [Evidencia](iteration-log.md#ds-08--fichas-de-collapsible-y-codeblock).

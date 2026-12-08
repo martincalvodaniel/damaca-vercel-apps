@@ -7,6 +7,8 @@ export const catalogSections = {
   iconButtonPath: "/components/icon-button/",
   checkboxPath: "/components/checkbox/",
   comboBoxPath: "/components/combo-box/",
+  collapsiblePath: "/components/collapsible/",
+  codeBlockPath: "/components/code-block/",
   buttonPath: "/components/button/",
   textFieldPath: "/components/text-field/",
   subscriptionPath: "/examples/subscription/",
@@ -14,6 +16,18 @@ export const catalogSections = {
 } as const
 
 export const catalogComponents = [
+  {
+    title: "CodeBlock",
+    href: catalogSections.codeBlockPath,
+    category: "actions",
+    description: "codeBlock",
+  },
+  {
+    title: "Collapsible",
+    href: catalogSections.collapsiblePath,
+    category: "actions",
+    description: "collapsible",
+  },
   {
     title: "Button",
     href: catalogSections.buttonPath,

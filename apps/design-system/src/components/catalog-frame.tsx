@@ -93,14 +93,12 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
   useEffect(() => {
     const titles: Record<string, string> = {
       "/": "",
-      [catalogSections.buttonPath]: "Button",
-      [catalogSections.iconButtonPath]: "IconButton",
-      [catalogSections.comboBoxPath]: "ComboBox",
-      [catalogSections.checkboxPath]: "Checkbox",
-      [catalogSections.textFieldPath]: "TextField",
       [catalogSections.subscriptionPath]: messages.subscription.title,
     }
-    const pageTitle = titles[route] ?? messages.notFound.title
+    const pageTitle =
+      catalogComponents.find(({ href }) => href === route)?.title ??
+      titles[route] ??
+      messages.notFound.title
     const title = pageTitle
       ? `${pageTitle} · Damaca Design System`
       : "Damaca Design System"

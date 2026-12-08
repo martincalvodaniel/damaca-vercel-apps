@@ -26,6 +26,8 @@ La galería de IconButton muestra las 72 variantes seleccionadas de las 52 entra
 
 El índice usa SearchField con sugerencias que abren las fichas. IconButton tiene una ruta propia para el ejemplo y la galería. [AGW-38](../../../plan/iterations.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton).
 
+Collapsible y CodeBlock tienen fichas propias, accesibles desde el menú lateral y el índice. [DS-08](iterations.md#ds-08--fichas-de-collapsible-y-codeblock).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)
