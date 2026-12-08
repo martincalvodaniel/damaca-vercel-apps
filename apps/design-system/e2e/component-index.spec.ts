@@ -10,27 +10,21 @@ it("renders an interactive IconButton at its catalog link", async ({
     .click()
   await expect(page).toHaveURL(/#icon-button$/)
 
-  const section = page.locator("#icon-button")
-  const dark = section.getByRole("button", { name: "Activar tema oscuro" })
+  const preview = page.locator("#icon-button .preview")
+  const dark = preview.getByRole("button", { name: "Activar tema oscuro" })
   await expect(dark).toHaveText("☾")
   await dark.press("Enter")
-  await expect(section.locator(".preview")).toHaveAttribute(
-    "data-damaca-theme",
-    "dark"
-  )
+  await expect(preview).toHaveAttribute("data-damaca-theme", "dark")
   await expect(page.locator("html")).toHaveAttribute(
     "data-damaca-theme",
     "light"
   )
 
   await page.getByRole("button", { name: /Cambiar a inglés/ }).click()
-  const light = section.getByRole("button", { name: "Switch to light theme" })
+  const light = preview.getByRole("button", { name: "Switch to light theme" })
   await expect(light).toHaveText("☀︎")
   await light.click()
-  await expect(section.locator(".preview")).toHaveAttribute(
-    "data-damaca-theme",
-    "light"
-  )
+  await expect(preview).toHaveAttribute("data-damaca-theme", "light")
 })
 
 it("finds components by name and category through the fixed navigation", async ({

@@ -143,6 +143,10 @@ const es = {
     } satisfies Documentation,
     iconButton:
       "Usa IconButton para una acción con un icono reconocible, como el selector de tema. Pasa el icono en icon y el nombre accesible en label.",
+    iconButtonGallery: {
+      title: "Galería de iconos",
+      instructions: "Pulsa un botón para previsualizar su estado activo.",
+    },
   },
   preview: {
     title: "Vista previa",
@@ -331,6 +335,10 @@ const en: typeof es = {
     },
     iconButton:
       "Use IconButton for an action with a recognizable icon, such as the header theme control. Pass the icon in icon and its accessible name in label.",
+    iconButtonGallery: {
+      title: "Icon gallery",
+      instructions: "Press a button to preview its active state.",
+    },
   },
   preview: {
     title: "Preview",

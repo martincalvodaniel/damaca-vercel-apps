@@ -63,3 +63,13 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: el enlace del índice lleva a un botón visible y accionable por teclado. Cambia el tema de la muestra y el nombre accesible se traduce.
 - Validación: Biome, tipos y pruebas de Chromium en escritorio y a 320 px.
 - [Evidencia](iteration-log.md#ds-06--demostración-interactiva-de-iconbutton).
+
+## DS-07 — Galería de variantes de IconButton
+
+- Estado: `validated`.
+- Objetivo: incorporar las variantes elegidas de las 52 entradas del inventario de botones de icono.
+- Rutas: ficha de Button, recursos locales, estilos, pruebas y planificación de `apps/design-system`.
+- Dependencias: inventario anterior, IconButton de `@damaca/ui` y traducciones del catálogo. Capacidad inicial el 8 de diciembre de 2026: 36% de 5 h y 80% de 7 d restantes.
+- Aceptación: conservar los números y el orden visual del inventario y mostrar solo las variantes elegidas. Guardar los puntos de uso originales como lista de migración. Probar cada control mediante interacción local con nombres accesibles en español e inglés.
+- Validación: cotejar el orden y las variantes con el inventario, ejecutar Biome, tipos y pruebas del catálogo a 320 px y en escritorio. Comprobar los enlaces de la lista de migración contra la revisión original.
+- [Evidencia](iteration-log.md#ds-07--galería-de-variantes-de-iconbutton).

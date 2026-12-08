@@ -658,3 +658,94 @@ pre {
 .component-empty {
   color: var(--damaca-muted);
 }
+
+.icon-gallery {
+  padding: 0.875rem;
+  border-top: 1px solid var(--damaca-line);
+}
+
+.icon-gallery h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.icon-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--damaca-space-2);
+  margin: var(--damaca-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-gallery-card {
+  min-width: 0;
+  padding: var(--damaca-space-2);
+  border: 1px solid var(--damaca-line);
+  border-radius: var(--damaca-radius);
+  background: var(--damaca-bg);
+}
+
+.icon-gallery-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--damaca-space-2);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.icon-gallery-number {
+  color: var(--damaca-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-gallery-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--damaca-space-2);
+  min-width: 0;
+  margin: var(--damaca-space-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.icon-gallery-buttons svg,
+.icon-gallery-chatgpt-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-gallery-chatgpt {
+  position: relative;
+  display: grid;
+  place-items: start;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-gallery-chatgpt-mark {
+  background: currentColor;
+  mask: url("/icons/chatgpt-mark.png") center / contain no-repeat;
+}
+
+.icon-gallery-chatgpt-copy {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: 1px;
+  border: 1px solid currentColor;
+  border-radius: 0.1875rem;
+  background: var(--damaca-surface);
+  color: var(--damaca-text);
+}
+
+.icon-gallery-chatgpt-copy svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (max-width: 39rem) {
+  .icon-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}

@@ -53,3 +53,10 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 
 - El índice lleva a un IconButton visible en la ficha de Button. Su acción cambia el tema de la muestra y el código copiable reproduce la interacción.
 - Biome, comprobación de tipos y exportación estática correctos. Las 22 pruebas de Chromium pasaron a 320 px y en escritorio. La prueba nueva verifica el ancla desde el índice, el teclado, el ámbito del tema y la etiqueta traducida.
+
+## DS-07 — Galería de variantes de IconButton
+
+- Se conservaron los números y las posiciones del inventario. La galería muestra 72 variantes en 52 grupos con los iconos elegidos, con nombres accesibles en español e inglés. Al pulsarlas se previsualiza su estado activo.
+- Los símbolos y las formas SVG coinciden con los del inventario. La marca de ChatGPT se sirve como recurso local adaptado del icono de Damaca Digest. La comparación visual detectó que faltaba el SVG superpuesto de «Copiar y abrir ChatGPT». Se corrigió y la nueva prueba comprueba que se renderiza.
+- Pasaron la comprobación de tipos, el build estático para `int` y las 24 pruebas de Chromium con `bun run --filter @damaca/design-system test:e2e`. Se verificaron los temas claro y oscuro, la ausencia de desplazamiento horizontal y el recurso local de ChatGPT a 320 px y 1440 px.
+- La [lista de migración](icon-button-migration.md) conserva 94 referencias agrupadas por app con el número de la galería. Las rutas y líneas se comprobaron contra el commit original.

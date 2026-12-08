@@ -22,6 +22,8 @@ En móvil la barra mantiene tres destinos fijos: Componentes, Ejemplos y Fundame
 
 La sección de IconButton muestra una vista previa de sol y luna con tema local y código copiable en ambos idiomas. [DS-06](iterations.md#ds-06--demostración-interactiva-de-iconbutton).
 
+La galería de IconButton muestra las 72 variantes seleccionadas de las 52 entradas del inventario, con nombres bilingües y estado pulsado de prueba. Los puntos de uso originales se conservan en la [lista de migración](icon-button-migration.md). [DS-07](iterations.md#ds-07--galería-de-variantes-de-iconbutton).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)
