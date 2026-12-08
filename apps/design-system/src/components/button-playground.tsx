@@ -3,6 +3,8 @@
 import { Button, type ButtonSize, type ButtonVariant } from "@damaca/ui/button"
 import { type ChangeEvent, useCallback, useState } from "react"
 
+import { CodeExample } from "@/components/code-example"
+
 const variants = [
   { value: "primary", name: "Primario", action: "Guardar cambios" },
   { value: "secondary", name: "Secundario", action: "Ver detalles" },
@@ -27,11 +29,15 @@ export function ButtonPlayground() {
   const example = `import { Button } from "@damaca/ui/button"
 import "@damaca/ui/styles.css"
 
-<div data-damaca-theme="light">
-  ${openingTag}>
-    ${action}
-  </Button>
-</div>`
+export function Example() {
+  return (
+    <div data-damaca-theme="light">
+      ${openingTag}>
+        ${action}
+      </Button>
+    </div>
+  )
+}`
 
   const activateButton = useCallback(() => {
     setActivationCount((count) => count + 1)
@@ -107,12 +113,7 @@ import "@damaca/ui/styles.css"
           </label>
         </fieldset>
       </div>
-      <details className="example-code">
-        <summary>Ver código</summary>
-        <pre>
-          <code>{example}</code>
-        </pre>
-      </details>
+      <CodeExample code={example} />
     </div>
   )
 }

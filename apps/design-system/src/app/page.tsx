@@ -1,6 +1,4 @@
-import { useId } from "react"
-import { ButtonPlayground } from "@/components/button-playground"
-import { CatalogFrame } from "@/components/catalog-frame"
+import Link from "next/link"
 import { catalogSections } from "@/config/catalog-sections"
 
 const colorTokens = [
@@ -13,81 +11,29 @@ const colorTokens = [
 ] as const
 
 export default function CatalogPage() {
-  const usageId = useId()
-
   return (
-    <CatalogFrame>
-      <section
-        aria-labelledby={catalogSections.button}
-        className="component-section"
-      >
+    <>
+      <section className="component-section">
         <div className="section-intro">
-          <p className="section-category">Componentes / Acciones</p>
-          <h1 id={catalogSections.button}>Button</h1>
+          <h1>Componentes</h1>
           <p>
-            Ejecuta una acción en la pantalla, como guardar cambios o eliminar
-            un elemento.
+            Prueba los componentes React de Damaca Apps y copia sus ejemplos.
           </p>
         </div>
-        <ButtonPlayground />
-        <section aria-labelledby={usageId} className="usage panel">
-          <h2 id={usageId}>Cuándo usarlo</h2>
-          <dl className="usage-grid">
-            <div>
-              <dt>
-                <code>primary</code>
-              </dt>
-              <dd>La acción principal de la pantalla o del formulario.</dd>
-            </div>
-            <div>
-              <dt>
-                <code>secondary</code>
-              </dt>
-              <dd>Acciones complementarias, como ver detalles.</dd>
-            </div>
-            <div>
-              <dt>
-                <code>danger</code>
-              </dt>
-              <dd>Acciones destructivas, como eliminar un elemento.</dd>
-            </div>
-          </dl>
-          <details className="button-api">
-            <summary>API y teclado</summary>
-            <dl className="api-list">
-              <div>
-                <dt>
-                  <code>variant</code>
-                </dt>
-                <dd>
-                  <code>primary</code>, <code>secondary</code> o{" "}
-                  <code>danger</code>. Por defecto, <code>primary</code>.
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <code>size</code>
-                </dt>
-                <dd>
-                  <code>small</code> o <code>medium</code>. Por defecto,{" "}
-                  <code>medium</code>.
-                </dd>
-              </div>
-              <div>
-                <dt>Props nativas</dt>
-                <dd>
-                  Incluye <code>disabled</code>, <code>onClick</code>,{" "}
-                  <code>ref</code> y <code>type</code>. Usa{" "}
-                  <code>type="submit"</code> para enviar un formulario.
-                </dd>
-              </div>
-              <div>
-                <dt>Teclado</dt>
-                <dd>Tab muestra el foco y Enter o Espacio activa el botón.</dd>
-              </div>
-            </dl>
-          </details>
-        </section>
+        <div className="component-links">
+          <Link
+            className="panel"
+            href={catalogSections.buttonPath}
+            id={catalogSections.button}
+          >
+            <strong>Button</strong>
+            <span>Acciones principales, secundarias y destructivas.</span>
+          </Link>
+          <Link className="panel" href={catalogSections.textFieldPath}>
+            <strong>TextField</strong>
+            <span>Campos de texto con etiqueta, ayuda y error.</span>
+          </Link>
+        </div>
       </section>
       <section
         aria-labelledby={catalogSections.foundations}
@@ -125,6 +71,6 @@ export default function CatalogPage() {
           </div>
         </div>
       </section>
-    </CatalogFrame>
+    </>
   )
 }

@@ -13,3 +13,5 @@ El build local con `VERCEL_GIT_COMMIT_REF=main` y el filtro del catálogo comple
 - Git promovió `int` a `main` en `3564e6b230757baad35e6a50b84113ee23d837c7`. El SHA remoto se comprobó antes del despliegue.
 - El primer intento completó la compilación, pero el preset Next.js buscó el manifiesto de rutas en `out/` y Vercel devolvió `NEXT_NO_ROUTES_MANIFEST`. Se cambió el preset del proyecto a Other para servir `out/` como salida estática y se repitió el despliegue del mismo SHA.
 - Vercel confirmó `READY` en Production y la asignación del dominio estable al despliegue `dpl_Evk6m182LrbxrLRUCN5Qd3WANEqW`. Se comprobó HTTP 200 para la portada, el manifiesto, los dos iconos y siete recursos CSS/JS. [Catálogo](https://design-system-one-umber.vercel.app/).
+
+La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--textfield-y-enlaces-del-catálogo) recoge el campo compartido, las fichas enlazables y la copia de ejemplos.

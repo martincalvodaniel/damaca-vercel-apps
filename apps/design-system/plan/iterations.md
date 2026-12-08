@@ -13,3 +13,5 @@ El primer corte se coordina con el paquete compartido en [AGW-32](../../../plan/
 - Aceptación: configuración versionada sin despliegues automáticos por Git, exportación estática válida, producción READY desde el SHA remoto de `main` y dominio estable verificado.
 - Validación: Biome, build filtrado, SHA remoto y comprobación del despliegue y su dominio.
 - [Evidencia](iteration-log.md#ds-02--publicación-manual-en-vercel).
+
+El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33](../../../plan/iterations.md#agw-33--textfield-y-enlaces-del-catálogo).

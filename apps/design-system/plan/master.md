@@ -6,6 +6,8 @@ El catálogo arranca provisionalmente con Next.js y exportación estática. El p
 
 El catálogo se publica mediante despliegues manuales de Vercel en el proyecto independiente `design-system`. [Producción](https://design-system-one-umber.vercel.app/) · [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
 
+El catálogo documenta `Button` y `TextField` en fichas con URL propia, ejemplos interactivos y copia de código. [AGW-33](../../../plan/iterations.md#agw-33--textfield-y-enlaces-del-catálogo).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

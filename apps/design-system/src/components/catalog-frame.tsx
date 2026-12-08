@@ -1,9 +1,18 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { type ReactNode, useCallback, useState } from "react"
 import { catalogSections } from "@/config/catalog-sections"
 
+const destinations = [
+  { href: catalogSections.buttonPath, label: "Button" },
+  { href: catalogSections.textFieldPath, label: "TextField" },
+  { href: `/#${catalogSections.foundations}`, label: "Fundamentos" },
+] as const
+
 export function CatalogFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname().replace(/\/$/, "")
   const [dark, setDark] = useState(false)
 
   const toggleTheme = useCallback(() => {
@@ -17,14 +26,14 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
       </a>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="/">
+          <Link className="brand" href="/">
             <span aria-hidden="true" className="brand-mark">
               D
             </span>
             <span>
               Damaca <span className="brand-subtitle">Design System</span>
             </span>
-          </a>
+          </Link>
           <button
             aria-pressed={dark}
             className="theme-toggle"
@@ -39,8 +48,17 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
       <div className="catalog-layout">
         <nav aria-label="Catálogo" className="catalog-nav">
           <p>Catálogo</p>
-          <a href={`#${catalogSections.button}`}>Button</a>
-          <a href={`#${catalogSections.foundations}`}>Fundamentos</a>
+          {destinations.map(({ href, label }) => (
+            <Link
+              aria-current={
+                pathname === href.replace(/\/$/, "") ? "page" : undefined
+              }
+              href={href}
+              key={href}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
         <main
           className="catalog-content"

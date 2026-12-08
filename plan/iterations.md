@@ -303,3 +303,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: exportar tokens semánticos y `Button` desde el paquete; documentar uso, variantes, tamaños y estado desactivado; ofrecer ejemplos interactivos en ambos temas; exportar el catálogo como sitio estático instalable; conservar el código, estilos, dependencias y despliegues de las apps existentes.
 - Validación: lint incremental, tipos, tests del paquete, builds para `main` e `int`, metadatos e iconos servidos, navegador a 320 px y en escritorio, interacción por teclado, foco y contraste. Revisar lockfile, enlaces y diff.
 - Evidencia: [registro AGW-32](iteration-log.md#agw-32--esqueleto-del-sistema-de-diseño).
+
+## AGW-33 — TextField y enlaces del catálogo
+
+- Estado: `validated`.
+- Objetivo: incorporar `TextField` al paquete compartido y publicar fichas enlazables con código copiable para `Button` y `TextField`.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: API pública del paquete, React, exportación estática de Next.js y Clipboard API. Capacidad inicial el 8 de diciembre de 2026: 80% de 5 h y 96% de 7 d restantes.
+- Aceptación: campo nativo con etiqueta, ayuda, error, foco y desactivación; fichas estáticas con navegación y ejemplos copiables; ruta inicial y metadatos de instalación conservados.
+- Validación: Biome, tipos, pruebas del paquete, build del catálogo y Chrome a 320 px y en escritorio. Comprobar navegación directa, teclado, contraste y portapapeles.
+- [Evidencia](iteration-log.md#agw-33--textfield-y-enlaces-del-catálogo).

@@ -111,3 +111,59 @@
     cursor: not-allowed;
   }
 }
+
+@layer damaca {
+  .damaca-text-field {
+    display: grid;
+    gap: var(--damaca-space-1);
+    color: var(--damaca-text);
+    font: 400 0.875rem / 1.4 var(--damaca-font);
+    overflow-wrap: anywhere;
+  }
+
+  .damaca-text-field label {
+    font-weight: 650;
+  }
+
+  .damaca-text-field p {
+    margin: 0;
+    color: var(--damaca-muted);
+  }
+
+  .damaca-text-field .damaca-text-field-error {
+    color: var(--damaca-danger);
+  }
+
+  .damaca-text-input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: var(--damaca-space-2) var(--damaca-space-3);
+    border: 1px solid var(--damaca-border);
+    border-radius: var(--damaca-radius);
+    background-color: var(--damaca-surface);
+    color: var(--damaca-text);
+    font: 400 1rem / 1.4 var(--damaca-font);
+  }
+
+  .damaca-text-input::placeholder {
+    color: var(--damaca-muted);
+    opacity: 1;
+  }
+
+  .damaca-text-input[aria-invalid]:not([aria-invalid="false"]) {
+    border-color: var(--damaca-danger);
+  }
+
+  .damaca-text-input:focus-visible {
+    outline: 2px solid var(--damaca-focus);
+    outline-offset: 3px;
+  }
+
+  .damaca-text-input:disabled {
+    background-color: var(--damaca-subtle);
+    color: var(--damaca-muted);
+    cursor: not-allowed;
+  }
+}
