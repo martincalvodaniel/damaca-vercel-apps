@@ -113,11 +113,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-29 — Actualizar dependencias del monorepo](archive/2026-12-08/iteration-log.md#agw-29--actualizar-dependencias-del-monorepo).
 
-## AGW-30 — Generar los iconos de Damaca Digest
+<a id="agw-30--generar-los-iconos-de-damaca-digest"></a>
 
-- [Aceptación](iterations.md#agw-30--generar-los-iconos-de-damaca-digest). Inicio en `int`, árbol limpio, base `8571cd0` y capacidad inicial del 68% en 5h y 53% en 7d.
-- El generador raíz produjo ICO 16/32/48, PNG de 192/512, variante maskable opaca y Apple Touch de 180 px desde un SVG de Digest. El PNG de 512 px queda disponible para el avatar de Vercel.
-- Pasaron Biome y tipos. Los builds Webpack de `main` e `int` sirvieron por HTTP los manifiestos, vínculos HTML, favicon, SVG y los PNG con sus dimensiones esperadas. La instalación en Android y la carga del avatar a Vercel no se realizaron.
+- [AGW-30 — Generar los iconos de Damaca Digest](archive/2026-12-08/iteration-log.md#agw-30--generar-los-iconos-de-damaca-digest).
 
 ## AGW-31 — Hacer recuperable la inicialización de la plantilla MongoDB
 
@@ -190,3 +188,8 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - Los tokens comunes pasan de 40 y 34 px a 36 y 30 px, con padding vertical de 2 px. IconButton pasa a 44 y 40 px. Se redujo el espacio de las vistas previas de Button e IconButton.
 - Se retiró el enlace visible en Button. Se conserva la redirección del ancla anterior.
 - Pasaron los tipos, las 9 pruebas de UI y las 28 pruebas de Chromium, incluidas las medidas y la redirección a 320 px y en escritorio.
+
+## AGW-40 — Desplegable y bloque de código
+
+- Collapsible y CodeBlock se exportan desde el paquete compartido. El bloque usa un icono de copia arriba a la derecha y conserva el nombre accesible y la confirmación traducida.
+- Pasaron tipos, las 9 pruebas del paquete y las 28 pruebas de Chromium a 320 px y en escritorio. La prueba de suscripción verifica el teclado y el contenido del portapapeles.

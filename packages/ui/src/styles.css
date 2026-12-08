@@ -359,3 +359,40 @@
     outline-offset: -3px;
   }
 }
+
+@layer damaca {
+  .damaca-code-block {
+    min-inline-size: 0;
+    padding: var(--damaca-space-2);
+    border-radius: var(--damaca-radius);
+    background-color: var(--damaca-bg);
+    color: var(--damaca-text);
+  }
+
+  .damaca-code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--damaca-space-2);
+  }
+
+  .damaca-code-toolbar output {
+    color: var(--damaca-muted);
+    font: 0.8125rem var(--damaca-font);
+  }
+
+  .damaca-code-toolbar .damaca-icon-button {
+    flex-shrink: 0;
+  }
+
+  .damaca-code-block pre {
+    margin: 0;
+    padding: 0 var(--damaca-space-1) var(--damaca-space-1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .damaca-code-block code {
+    font: 0.8125rem / 1.5 var(--damaca-mono);
+  }
+}

@@ -106,3 +106,5 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-38](iterations.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton) incorpora SearchField con sugerencias opcionales y da a IconButton una ficha independiente.
 
 [AGW-39](iterations.md#agw-39--controles-más-compactos) reduce las alturas comunes a 36 y 30 px y compacta el padding.
+
+[AGW-40](iterations.md#agw-40--desplegable-y-bloque-de-código) extrae Collapsible y CodeBlock para los ejemplos copiables.

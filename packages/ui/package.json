@@ -6,6 +6,8 @@
   "exports": {
     "./button": "./src/button.tsx",
     "./checkbox": "./src/checkbox.tsx",
+    "./code-block": "./src/code-block.tsx",
+    "./collapsible": "./src/collapsible.tsx",
     "./combo-box": "./src/combo-box.tsx",
     "./icon-button": "./src/icon-button.tsx",
     "./search-field": "./src/search-field.tsx",

@@ -373,3 +373,12 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: controles de 36 y 30 px según tamaño, con medidas comunes. El enlace anterior por ancla sigue redirigiendo.
 - Validación: Biome, tipos y pruebas de Chromium en ambos tamaños de pantalla.
 - [Evidencia](iteration-log.md#agw-39--controles-más-compactos).
+
+## AGW-40 — Desplegable y bloque de código
+
+- Estado: `validated`.
+- Objetivo: extraer Collapsible y CodeBlock y colocar un icono de copia arriba a la derecha.
+- Rutas: `packages/ui/**`, catálogo y planificación raíz.
+- Dependencias: detalles nativos, IconButton y Clipboard API. Capacidad inicial: 13% de 5 h y 76% de 7 d restantes.
+- Aceptación: ejemplos existentes desplegables, copia por teclado y mensajes traducidos. Validación con Biome, tipos y Chromium.
+- [Evidencia](iteration-log.md#agw-40--desplegable-y-bloque-de-código).

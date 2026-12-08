@@ -302,6 +302,10 @@ h3 {
   border-top: 1px solid var(--damaca-line);
 }
 
+.example-code[open] {
+  padding-bottom: 0.625rem;
+}
+
 summary {
   align-content: center;
   min-height: 2.75rem;
@@ -315,15 +319,6 @@ code,
 pre {
   font-family: var(--damaca-mono);
   font-size: 0.8125rem;
-}
-
-.example-code pre {
-  padding: 0.75rem;
-  margin: 0 0 0.875rem;
-  border-radius: var(--damaca-radius);
-  background: var(--damaca-bg);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .usage {
@@ -530,14 +525,9 @@ pre {
   border-color: var(--damaca-border);
 }
 
-.component-links span,
-.example-actions output {
+.component-links span {
   color: var(--damaca-muted);
   font-size: 0.875rem;
-}
-
-.example-actions > .damaca-button {
-  inline-size: auto;
 }
 
 .component-categories > .damaca-button {
@@ -549,14 +539,6 @@ pre {
 .combo-box-preview > *,
 .button-playground .preview > .damaca-button {
   inline-size: min(100%, 16rem);
-}
-
-.example-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--damaca-space-2);
-  margin-bottom: var(--damaca-space-2);
 }
 
 .subscription-example {
