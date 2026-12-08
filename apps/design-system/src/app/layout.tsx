@@ -1,0 +1,31 @@
+import "@damaca/ui/styles.css"
+import "./globals.css"
+import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
+import { installName } from "@/config/install-name"
+
+// biome-ignore lint/style/useComponentExportOnlyModules: Next.js reads metadata from the layout module.
+export const metadata: Metadata = {
+  title: "Damaca Design System",
+  description: "Catálogo de componentes React de Damaca Apps.",
+  applicationName: installName,
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { title: installName, capable: true },
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
+}
+
+// biome-ignore lint/style/useComponentExportOnlyModules: Next.js reads viewport options from the layout module.
+export const viewport: Viewport = {
+  viewportFit: "cover",
+}
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  )
+}

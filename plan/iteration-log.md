@@ -73,24 +73,17 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-19 — Vercel deployment count skill](archive/2026-11-14/iteration-log.md#agw-19--vercel-deployment-count-skill).
 
-## AGW-20 — Branch deployment environments
+<a id="agw-20--branch-deployment-environments"></a>
 
-- Actualizada la skill: main autoriza Production y sus dominios; int usa Preview. Ajustadas selección, target API y asignación de alias para coherencia.
-- Revisión documental y diff check; Biome staged al cierre. Sin deployment real. Capacidad inicial: 79% de 5h y 29% semanal.
+- [AGW-20 — Branch deployment environments](archive/2026-12-08/iteration-log.md#agw-20--branch-deployment-environments).
 
-## AGW-21 — Manifiestos de instalación para Billing y Home Management
+<a id="agw-21--manifiestos-de-instalación-para-billing-y-home-management"></a>
 
-- Capacidad inicial disponible: 99% de 5 h y 14% de 7 d.
-- Ambos manifiestos usan los PNG existentes, incluida la variante maskable. Inicio y alcance en la raíz, con apertura en modo independiente.
-- Biome en ambos archivos nuevos, comprobación de tipos y 1.212 pruebas superadas. El build normal encontró restricciones de acceso a Google Fonts y de apertura de puertos de Turbopack en este entorno. El build con `-- --webpack` pasó en ambas apps.
-- Verificados el JSON generado en `/manifest.webmanifest`, el enlace en el HTML compilado y las dimensiones reales de los PNG. Pendiente comprobar la instalación en Chrome Android tras desplegar.
+- [AGW-21 — Manifiestos de instalación para Billing y Home Management](archive/2026-12-08/iteration-log.md#agw-21--manifiestos-de-instalación-para-billing-y-home-management).
 
-## AGW-22 — Align Vercel configuration
+<a id="agw-22--align-vercel-configuration"></a>
 
-- [Aceptación](iterations.md#agw-22--align-vercel-configuration). Los once archivos coinciden al normalizar el nombre del paquete. Las dos ramas del comando de instalación se verificaron con un sustituto local de bunx.
-- Biome comprobó explícitamente los once archivos y la prueba actualizada del Hub. Pasaron los tipos, la suite del Hub, las seis pruebas del generador y `git diff --check`.
-- Builds de Hub, Damaca POCs y LBDP completados.
-- La regla geográfica incluye los endpoints OAuth/OIDC del Hub. Las llamadas servidor a servidor clasificadas fuera de España o sin país quedan bloqueadas. Sin verificación de tráfico en Vercel.
+- [AGW-22 — Align Vercel configuration](archive/2026-12-08/iteration-log.md#agw-22--align-vercel-configuration).
 
 ## AGW-23 — Nombres de instalación de Dalis
 
@@ -158,3 +151,13 @@ Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
 - La base `mongo-google` comparte una inicialización diferida de Better Auth y descarta la promesa rechazada. Conserva las sesiones por cookie. Las instrucciones indican cómo esperar al cliente conectado si la app añade su propio adaptador persistente.
 - Pasaron las 6 pruebas del generador, los tipos, 37 pruebas, el build y la prueba HTTP de acceso de una app recién generada. Se ajustó el mock de índices a la firma MongoDB vigente para que pasen los tipos de la app generada.
 - En una copia de prueba de esa app, se activó un adaptador MongoDB persistente usando la secuencia documentada. Con MongoDB detenido, la consulta devolvió 503. Al arrancar la base desechable, tres peticiones devolvieron 200 sin reiniciar Next y sin `MongoTopologyClosedError`.
+
+## AGW-32 — Esqueleto del sistema de diseño
+
+[Aceptación](iterations.md#agw-32--esqueleto-del-sistema-de-diseño) · [Plan del catálogo](../apps/design-system/plan/master.md)
+
+- El catálogo provisional usa la exportación estática de Next.js y consume `@damaca/ui/button` y `@damaca/ui/styles.css`. Documenta las variantes primario, secundario y destructivo, dos tamaños, foco y desactivación. Storybook queda abierto para el drill de la issue.
+- Instalación congelada con la caché local de Bun, Biome en los dos workspaces, tipos del catálogo y del paquete, dos pruebas de Button y seis pruebas del generador superadas. El lockfile añade solo los dos workspaces y sus enlaces.
+- Desarrollo verificado con HTTP 200 en el puerto 3010. Builds estáticos `main` e `int` superados. Verificados por HTTP el manifiesto, sus metadatos HTML, modo `standalone` y PNG de 192×192 y 512×512 de ambos builds. Instalación nativa en Android pendiente.
+- Chrome a 320 px y 1440 px, inspección visual clara y oscura sin desbordamiento horizontal. Verificados salto al contenido, foco visible, activación con Enter y Espacio, selector de variantes y tamaños, desactivación, ejemplo de código y navegación interna. En los pares comprobados, contraste mínimo de texto 5,54:1 claro y 7,15:1 oscuro, y de foco 4,48:1 claro y 8,68:1 oscuro.
+- Alcance de publicación: rama `int`. El alojamiento del catálogo sigue pendiente de decisión.

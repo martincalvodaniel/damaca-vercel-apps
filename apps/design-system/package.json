@@ -1,0 +1,22 @@
+{
+  "name": "@damaca/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "bun run --bun next build --webpack",
+    "dev": "bun run --bun next dev --webpack --port 3010",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@damaca/ui": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}
