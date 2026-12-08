@@ -1,4 +1,4 @@
-import { expect, test as it } from "@playwright/test"
+import { expect, test as it, type Locator } from "@playwright/test"
 
 it("sets the button variant and size with compact custom selectors", async ({
   page,
@@ -9,8 +9,8 @@ it("sets the button variant and size with compact custom selectors", async ({
   const primary = page.getByRole("button", { name: "Guardar cambios" })
 
   await expect(primary).toHaveCSS("min-block-size", "40px")
-  await expect(variant).toHaveCSS("min-block-size", "34px")
-  await expect(size).toHaveCSS("min-block-size", "34px")
+  await expect(variant).toHaveCSS("min-block-size", "40px")
+  await expect(size).toHaveCSS("min-block-size", "40px")
   await expect(variant).toHaveAttribute("aria-expanded", "false")
 
   await variant.press("ArrowDown")
@@ -33,6 +33,8 @@ it("sets the button variant and size with compact custom selectors", async ({
   await page.getByRole("option", { name: "Pequeño" }).click()
   await expect(size).toHaveText("Pequeño")
   await expect(dangerous).toHaveCSS("min-block-size", "34px")
+  await expect(variant).toHaveCSS("min-block-size", "34px")
+  await expect(size).toHaveCSS("min-block-size", "34px")
   await expect(size).toBeFocused()
 
   await size.press("Space")
@@ -50,7 +52,10 @@ it("offers the reusable ComboBox in the catalog", async ({
   page,
 }, testInfo) => {
   await page.goto("/")
-  await page.getByRole("link", { name: /ComboBox/ }).click()
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /ComboBox/ })
+    .click()
   await expect(page.getByRole("heading", { name: "ComboBox" })).toBeVisible()
   await page.getByRole("button", { name: /Cambiar a inglés/ }).click()
   const frequency = page.getByRole("combobox", { name: "Frequency" })
@@ -63,4 +68,43 @@ it("offers the reusable ComboBox in the catalog", async ({
 
   await expect(frequency).toHaveText("Monthly")
   await expect(frequency).toHaveAttribute("aria-expanded", "false")
+})
+
+function controlMeasurements(control: Locator) {
+  return control.evaluate((element) => {
+    const { width, height } = element.getBoundingClientRect()
+    const { fontSize, lineHeight, padding, margin } = getComputedStyle(element)
+
+    return { width, height, fontSize, lineHeight, padding, margin }
+  })
+}
+
+it("matches control dimensions across the catalog and opens ComboBox from navigation", async ({
+  page,
+}) => {
+  await page.goto("/components/button/")
+  const button = page.getByRole("button", { name: "Guardar cambios" })
+  const navigation = page.getByRole("navigation", { name: "Catálogo" })
+  const comboBoxLink = navigation.getByRole("link", { name: "ComboBox" })
+  const measures = await controlMeasurements(button)
+  expect(measures).toMatchObject({
+    height: 40,
+    fontSize: "16px",
+    lineHeight: "20px",
+    padding: "4px 12px",
+    margin: "0px",
+  })
+
+  await navigation.getByRole("link", { name: "TextField" }).click()
+  const input = page.getByRole("textbox", { name: "Correo electrónico" })
+  expect(await controlMeasurements(input)).toEqual(measures)
+
+  await comboBoxLink.click()
+  await expect(page).toHaveURL("/components/combo-box/")
+  await expect(comboBoxLink).toHaveAttribute("aria-current", "page")
+  const combo = page.getByRole("combobox", { name: "Frecuencia" })
+  expect(await controlMeasurements(combo)).toEqual(measures)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    page.viewportSize()?.width
+  )
 })

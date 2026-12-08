@@ -333,3 +333,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: menos altura y separación en Button y en los controles de su vista previa. ComboBox reutilizable, documentado en ambos idiomas y operable por teclado y puntero. Aplicar el tema guardado antes de hidratar, también al abrir la 404.
 - Validación: Biome, tipos, build estático, pruebas de componentes y Playwright en escritorio y a 320 px. Comparar dimensiones y verificar selección, cancelación, foco y desactivación. Comprobar la 404 con los scripts de React bloqueados.
 - [Evidencia](iteration-log.md#agw-35--controles-compactos-y-combobox).
+
+## AGW-36 — Navegación y medidas compartidas de controles
+
+- Estado: `validated`.
+- Objetivo: añadir ComboBox al menú y unificar altura, anchura, padding, margen y tamaño de texto en Button, TextField y ComboBox.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: tokens y controles del paquete, catálogo bilingüe y Playwright. Capacidad inicial el 8 de diciembre de 2026: 75% de 5 h y 86% de 7 d restantes.
+- Aceptación: enlace directo desde la barra móvil y de escritorio; medidas comunes por tamaño y fichas con la misma anchura de ejemplo. Ningún desplazamiento horizontal a 320 px.
+- Validación: Biome, tipos, build estático y pruebas del paquete y del catálogo. Comparar estilos calculados y probar la navegación en Chromium de escritorio y a 320 px.
+- [Evidencia](iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles).

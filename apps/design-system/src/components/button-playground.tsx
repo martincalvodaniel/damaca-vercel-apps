@@ -76,6 +76,7 @@ export function Example() {
           <ComboBox
             label={preview.variant}
             onValueChange={changeVariant}
+            size={size}
             options={variants.map((value) => ({
               value,
               label: preview.variants[value].name,
@@ -85,6 +86,7 @@ export function Example() {
           <ComboBox<ButtonSize>
             label={preview.size}
             onValueChange={setSize}
+            size={size}
             options={[
               { value: "medium", label: preview.medium },
               { value: "small", label: preview.small },

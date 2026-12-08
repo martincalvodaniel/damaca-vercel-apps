@@ -97,12 +97,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-25 — Retirar un workspace y actualizar el inventario](archive/2026-12-08/iteration-log.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
 
-## AGW-26 — Verificar la selección de base MongoDB
+<a id="agw-26--verificar-la-selección-de-base-mongodb"></a>
 
-- [Criterios](iterations.md#agw-26--verificar-la-selección-de-base-mongodb). Inicio a las 11:18 CET del 11 de noviembre de 2026, con 95 % de 5 h y 66 % de 7 d disponibles.
-- Ebrias seleccionaba su valor predeterminado incluso con `MONGODB_DB` configurado. Tras el cambio, se verificaron el override y el valor predeterminado en desarrollo, integración y producción. Better Auth, los repositorios y los scripts usan la misma conexión.
-- Confirmados el override y el valor predeterminado en Billing, Dalis Home, Dalis Tasks, Hub y una app generada con `mongo-google`. Pasó la regresión de Damaca POCs. Las comprobaciones observaron la base seleccionada en el driver con configuración ficticia y sin conexión a MongoDB.
-- Pasaron las seis pruebas del generador, los tipos y el build de Ebrias, Biome y `git diff --check`.
+- [AGW-26 — Verificar la selección de base MongoDB](archive/2026-12-08/iteration-log.md#agw-26--verificar-la-selección-de-base-mongodb).
 
 ## AGW-27 — Iconos de Damaca Secrets
 
@@ -179,3 +176,11 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - `@damaca/ui/combo-box` incorpora un selector cerrado con lista propia, foco y selección separados, búsqueda por escritura y soporte de ratón y toque. El catálogo incluye ficha interactiva y código en español e inglés.
 - Con React bloqueado, la 404 devolvía claro pese a tener oscuro guardado. Un script inline en la cabecera aplica el tema al documento antes de dibujar el contenido. La prueba pasó después para la 404 y la ficha TextField.
 - Pasaron Biome, tipos, cinco pruebas unitarias, build estático y catorce pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó que el menú abierto se mantiene visible dentro del viewport. Chromium expone el nombre, el valor y las opciones en el árbol de accesibilidad.
+
+## AGW-36 — Navegación y medidas compartidas de controles
+
+[Aceptación](iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- ComboBox figura en la barra y su enlace indica la ficha activa. Button, TextField y ComboBox comparten anchura fluida, tokens de altura y padding y las mismas métricas de texto. Las fichas limitan la anchura del control a 16 rem.
+- La prueba comparó los rectángulos y estilos calculados de los tres controles. A 320 px y en escritorio los ejemplos midieron 256 × 40 px con tipografía de 16 px, interlineado de 20 px, padding de 4 × 12 px y margen cero. El tamaño pequeño compartido mantiene 34 px de alto.
+- Pasaron Biome, tipos, seis pruebas del paquete y 16 pruebas de Chromium sobre la exportación estática. Se inspeccionaron las barras de navegación de 320 px y 1440 px y se verificó la ausencia de desplazamiento horizontal.

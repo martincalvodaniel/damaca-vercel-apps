@@ -16,6 +16,8 @@ El catálogo está disponible en español e inglés. El idioma y el tema se guar
 
 La ficha de Button usa los selectores compactos de ComboBox, que también tiene una ficha propia. El tema se aplica antes de dibujar la página, incluida la 404. [AGW-35](../../../plan/iterations.md#agw-35--controles-compactos-y-combobox).
 
+Button, TextField y ComboBox se comparan con las mismas dimensiones en sus fichas. ComboBox está accesible desde la barra. [AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

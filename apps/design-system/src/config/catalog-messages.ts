@@ -86,6 +86,7 @@ const es = {
       ],
       api: [
         ["type", "text (por defecto), email, password, search, tel o url."],
+        ["size", "small o medium. Por defecto, medium."],
         [
           "Props nativas",
           "Admite name, autoComplete, required, disabled, ref y los modos controlado y no controlado.",
@@ -108,6 +109,7 @@ const es = {
       api: [
         ["onValueChange", "Se ejecuta cuando cambia la selección."],
         ["disabled", "Impide abrir el control."],
+        ["size", "small o medium. Por defecto, medium."],
         [
           "Teclado",
           "Explora con las flechas, selecciona con Enter o Espacio y cancela con Escape. Escribe para buscar una opción.",
@@ -246,6 +248,7 @@ const en: typeof es = {
       ],
       api: [
         ["type", "text (default), email, password, search, tel, or url."],
+        ["size", "small or medium. Defaults to medium."],
         [
           "Native props",
           "Supports name, autoComplete, required, disabled, ref, and controlled and uncontrolled modes.",
@@ -268,6 +271,7 @@ const en: typeof es = {
       api: [
         ["onValueChange", "Called when the selected value changes."],
         ["disabled", "Prevents opening the control."],
+        ["size", "small or medium. Defaults to medium."],
         [
           "Keyboard",
           "Use the arrow keys to browse, Enter or Space to select, and Escape to cancel. Type to find an option.",

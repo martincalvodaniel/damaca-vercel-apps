@@ -44,3 +44,5 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 [Registro de AGW-34](../../../plan/iteration-log.md#agw-34--tema-e-idioma-del-catálogo) para la verificación del tema y del selector EN/ES.
 
 [Registro de AGW-35](../../../plan/iteration-log.md#agw-35--controles-compactos-y-combobox) recoge las dimensiones, el teclado y el arranque en modo oscuro.
+
+[Registro de AGW-36](../../../plan/iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles) recoge las dimensiones medidas y la navegación.

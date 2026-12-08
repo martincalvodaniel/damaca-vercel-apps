@@ -49,3 +49,5 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 [AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo) cubre el nuevo botón de tema y la traducción del catálogo.
 
 [AGW-35](../../../plan/iterations.md#agw-35--controles-compactos-y-combobox) cubre los controles compactos, ComboBox y el tema de la 404.
+
+[AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) cubre el enlace y los tokens compartidos de los tres controles.

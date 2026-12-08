@@ -82,6 +82,7 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
   const destinations = [
     { href: catalogSections.buttonPath, label: "Button" },
     { href: catalogSections.textFieldPath, label: "TextField" },
+    { href: catalogSections.comboBoxPath, label: "ComboBox" },
     {
       href: `/#${catalogSections.foundations}`,
       label: messages.shell.foundations,

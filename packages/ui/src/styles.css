@@ -24,6 +24,12 @@
     --damaca-space-3: 0.75rem;
     --damaca-space-4: 1rem;
     --damaca-radius: 0.5rem;
+    --damaca-control-height: 2.5rem;
+    --damaca-control-height-small: 2.125rem;
+    --damaca-control-padding-block: var(--damaca-space-1);
+    --damaca-control-padding-inline: var(--damaca-space-3);
+    --damaca-control-padding-inline-small: 0.625rem;
+    --damaca-control-font-size: 1rem;
   }
 
   [data-damaca-theme="dark"] {
@@ -46,6 +52,28 @@
     --damaca-focus: #9dc1ff;
   }
 
+  .damaca-button,
+  .damaca-text-input {
+    --_control-height: var(--damaca-control-height);
+    --_control-padding-inline: var(--damaca-control-padding-inline);
+
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--_control-height);
+    padding: var(--damaca-control-padding-block) var(--_control-padding-inline);
+    margin: 0;
+    font-family: var(--damaca-font);
+    font-size: var(--damaca-control-font-size);
+    line-height: 1.25;
+  }
+
+  .damaca-button[data-size="small"],
+  .damaca-text-input[data-size="small"] {
+    --_control-height: var(--damaca-control-height-small);
+    --_control-padding-inline: var(--damaca-control-padding-inline-small);
+  }
+
   .damaca-button {
     --_background: var(--damaca-action);
     --_hover: var(--damaca-action-hover);
@@ -57,13 +85,11 @@
     align-items: center;
     justify-content: center;
     gap: var(--damaca-space-2);
-    min-block-size: 2.5rem;
-    padding: var(--damaca-space-1) var(--damaca-space-3);
     border: 1px solid var(--_border);
     border-radius: var(--damaca-radius);
     background-color: var(--_background);
     color: var(--_text);
-    font: 650 0.9375rem / 1.25 var(--damaca-font);
+    font-weight: 650;
     text-align: center;
     cursor: pointer;
   }
@@ -81,12 +107,6 @@
     --_hover: var(--damaca-danger-hover);
     --_active: var(--damaca-danger-active);
     --_text: var(--damaca-on-danger);
-  }
-
-  .damaca-button[data-size="small"] {
-    min-block-size: 2.125rem;
-    padding-inline: 0.625rem;
-    font-size: 0.875rem;
   }
 
   .damaca-icon-button {
@@ -130,15 +150,18 @@
 }
 
 @layer damaca {
-  .damaca-text-field {
+  .damaca-text-field,
+  .damaca-combo-box {
     display: grid;
+    min-inline-size: 0;
     gap: var(--damaca-space-1);
     color: var(--damaca-text);
     font: 400 0.875rem / 1.4 var(--damaca-font);
     overflow-wrap: anywhere;
   }
 
-  .damaca-text-field label {
+  .damaca-text-field label,
+  .damaca-combo-box label {
     font-weight: 650;
   }
 
@@ -152,16 +175,11 @@
   }
 
   .damaca-text-input {
-    box-sizing: border-box;
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 2.75rem;
-    padding: var(--damaca-space-2) var(--damaca-space-3);
     border: 1px solid var(--damaca-border);
     border-radius: var(--damaca-radius);
     background-color: var(--damaca-surface);
     color: var(--damaca-text);
-    font: 400 1rem / 1.4 var(--damaca-font);
+    font-weight: 400;
   }
 
   .damaca-text-input::placeholder {
@@ -188,16 +206,9 @@
 @layer damaca {
   .damaca-combo-box {
     position: relative;
-    display: grid;
-    min-inline-size: 0;
-    gap: 0.1875rem;
-    color: var(--damaca-text);
-    font: 650 0.875rem / 1.25 var(--damaca-font);
   }
 
-  .damaca-combo-trigger[data-size="small"] {
-    box-sizing: border-box;
-    inline-size: 100%;
+  .damaca-combo-trigger {
     justify-content: space-between;
     text-align: start;
   }

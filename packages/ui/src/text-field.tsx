@@ -1,15 +1,17 @@
 import { type ComponentProps, useId } from "react"
+import type { ButtonSize } from "./button"
 
 type TextFieldType = "text" | "email" | "password" | "search" | "tel" | "url"
 
 export type TextFieldProps = Omit<
   ComponentProps<"input">,
-  "children" | "type"
+  "children" | "size" | "type"
 > & {
   label: string
   description?: string
   error?: string
   type?: TextFieldType
+  size?: ButtonSize | number
 }
 
 export function TextField({
@@ -18,6 +20,7 @@ export function TextField({
   error,
   id,
   type = "text",
+  size = "medium",
   className,
   "aria-describedby": describedBy,
   "aria-invalid": invalid,
@@ -41,7 +44,9 @@ export function TextField({
         className={
           className ? `damaca-text-input ${className}` : "damaca-text-input"
         }
+        data-size={typeof size === "string" ? size : "medium"}
         id={inputId}
+        size={typeof size === "number" ? size : undefined}
         type={type}
       />
       {descriptionId ? <p id={descriptionId}>{description}</p> : null}

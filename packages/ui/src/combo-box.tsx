@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { Button } from "./button"
+import { Button, type ButtonSize } from "./button"
 
 export type ComboBoxOption<Value extends string = string> = {
   value: Value
@@ -23,6 +23,7 @@ export type ComboBoxProps<Value extends string> = {
   value: NoInfer<Value>
   onValueChange: (value: Value) => void
   disabled?: boolean
+  size?: ButtonSize
 }
 
 export function ComboBox<Value extends string>({
@@ -31,6 +32,7 @@ export function ComboBox<Value extends string>({
   value,
   onValueChange,
   disabled = false,
+  size = "medium",
 }: ComboBoxProps<Value>) {
   const id = useId()
   const labelId = `${id}-label`
@@ -212,7 +214,7 @@ export function ComboBox<Value extends string>({
         onKeyDown={handleKey}
         ref={trigger}
         role="combobox"
-        size="small"
+        size={size}
         variant="secondary"
       >
         <span>{options[selected]?.label}</span>
