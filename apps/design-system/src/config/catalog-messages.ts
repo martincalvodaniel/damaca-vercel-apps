@@ -25,6 +25,14 @@ const es = {
     button: "Acciones principales, secundarias y destructivas.",
     textField: "Campos de texto con etiqueta, ayuda y error.",
     comboBox: "Selección de una opción en una lista desplegable.",
+    checkbox: "Casilla para activar o desactivar una opción.",
+    iconButton: "Acciones con un icono y nombre accesible.",
+    search: "Buscar componentes",
+    categories: "Categorías",
+    all: "Todas",
+    actions: "Acciones",
+    forms: "Formularios",
+    noResults: "No hay componentes que coincidan con la búsqueda.",
     examples: "Ejemplos",
     subscription: "Prueba un formulario con TextField y Button.",
     foundations:
@@ -97,6 +105,23 @@ const es = {
         ],
       ],
     } satisfies Documentation,
+    checkbox: {
+      category: "Componentes / Formularios",
+      introduction: "Activa o desactiva una opción independiente.",
+      usageTitle: "Cómo usarlo",
+      usage: [
+        ["label", "Texto visible y pulsable asociado a la casilla."],
+        ["checked", "Valor actual cuando el padre controla la selección."],
+        ["disabled", "Impide interactuar con la casilla."],
+      ],
+      api: [
+        [
+          "Props nativas",
+          "Admite defaultChecked, onChange, name, value y required.",
+        ],
+        ["Teclado", "Tab enfoca la casilla. Espacio alterna su estado."],
+      ],
+    } satisfies Documentation,
     comboBox: {
       category: "Componentes / Formularios",
       introduction: "Elige un valor de una lista fija.",
@@ -145,6 +170,7 @@ const es = {
     weekly: "Semanal",
     monthly: "Mensual",
   },
+  checkbox: { label: "Recibir avisos" },
   code: {
     show: "Ver código",
     copy: "Copiar código",
@@ -187,6 +213,14 @@ const en: typeof es = {
     button: "Primary, secondary, and destructive actions.",
     textField: "Text fields with a label, help, and errors.",
     comboBox: "Pick one option from a dropdown list.",
+    checkbox: "A checkbox for turning an option on or off.",
+    iconButton: "Actions with an icon and an accessible name.",
+    search: "Search components",
+    categories: "Categories",
+    all: "All",
+    actions: "Actions",
+    forms: "Forms",
+    noResults: "No components match your search.",
     examples: "Examples",
     subscription: "Try a form with TextField and Button.",
     foundations:
@@ -259,6 +293,23 @@ const en: typeof es = {
         ],
       ],
     },
+    checkbox: {
+      category: "Components / Forms",
+      introduction: "Turn an independent option on or off.",
+      usageTitle: "How to use it",
+      usage: [
+        ["label", "Visible, clickable text associated with the checkbox."],
+        ["checked", "The current value when controlled by the parent."],
+        ["disabled", "Prevents interaction with the checkbox."],
+      ],
+      api: [
+        [
+          "Native props",
+          "Supports defaultChecked, onChange, name, value, and required.",
+        ],
+        ["Keyboard", "Tab focuses the checkbox. Space toggles it."],
+      ],
+    },
     comboBox: {
       category: "Components / Forms",
       introduction: "Choose one value from a fixed list.",
@@ -307,6 +358,7 @@ const en: typeof es = {
     weekly: "Weekly",
     monthly: "Monthly",
   },
+  checkbox: { label: "Receive alerts" },
   code: {
     show: "View code",
     copy: "Copy code",

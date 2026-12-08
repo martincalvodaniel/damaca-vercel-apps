@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { ComponentIndex } from "@/components/component-index"
 import { useCatalogMessages } from "@/config/catalog-locale"
 import { catalogSections } from "@/config/catalog-sections"
 
@@ -17,33 +18,10 @@ export default function CatalogPage() {
   const { home, shell, subscription } = useCatalogMessages()
   return (
     <>
+      <ComponentIndex />
       <section className="component-section">
         <div className="section-intro">
-          <h1>{home.title}</h1>
-          <p>{home.introduction}</p>
-        </div>
-        <div className="component-links">
-          <Link
-            className="panel"
-            href={catalogSections.buttonPath}
-            id={catalogSections.button}
-          >
-            <strong>Button</strong>
-            <span>{home.button}</span>
-          </Link>
-          <Link className="panel" href={catalogSections.textFieldPath}>
-            <strong>TextField</strong>
-            <span>{home.textField}</span>
-          </Link>
-          <Link className="panel" href={catalogSections.comboBoxPath}>
-            <strong>ComboBox</strong>
-            <span>{home.comboBox}</span>
-          </Link>
-        </div>
-      </section>
-      <section className="component-section">
-        <div className="section-intro">
-          <h2>{home.examples}</h2>
+          <h2 id={catalogSections.examples}>{home.examples}</h2>
         </div>
         <div className="component-links">
           <Link className="panel" href={catalogSections.subscriptionPath}>

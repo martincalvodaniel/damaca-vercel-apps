@@ -1,6 +1,7 @@
 "use client"
 
 import { Button, type ButtonSize, type ButtonVariant } from "@damaca/ui/button"
+import { Checkbox } from "@damaca/ui/checkbox"
 import { ComboBox } from "@damaca/ui/combo-box"
 import { type ChangeEvent, useCallback, useState } from "react"
 
@@ -93,14 +94,11 @@ export function Example() {
             ]}
             value={size}
           />
-          <label className="disabled-control">
-            <input
-              checked={disabled}
-              onChange={changeDisabled}
-              type="checkbox"
-            />
-            {preview.disabled}
-          </label>
+          <Checkbox
+            checked={disabled}
+            label={preview.disabled}
+            onChange={changeDisabled}
+          />
         </fieldset>
       </div>
       <CodeExample code={example} />

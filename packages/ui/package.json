@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./button": "./src/button.tsx",
+    "./checkbox": "./src/checkbox.tsx",
     "./combo-box": "./src/combo-box.tsx",
     "./icon-button": "./src/icon-button.tsx",
     "./styles.css": "./src/styles.css",

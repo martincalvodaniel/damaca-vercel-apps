@@ -293,3 +293,34 @@
     }
   }
 }
+
+@layer damaca {
+  .damaca-checkbox {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--damaca-control-height);
+    gap: var(--damaca-space-2);
+    color: var(--damaca-text);
+    font: 600 0.875rem / 1.25 var(--damaca-font);
+    cursor: pointer;
+  }
+
+  .damaca-checkbox[data-disabled="true"] {
+    color: var(--damaca-muted);
+    cursor: not-allowed;
+  }
+
+  .damaca-checkbox input {
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: 0;
+    accent-color: var(--damaca-action);
+    cursor: inherit;
+  }
+
+  .damaca-checkbox input:focus-visible {
+    outline: 2px solid var(--damaca-focus);
+    outline-offset: 3px;
+  }
+}

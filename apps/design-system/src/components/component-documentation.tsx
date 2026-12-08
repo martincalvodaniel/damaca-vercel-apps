@@ -3,9 +3,11 @@
 import { type ReactNode, useId } from "react"
 import { CodeExample } from "@/components/code-example"
 import { useCatalogMessages } from "@/config/catalog-locale"
+import { catalogSections } from "@/config/catalog-sections"
 
 const componentNames = {
   button: "Button",
+  checkbox: "Checkbox",
   comboBox: "ComboBox",
   textField: "TextField",
 }
@@ -54,7 +56,7 @@ export function ComponentDocumentation({
         </details>
       </section>
       {component === "button" ? (
-        <div className="panel icon-button-docs">
+        <div className="panel icon-button-docs" id={catalogSections.iconButton}>
           <div className="panel-title">
             <h2>IconButton</h2>
             <p>{docs.iconButton}</p>

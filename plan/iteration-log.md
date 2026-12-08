@@ -101,13 +101,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-26 — Verificar la selección de base MongoDB](archive/2026-12-08/iteration-log.md#agw-26--verificar-la-selección-de-base-mongodb).
 
-## AGW-27 — Iconos de Damaca Secrets
+<a id="agw-27--iconos-de-damaca-secrets"></a>
 
-- Capacidad inicial de Codex de 59 % en 5 horas y 33 % en 7 días.
-- El generador compartido produce el favicon ICO, los PNG de 192 y 512 px, la variante maskable, el icono de Apple de 180 px y el SVG del Hub. El manifiesto y los recursos de instalación forman parte de la interfaz disponible sin conexión.
-- Pasaron Biome, TypeScript y el build Webpack. Se verificaron los tres tamaños del ICO, las dimensiones PNG, los metadatos de la página de acceso y HTTP 200 para cada recurso y el manifiesto.
-- La API de Vercel confirmó la carga y la lectura posterior del avatar de Damaca Secrets. La instalación en un dispositivo real sigue pendiente.
-- El commit queda local porque `int` contiene el commit ajeno sin publicar `44e6431`.
+- [AGW-27 — Iconos de Damaca Secrets](archive/2026-12-08/iteration-log.md#agw-27--iconos-de-damaca-secrets).
 
 ## AGW-28 — Instalación uniforme de webapps
 
@@ -184,3 +180,12 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - ComboBox figura en la barra y su enlace indica la ficha activa. Button, TextField y ComboBox comparten anchura fluida, tokens de altura y padding y las mismas métricas de texto. Las fichas limitan la anchura del control a 16 rem.
 - La prueba comparó los rectángulos y estilos calculados de los tres controles. A 320 px y en escritorio los ejemplos midieron 256 × 40 px con tipografía de 16 px, interlineado de 20 px, padding de 4 × 12 px y margen cero. El tamaño pequeño compartido mantiene 34 px de alto.
 - Pasaron Biome, tipos, seis pruebas del paquete y 16 pruebas de Chromium sobre la exportación estática. Se inspeccionaron las barras de navegación de 320 px y 1440 px y se verificó la ausencia de desplazamiento horizontal.
+
+## AGW-37 — Checkbox reutilizable e índice del catálogo
+
+[Aceptación](iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- `@damaca/ui/checkbox` envuelve la casilla nativa con su etiqueta y comparte los estilos de foco y desactivación. Button y TextField lo usan en sus vistas previas. La ficha incluye código copiable en español e inglés.
+- La barra móvil muestra Componentes, Ejemplos y Fundamentos. El índice busca por nombre o descripción, agrupa las fichas y filtra Acciones o Formularios. Los accesos directos se mantienen en el lateral de escritorio.
+- La suite detectó que un título prerenderizado podía reemplazar el título traducido en una navegación cliente. Un observador de la cabecera vuelve a aplicar el título y la descripción activos.
+- Pasaron Biome, tipos, siete pruebas unitarias, build estático y veinte pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó los tres destinos visibles en móvil y el índice con búsqueda y categorías en ambos tamaños.

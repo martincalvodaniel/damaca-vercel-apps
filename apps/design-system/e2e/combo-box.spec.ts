@@ -79,13 +79,14 @@ function controlMeasurements(control: Locator) {
   })
 }
 
-it("matches control dimensions across the catalog and opens ComboBox from navigation", async ({
+it("matches control dimensions across the catalog and opens ComboBox from the index", async ({
   page,
 }) => {
   await page.goto("/components/button/")
   const button = page.getByRole("button", { name: "Guardar cambios" })
   const navigation = page.getByRole("navigation", { name: "Catálogo" })
-  const comboBoxLink = navigation.getByRole("link", { name: "ComboBox" })
+  const components = navigation.getByRole("link", { name: "Componentes" })
+  const main = page.getByRole("main")
   const measures = await controlMeasurements(button)
   expect(measures).toMatchObject({
     height: 40,
@@ -95,13 +96,14 @@ it("matches control dimensions across the catalog and opens ComboBox from naviga
     margin: "0px",
   })
 
-  await navigation.getByRole("link", { name: "TextField" }).click()
+  await components.click()
+  await main.getByRole("link", { name: /^TextField / }).click()
   const input = page.getByRole("textbox", { name: "Correo electrónico" })
   expect(await controlMeasurements(input)).toEqual(measures)
 
-  await comboBoxLink.click()
+  await components.click()
+  await main.getByRole("link", { name: /^ComboBox / }).click()
   await expect(page).toHaveURL("/components/combo-box/")
-  await expect(comboBoxLink).toHaveAttribute("aria-current", "page")
   const combo = page.getByRole("combobox", { name: "Frecuencia" })
   expect(await controlMeasurements(combo)).toEqual(measures)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(

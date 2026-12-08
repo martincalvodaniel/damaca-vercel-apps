@@ -343,3 +343,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: enlace directo desde la barra móvil y de escritorio; medidas comunes por tamaño y fichas con la misma anchura de ejemplo. Ningún desplazamiento horizontal a 320 px.
 - Validación: Biome, tipos, build estático y pruebas del paquete y del catálogo. Comparar estilos calculados y probar la navegación en Chromium de escritorio y a 320 px.
 - [Evidencia](iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles).
+
+## AGW-37 — Checkbox reutilizable e índice del catálogo
+
+- Estado: `validated`.
+- Objetivo: extraer Checkbox a la biblioteca y usarlo en los ejemplos de Button y TextField. Adaptar la navegación móvil a un índice con búsqueda y categorías.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: controles nativos, tokens y catálogo bilingüe. Capacidad inicial el 8 de diciembre de 2026: 66% de 5 h y 84% de 7 d restantes.
+- Aceptación: etiqueta pulsable, foco visible, estados marcado y desactivado, y ficha con ejemplo copiable en ambos idiomas. En móvil se muestran Componentes, Ejemplos y Fundamentos. El índice enlaza todas las fichas y permite buscar y filtrar por categoría.
+- Validación: Biome, tipos, build y pruebas del paquete y Chromium a 320 px y en escritorio.
+- [Evidencia](iteration-log.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo).

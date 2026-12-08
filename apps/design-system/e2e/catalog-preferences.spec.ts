@@ -61,7 +61,10 @@ it("translates the catalog, form validation, and copied code", async ({
   await page.getByRole("button", { name: /Cambiar a inglés/ }).click()
   await expect(page.getByRole("heading", { name: "Components" })).toBeVisible()
   await expect(page.getByRole("heading", { name: "Foundations" })).toBeVisible()
-  await page.getByRole("link", { name: "Button", exact: true }).click()
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /^Button / })
+    .click()
   await expect(page.getByRole("button", { name: "Save changes" })).toBeVisible()
   await expect(
     page.getByRole("heading", { name: "When to use it" })

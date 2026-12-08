@@ -46,3 +46,5 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 [Registro de AGW-35](../../../plan/iteration-log.md#agw-35--controles-compactos-y-combobox) recoge las dimensiones, el teclado y el arranque en modo oscuro.
 
 [Registro de AGW-36](../../../plan/iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles) recoge las dimensiones medidas y la navegación.
+
+[Registro de AGW-37](../../../plan/iteration-log.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) recoge el Checkbox y la navegación probada en móvil y escritorio.

@@ -51,3 +51,5 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 [AGW-35](../../../plan/iterations.md#agw-35--controles-compactos-y-combobox) cubre los controles compactos, ComboBox y el tema de la 404.
 
 [AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) cubre el enlace y los tokens compartidos de los tres controles.
+
+[AGW-37](../../../plan/iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) cubre el Checkbox compartido y el índice con búsqueda y categorías.

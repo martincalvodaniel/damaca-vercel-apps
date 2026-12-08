@@ -18,6 +18,8 @@ La ficha de Button usa los selectores compactos de ComboBox, que también tiene 
 
 Button, TextField y ComboBox se comparan con las mismas dimensiones en sus fichas. ComboBox está accesible desde la barra. [AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles).
 
+En móvil la barra mantiene tres destinos fijos: Componentes, Ejemplos y Fundamentos. El índice de componentes combina búsqueda y categorías. En escritorio el lateral también enlaza las fichas. Checkbox está documentado y se reutiliza en las vistas previas de Button y TextField. [AGW-37](../../../plan/iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)
