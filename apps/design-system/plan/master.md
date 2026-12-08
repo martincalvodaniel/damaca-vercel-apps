@@ -10,6 +10,8 @@ El catálogo documenta `Button` y `TextField` en fichas con URL propia, ejemplos
 
 El ejemplo de suscripción combina dos campos de texto y un botón en un flujo de validación y confirmación local. [DS-03](iterations.md#ds-03--formulario-de-suscripción-de-ejemplo). Se puede copiar el TSX completo desde la ficha. [DS-04](iterations.md#ds-04--código-copiable-del-formulario-de-suscripción).
 
+Playwright cubre el formulario de suscripción y la copia del ejemplo en Chromium de escritorio y a 320 px. [DS-05](iterations.md#ds-05--prueba-de-navegador-de-la-suscripción).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

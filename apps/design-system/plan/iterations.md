@@ -35,3 +35,13 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: copiar el código completo con sus imports, tema y validación. Comprobar que se puede montar con el paquete compartido y que el recorrido del catálogo sigue funcionando.
 - Validación: Biome, tipos, build estático y Chrome a 320 px y en escritorio. Comprobar que el portapapeles contiene el ejemplo y que el TSX copiado compila.
 - [Evidencia](iteration-log.md#ds-04--código-copiable-del-formulario-de-suscripción).
+
+## DS-05 — Prueba de navegador de la suscripción
+
+- Estado: `validated`.
+- Objetivo: repetir automáticamente el recorrido de teclado, validación, corrección, confirmación y copia de código.
+- Rutas: pruebas, configuración y documentación de `apps/design-system`, catálogo de dependencias y lockfile raíz.
+- Dependencias: Bun, Playwright y Chromium. Capacidad inicial el 8 de diciembre de 2026: 63% de 5 h y 94% de 7 d restantes.
+- Aceptación: un comando construye y sirve el catálogo estático y ejecuta el recorrido público en escritorio y a 320 px. La prueba comprueba el portapapeles real y es sensible a regresiones de foco y copia.
+- Validación: instalación congelada, Biome, tipos, build y pruebas de navegador. Comprobar la sensibilidad con fallos controlados y restaurar el código original.
+- [Evidencia](iteration-log.md#ds-05--prueba-de-navegador-de-la-suscripción).

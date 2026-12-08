@@ -31,3 +31,12 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 - «Ver código» reutiliza el control de copia del catálogo. La exportación lee el fuente del formulario y añade un punto de entrada con el tema claro. El ejemplo importa la hoja pública y emplea sus tokens para la disposición.
 - Pasaron Biome, la comprobación de tipos y el build estático para `int`.
 - Chrome verificó el recorrido de validación y la copia con Enter en el ejemplo. El contenido del portapapeles coincidió con el código mostrado. La ficha se comprobó a 320 px y 1440 px. El TSX copiado pasó tipos con las declaraciones CSS de Next.js y Bun generó el JavaScript y la hoja de estilos en un directorio aislado.
+
+## DS-05 — Prueba de navegador de la suscripción
+
+[Aceptación](iterations.md#ds-05--prueba-de-navegador-de-la-suscripción).
+
+- Playwright 1.65.2 construye y sirve el catálogo en localhost y ejecuta dos pruebas a 1440 px y 320 px. Comprueba el foco, las descripciones accesibles, la corrección, la confirmación y el contenido del portapapeles de Chromium.
+- Tres paquetes añadidos al lockfile, solo para el runner de navegador del catálogo. Instalación congelada, tipos, Biome, cuatro pruebas del paquete y cuatro de navegador superadas.
+- Una réplica temporal sin el movimiento del foco produjo el fallo esperado en `toBeFocused`. Con una copia incompleta, falló la comparación con el texto mostrado. El código de la app en el checkout quedó intacto.
+- Ejecución bajo demanda con `bun run --filter @damaca/design-system test:e2e`. [Instalación y uso](../README.md#prueba-de-navegador).

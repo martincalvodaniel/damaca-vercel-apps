@@ -5,6 +5,8 @@
   "scripts": {
     "build": "bun run --bun next build --webpack",
     "dev": "bun run --bun next dev --webpack --port 3010",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,6 +16,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

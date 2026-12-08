@@ -39,3 +39,14 @@ export function Example() {
 ```
 
 Consulta el [plan](plan/master.md) para el alcance del primer corte.
+
+## Prueba de navegador
+
+Desde la raíz, instala Chromium una vez y ejecuta la prueba:
+
+```sh
+bun run --filter @damaca/design-system test:e2e:install
+bun run --filter @damaca/design-system test:e2e
+```
+
+Playwright construye y sirve la exportación estática en el puerto 3910. Prueba en Chromium de escritorio y a 320 px el envío con Enter, el foco en el primer error, la corrección y la copia del ejemplo.
