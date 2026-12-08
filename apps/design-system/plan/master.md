@@ -2,7 +2,9 @@
 
 Catálogo independiente para probar y documentar los componentes React de `@damaca/ui`, con ejemplos ficticios. El primer corte de la [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28) cubre los temas claro y oscuro, los tokens semánticos y `Button`.
 
-El catálogo arranca provisionalmente con Next.js y exportación estática. El paquete expone React y CSS por separado para que el catálogo pueda evolucionar sin cambiar el componente. Storybook, los temas específicos por marca, el alojamiento y la siguiente tanda de componentes quedan abiertos para el drill. La primera iteración no adopta el paquete en ninguna app existente ni en las plantillas.
+El catálogo arranca provisionalmente con Next.js y exportación estática. El paquete expone React y CSS por separado para que el catálogo pueda evolucionar sin cambiar el componente. Storybook, los temas específicos por marca y la siguiente tanda de componentes quedan abiertos para el drill. La primera iteración no adopta el paquete en ninguna app existente ni en las plantillas.
+
+El alojamiento se prepara en Vercel como proyecto independiente `design-system` mediante [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
 
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
