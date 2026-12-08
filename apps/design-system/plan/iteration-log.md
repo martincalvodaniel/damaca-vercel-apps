@@ -23,3 +23,11 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 - La portada enlaza a `/examples/subscription/`. El ejemplo utiliza dos campos `TextField` y el botón de envío de `@damaca/ui`. La validación y la confirmación ocurren en el navegador.
 - Pasaron Biome, la comprobación de tipos, las cuatro pruebas del paquete y el build estático para `int`.
 - Chrome verificó el enlace desde la portada, la ruta directa, Enter, el foco en el primer campo inválido, las descripciones asociadas, la corrección del correo y la confirmación sin petición de envío. Inspección visual a 320 px en oscuro y 1440 px en claro.
+
+## DS-04 — Código copiable del formulario de suscripción
+
+[Aceptación](iterations.md#ds-04--código-copiable-del-formulario-de-suscripción).
+
+- «Ver código» reutiliza el control de copia del catálogo. La exportación lee el fuente del formulario y añade un punto de entrada con el tema claro. El ejemplo importa la hoja pública y emplea sus tokens para la disposición.
+- Pasaron Biome, la comprobación de tipos y el build estático para `int`.
+- Chrome verificó el recorrido de validación y la copia con Enter en el ejemplo. El contenido del portapapeles coincidió con el código mostrado. La ficha se comprobó a 320 px y 1440 px. El TSX copiado pasó tipos con las declaraciones CSS de Next.js y Bun generó el JavaScript y la hoja de estilos en un directorio aislado.

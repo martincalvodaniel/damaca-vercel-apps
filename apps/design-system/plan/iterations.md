@@ -25,3 +25,13 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: ejemplo enlazado desde la portada, envío por teclado, errores junto a los campos con foco en el primero inválido y confirmación accesible al corregirlos. La simulación se ejecuta en el navegador.
 - Validación: Biome, tipos, pruebas del paquete, build estático y recorrido en Chrome a 320 px y en escritorio.
 - [Evidencia](iteration-log.md#ds-03--formulario-de-suscripción-de-ejemplo).
+
+## DS-04 — Código copiable del formulario de suscripción
+
+- Estado: `validated`.
+- Objetivo: ofrecer un ejemplo TSX completo y copiable de la suscripción que siga el código ejecutado en el catálogo.
+- Rutas: `apps/design-system/src/**` y planificación de la app.
+- Dependencias: formulario existente, `CodeExample`, API pública de `@damaca/ui` y exportación estática. Capacidad inicial el 8 de diciembre de 2026: 68% de 5 h y 95% de 7 d restantes.
+- Aceptación: copiar el código completo con sus imports, tema y validación. Comprobar que se puede montar con el paquete compartido y que el recorrido del catálogo sigue funcionando.
+- Validación: Biome, tipos, build estático y Chrome a 320 px y en escritorio. Comprobar que el portapapeles contiene el ejemplo y que el TSX copiado compila.
+- [Evidencia](iteration-log.md#ds-04--código-copiable-del-formulario-de-suscripción).

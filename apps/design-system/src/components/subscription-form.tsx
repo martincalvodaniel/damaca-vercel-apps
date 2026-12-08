@@ -1,5 +1,6 @@
 "use client"
 
+import "@damaca/ui/styles.css"
 import { Button } from "@damaca/ui/button"
 import { TextField } from "@damaca/ui/text-field"
 import {
@@ -75,10 +76,15 @@ export function SubscriptionForm() {
 
   return (
     <form
-      className="subscription-form panel"
       method="post"
       noValidate
       onSubmit={submit}
+      style={{
+        display: "grid",
+        gap: "var(--damaca-space-4)",
+        color: "var(--damaca-text)",
+        fontFamily: "var(--damaca-font)",
+      }}
     >
       <TextField
         error={errors.name}
@@ -98,7 +104,15 @@ export function SubscriptionForm() {
         required
         type="email"
       />
-      <div className="subscription-actions">
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: "var(--damaca-space-2) var(--damaca-space-3)",
+          fontSize: "0.875rem",
+        }}
+      >
         <Button type="submit">Suscribirme</Button>
         <output>
           {status === "success"

@@ -557,21 +557,10 @@ pre {
   margin-bottom: var(--damaca-space-2);
 }
 
-.subscription-form {
-  display: grid;
+.subscription-example {
   width: min(100%, 34rem);
-  gap: var(--damaca-space-4);
+}
+
+.subscription-example form {
   padding: clamp(0.875rem, 3vw, 1.5rem);
-}
-
-.subscription-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--damaca-space-2) var(--damaca-space-3);
-}
-
-.subscription-actions output {
-  color: var(--damaca-text);
-  font-size: 0.875rem;
 }
