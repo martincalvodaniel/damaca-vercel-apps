@@ -15,3 +15,13 @@ El primer corte se coordina con el paquete compartido en [AGW-32](../../../plan/
 - [Evidencia](iteration-log.md#ds-02--publicación-manual-en-vercel).
 
 El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33](../../../plan/iterations.md#agw-33--textfield-y-enlaces-del-catálogo).
+
+## DS-03 — Formulario de suscripción de ejemplo
+
+- Estado: `validated`.
+- Objetivo: mostrar la composición de dos `TextField` y un `Button` en una suscripción ficticia.
+- Rutas: `apps/design-system/src/**` y planificación de la app.
+- Dependencias: API pública de `@damaca/ui`, React y exportación estática. Capacidad inicial el 8 de diciembre de 2026: 74% de 5 h y 95% de 7 d restantes.
+- Aceptación: ejemplo enlazado desde la portada, envío por teclado, errores junto a los campos con foco en el primero inválido y confirmación accesible al corregirlos. La simulación se ejecuta en el navegador.
+- Validación: Biome, tipos, pruebas del paquete, build estático y recorrido en Chrome a 320 px y en escritorio.
+- [Evidencia](iteration-log.md#ds-03--formulario-de-suscripción-de-ejemplo).

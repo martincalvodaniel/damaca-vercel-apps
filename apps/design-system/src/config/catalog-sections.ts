@@ -3,5 +3,6 @@ export const catalogSections = {
   button: "button",
   buttonPath: "/components/button/",
   textFieldPath: "/components/text-field/",
+  subscriptionPath: "/examples/subscription/",
   foundations: "foundations",
 } as const

@@ -8,6 +8,8 @@ El catálogo se publica mediante despliegues manuales de Vercel en el proyecto i
 
 El catálogo documenta `Button` y `TextField` en fichas con URL propia, ejemplos interactivos y copia de código. [AGW-33](../../../plan/iterations.md#agw-33--textfield-y-enlaces-del-catálogo).
 
+El ejemplo de suscripción combina dos campos de texto y un botón en un flujo de validación y confirmación local. [DS-03](iterations.md#ds-03--formulario-de-suscripción-de-ejemplo).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

@@ -15,3 +15,11 @@ El build local con `VERCEL_GIT_COMMIT_REF=main` y el filtro del catálogo comple
 - Vercel confirmó `READY` en Production y la asignación del dominio estable al despliegue `dpl_Evk6m182LrbxrLRUCN5Qd3WANEqW`. Se comprobó HTTP 200 para la portada, el manifiesto, los dos iconos y siete recursos CSS/JS. [Catálogo](https://design-system-one-umber.vercel.app/).
 
 La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--textfield-y-enlaces-del-catálogo) recoge el campo compartido, las fichas enlazables y la copia de ejemplos.
+
+## DS-03 — Formulario de suscripción de ejemplo
+
+[Aceptación](iterations.md#ds-03--formulario-de-suscripción-de-ejemplo).
+
+- La portada enlaza a `/examples/subscription/`. El ejemplo utiliza dos campos `TextField` y el botón de envío de `@damaca/ui`. La validación y la confirmación ocurren en el navegador.
+- Pasaron Biome, la comprobación de tipos, las cuatro pruebas del paquete y el build estático para `int`.
+- Chrome verificó el enlace desde la portada, la ruta directa, Enter, el foco en el primer campo inválido, las descripciones asociadas, la corrección del correo y la confirmación sin petición de envío. Inspección visual a 320 px en oscuro y 1440 px en claro.

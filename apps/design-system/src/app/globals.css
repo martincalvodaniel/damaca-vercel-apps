@@ -556,3 +556,22 @@ pre {
   gap: var(--damaca-space-2);
   margin-bottom: var(--damaca-space-2);
 }
+
+.subscription-form {
+  display: grid;
+  width: min(100%, 34rem);
+  gap: var(--damaca-space-4);
+  padding: clamp(0.875rem, 3vw, 1.5rem);
+}
+
+.subscription-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--damaca-space-2) var(--damaca-space-3);
+}
+
+.subscription-actions output {
+  color: var(--damaca-text);
+  font-size: 0.875rem;
+}

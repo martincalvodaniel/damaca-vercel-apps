@@ -35,6 +35,17 @@ export default function CatalogPage() {
           </Link>
         </div>
       </section>
+      <section className="component-section">
+        <div className="section-intro">
+          <h2>Ejemplos</h2>
+        </div>
+        <div className="component-links">
+          <Link className="panel" href={catalogSections.subscriptionPath}>
+            <strong>Suscripción a avisos</strong>
+            <span>Prueba un formulario con TextField y Button.</span>
+          </Link>
+        </div>
+      </section>
       <section
         aria-labelledby={catalogSections.foundations}
         className="foundations"
