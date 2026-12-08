@@ -85,19 +85,13 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-22 — Align Vercel configuration](archive/2026-12-08/iteration-log.md#agw-22--align-vercel-configuration).
 
-## AGW-23 — Nombres de instalación de Dalis
+<a id="agw-23--nombres-de-instalación-de-dalis"></a>
 
-- Inicio: 2026-11-08, rama `int` limpia, 94 % de 5 h y 98 % de 7 d restantes. [Aceptación](iterations.md#agw-23--nombres-de-instalación-de-dalis).
-- Ambos manifiestos y títulos de Apple usan el nombre configurado por rama. Turbo separa la caché por referencia Git en cada app.
-- Verificados ambos manifiestos con `int`, `main` y valor vacío. La compilación webpack de `int` produjo los dos manifiestos y títulos Apple esperados. El primer intento local falló al descargar Geist y Geist Mono; la compilación con acceso a red pasó.
-- Biome y tipos correctos. Home Management: 187 pruebas correctas. Tasks: 1392 correctas y 225 omitidas por su configuración de pruebas. Cero fallos. Sin instalación en dispositivo ni despliegue.
+- [AGW-23 — Nombres de instalación de Dalis](archive/2026-12-08/iteration-log.md#agw-23--nombres-de-instalación-de-dalis).
 
-## AGW-24 — Diseño compacto en móvil
+<a id="agw-24--diseño-compacto-en-móvil"></a>
 
-Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
-
-- Biome, tipos y build de Ebrias correctos.
-- En Chrome a 320 × 568, 390 × 844 y 1440 × 900, el título, el botón y el dibujo completo se ven sin desplazamiento horizontal ni vertical para alcanzarlos.
+- [AGW-24 — Diseño compacto en móvil](archive/2026-12-08/iteration-log.md#agw-24--diseño-compacto-en-móvil).
 
 ## AGW-25 — Retirar un workspace y actualizar el inventario
 
@@ -161,3 +155,20 @@ Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
 - Desarrollo verificado con HTTP 200 en el puerto 3010. Builds estáticos `main` e `int` superados. Verificados por HTTP el manifiesto, sus metadatos HTML, modo `standalone` y PNG de 192×192 y 512×512 de ambos builds. Instalación nativa en Android pendiente.
 - Chrome a 320 px y 1440 px, inspección visual clara y oscura sin desbordamiento horizontal. Verificados salto al contenido, foco visible, activación con Enter y Espacio, selector de variantes y tamaños, desactivación, ejemplo de código y navegación interna. En los pares comprobados, contraste mínimo de texto 5,54:1 claro y 7,15:1 oscuro, y de foco 4,48:1 claro y 8,68:1 oscuro.
 - Alcance de publicación: rama `int`. El alojamiento del catálogo sigue pendiente de decisión.
+
+## AGW-33 — TextField y enlaces del catálogo
+
+[Aceptación](iterations.md#agw-33--textfield-y-enlaces-del-catálogo) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- El paquete exporta `@damaca/ui/text-field`. El campo acepta props nativas para texto de una línea, conserva IDs y descripciones externas y enlaza su etiqueta, ayuda y error.
+- Las fichas se exportan en `/components/button/` y `/components/text-field/`. Ambas muestran el código del ejemplo interactivo y ofrecen copia con confirmación accesible.
+- Pasaron Biome, tipos de ambos workspaces, cuatro pruebas del paquete y build estático para `int`. El manifiesto de instalación y sus dos iconos se sirvieron correctamente.
+- Chrome a 320 px y 1440 px verificó acceso directo a ambas rutas, navegación interna, cambio de tema, escritura, foco por teclado, estado inválido, desactivación y copia real de ambos ejemplos. El contraste mínimo de los pares de texto comprobados fue 5,92:1 en claro y 10,02:1 en oscuro.
+
+## AGW-34 — Tema e idioma del catálogo
+
+[Aceptación](iterations.md#agw-34--tema-e-idioma-del-catálogo) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- El tema usa `@damaca/ui/icon-button` con un nombre accesible y un icono de sol o luna. EN/ES alterna un diccionario cliente español/inglés y actualiza el idioma del documento. Ambos controles guardan su preferencia local. La traducción conserva la ruta, los valores editados y el estado del ejemplo.
+- Cubiertos portada, navegación, fichas, ejemplos, mensajes del formulario y de copia, título y página de error. El HTML estático inicial sigue en español y las preferencias se aplican al iniciar el cliente.
+- Pasaron instalación congelada, Biome, tipos, cinco pruebas unitarias y ocho de Chromium a 320 px y 1440 px sobre la exportación estática. Se comprobaron visualmente las dos configuraciones de la cabecera y se verificó la página de error en ambos idiomas y el manifiesto de instalación de `int`.

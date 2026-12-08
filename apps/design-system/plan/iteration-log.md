@@ -9,3 +9,36 @@ El [registro transversal de AGW-32](../../../plan/iteration-log.md#agw-32--esque
 [Aceptación](iterations.md#ds-02--publicación-manual-en-vercel). El catálogo se configura con raíz en su workspace y exportación estática. Se versiona `git.deploymentEnabled: false` para aplicar la política de despliegue manual del monorepo.
 
 El build local con `VERCEL_GIT_COMMIT_REF=main` y el filtro del catálogo completó la exportación. El manifiesto de salida declaró el nombre `design-system` y el modo `standalone`.
+
+- Git promovió `int` a `main` en `3564e6b230757baad35e6a50b84113ee23d837c7`. El SHA remoto se comprobó antes del despliegue.
+- El primer intento completó la compilación, pero el preset Next.js buscó el manifiesto de rutas en `out/` y Vercel devolvió `NEXT_NO_ROUTES_MANIFEST`. Se cambió el preset del proyecto a Other para servir `out/` como salida estática y se repitió el despliegue del mismo SHA.
+- Vercel confirmó `READY` en Production y la asignación del dominio estable al despliegue `dpl_Evk6m182LrbxrLRUCN5Qd3WANEqW`. Se comprobó HTTP 200 para la portada, el manifiesto, los dos iconos y siete recursos CSS/JS. [Catálogo](https://design-system-one-umber.vercel.app/).
+
+La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--textfield-y-enlaces-del-catálogo) recoge el campo compartido, las fichas enlazables y la copia de ejemplos.
+
+## DS-03 — Formulario de suscripción de ejemplo
+
+[Aceptación](iterations.md#ds-03--formulario-de-suscripción-de-ejemplo).
+
+- La portada enlaza a `/examples/subscription/`. El ejemplo utiliza dos campos `TextField` y el botón de envío de `@damaca/ui`. La validación y la confirmación ocurren en el navegador.
+- Pasaron Biome, la comprobación de tipos, las cuatro pruebas del paquete y el build estático para `int`.
+- Chrome verificó el enlace desde la portada, la ruta directa, Enter, el foco en el primer campo inválido, las descripciones asociadas, la corrección del correo y la confirmación sin petición de envío. Inspección visual a 320 px en oscuro y 1440 px en claro.
+
+## DS-04 — Código copiable del formulario de suscripción
+
+[Aceptación](iterations.md#ds-04--código-copiable-del-formulario-de-suscripción).
+
+- «Ver código» reutiliza el control de copia del catálogo. La exportación lee el fuente del formulario y añade un punto de entrada con el tema claro. El ejemplo importa la hoja pública y emplea sus tokens para la disposición.
+- Pasaron Biome, la comprobación de tipos y el build estático para `int`.
+- Chrome verificó el recorrido de validación y la copia con Enter en el ejemplo. El contenido del portapapeles coincidió con el código mostrado. La ficha se comprobó a 320 px y 1440 px. El TSX copiado pasó tipos con las declaraciones CSS de Next.js y Bun generó el JavaScript y la hoja de estilos en un directorio aislado.
+
+## DS-05 — Prueba de navegador de la suscripción
+
+[Aceptación](iterations.md#ds-05--prueba-de-navegador-de-la-suscripción).
+
+- Playwright 1.65.2 construye y sirve el catálogo en localhost y ejecuta dos pruebas a 1440 px y 320 px. Comprueba el foco, las descripciones accesibles, la corrección, la confirmación y el contenido del portapapeles de Chromium.
+- Tres paquetes añadidos al lockfile, solo para el runner de navegador del catálogo. Instalación congelada, tipos, Biome, cuatro pruebas del paquete y cuatro de navegador superadas.
+- Una réplica temporal sin el movimiento del foco produjo el fallo esperado en `toBeFocused`. Con una copia incompleta, falló la comparación con el texto mostrado. El código de la app en el checkout quedó intacto.
+- Ejecución bajo demanda con `bun run --filter @damaca/design-system test:e2e`. [Instalación y uso](../README.md#prueba-de-navegador).
+
+[Registro de AGW-34](../../../plan/iteration-log.md#agw-34--tema-e-idioma-del-catálogo) para la verificación del tema y del selector EN/ES.

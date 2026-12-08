@@ -1,130 +1,86 @@
-import { useId } from "react"
-import { ButtonPlayground } from "@/components/button-playground"
-import { CatalogFrame } from "@/components/catalog-frame"
+"use client"
+
+import Link from "next/link"
+import { useCatalogMessages } from "@/config/catalog-locale"
 import { catalogSections } from "@/config/catalog-sections"
 
 const colorTokens = [
-  ["bg", "Fondo"],
-  ["surface", "Superficie"],
-  ["text", "Texto"],
-  ["action", "Acción"],
-  ["danger", "Peligro"],
-  ["focus", "Foco"],
+  "bg",
+  "surface",
+  "text",
+  "action",
+  "danger",
+  "focus",
 ] as const
 
 export default function CatalogPage() {
-  const usageId = useId()
-
+  const { home, shell, subscription } = useCatalogMessages()
   return (
-    <CatalogFrame>
-      <section
-        aria-labelledby={catalogSections.button}
-        className="component-section"
-      >
+    <>
+      <section className="component-section">
         <div className="section-intro">
-          <p className="section-category">Componentes / Acciones</p>
-          <h1 id={catalogSections.button}>Button</h1>
-          <p>
-            Ejecuta una acción en la pantalla, como guardar cambios o eliminar
-            un elemento.
-          </p>
+          <h1>{home.title}</h1>
+          <p>{home.introduction}</p>
         </div>
-        <ButtonPlayground />
-        <section aria-labelledby={usageId} className="usage panel">
-          <h2 id={usageId}>Cuándo usarlo</h2>
-          <dl className="usage-grid">
-            <div>
-              <dt>
-                <code>primary</code>
-              </dt>
-              <dd>La acción principal de la pantalla o del formulario.</dd>
-            </div>
-            <div>
-              <dt>
-                <code>secondary</code>
-              </dt>
-              <dd>Acciones complementarias, como ver detalles.</dd>
-            </div>
-            <div>
-              <dt>
-                <code>danger</code>
-              </dt>
-              <dd>Acciones destructivas, como eliminar un elemento.</dd>
-            </div>
-          </dl>
-          <details className="button-api">
-            <summary>API y teclado</summary>
-            <dl className="api-list">
-              <div>
-                <dt>
-                  <code>variant</code>
-                </dt>
-                <dd>
-                  <code>primary</code>, <code>secondary</code> o{" "}
-                  <code>danger</code>. Por defecto, <code>primary</code>.
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <code>size</code>
-                </dt>
-                <dd>
-                  <code>small</code> o <code>medium</code>. Por defecto,{" "}
-                  <code>medium</code>.
-                </dd>
-              </div>
-              <div>
-                <dt>Props nativas</dt>
-                <dd>
-                  Incluye <code>disabled</code>, <code>onClick</code>,{" "}
-                  <code>ref</code> y <code>type</code>. Usa{" "}
-                  <code>type="submit"</code> para enviar un formulario.
-                </dd>
-              </div>
-              <div>
-                <dt>Teclado</dt>
-                <dd>Tab muestra el foco y Enter o Espacio activa el botón.</dd>
-              </div>
-            </dl>
-          </details>
-        </section>
+        <div className="component-links">
+          <Link
+            className="panel"
+            href={catalogSections.buttonPath}
+            id={catalogSections.button}
+          >
+            <strong>Button</strong>
+            <span>{home.button}</span>
+          </Link>
+          <Link className="panel" href={catalogSections.textFieldPath}>
+            <strong>TextField</strong>
+            <span>{home.textField}</span>
+          </Link>
+        </div>
+      </section>
+      <section className="component-section">
+        <div className="section-intro">
+          <h2>{home.examples}</h2>
+        </div>
+        <div className="component-links">
+          <Link className="panel" href={catalogSections.subscriptionPath}>
+            <strong>{subscription.title}</strong>
+            <span>{home.subscription}</span>
+          </Link>
+        </div>
       </section>
       <section
         aria-labelledby={catalogSections.foundations}
         className="foundations"
       >
         <div className="section-intro">
-          <h2 id={catalogSections.foundations}>Fundamentos</h2>
-          <p>
-            Los tokens tienen el mismo nombre en ambos temas. Cambia el tema
-            para ver sus valores en uso.
-          </p>
+          <h2 id={catalogSections.foundations}>{shell.foundations}</h2>
+          <p>{home.foundations}</p>
         </div>
         <ul className="palette">
-          {colorTokens.map(([token, name]) => (
+          {colorTokens.map((token) => (
             <li className="panel" key={token}>
               <span aria-hidden="true" className={`swatch swatch-${token}`} />
-              <strong>{name}</strong>
+              <strong>{home.colors[token]}</strong>
               <code>--damaca-{token}</code>
             </li>
           ))}
         </ul>
         <div className="foundation-notes panel">
           <div>
-            <h3>Tipografía</h3>
+            <h3>{home.typography}</h3>
             <p>
-              <code>--damaca-font</code> y <code>--damaca-mono</code>
+              <code>--damaca-font</code> {home.and} <code>--damaca-mono</code>
             </p>
           </div>
           <div>
-            <h3>Espaciado</h3>
+            <h3>{home.spacing}</h3>
             <p>
-              <code>--damaca-space-1</code> a <code>--damaca-space-4</code>, en
-              pasos de 0,25 rem.
+              <code>--damaca-space-1</code> {home.through}{" "}
+              <code>--damaca-space-4</code>, {home.increments}
             </p>
           </div>
         </div>
       </section>
-    </CatalogFrame>
+    </>
   )
 }

@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     "./button": "./src/button.tsx",
-    "./styles.css": "./src/styles.css"
+    "./icon-button": "./src/icon-button.tsx",
+    "./styles.css": "./src/styles.css",
+    "./text-field": "./src/text-field.tsx"
   },
   "sideEffects": [
     "**/*.css"

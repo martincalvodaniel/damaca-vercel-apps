@@ -4,7 +4,15 @@ Catálogo independiente para probar y documentar los componentes React de `@dama
 
 El catálogo arranca provisionalmente con Next.js y exportación estática. El paquete expone React y CSS por separado para que el catálogo pueda evolucionar sin cambiar el componente. Storybook, los temas específicos por marca y la siguiente tanda de componentes quedan abiertos para el drill. La primera iteración no adopta el paquete en ninguna app existente ni en las plantillas.
 
-El alojamiento se prepara en Vercel como proyecto independiente `design-system` mediante [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
+El catálogo se publica mediante despliegues manuales de Vercel en el proyecto independiente `design-system`. [Producción](https://design-system-one-umber.vercel.app/) · [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
+
+El catálogo documenta `Button` y `TextField` en fichas con URL propia, ejemplos interactivos y copia de código. [AGW-33](../../../plan/iterations.md#agw-33--textfield-y-enlaces-del-catálogo).
+
+El ejemplo de suscripción combina dos campos de texto y un botón en un flujo de validación y confirmación local. [DS-03](iterations.md#ds-03--formulario-de-suscripción-de-ejemplo). Se puede copiar el TSX completo desde la ficha. [DS-04](iterations.md#ds-04--código-copiable-del-formulario-de-suscripción).
+
+Playwright cubre el formulario de suscripción y la copia del ejemplo en Chromium de escritorio y a 320 px. [DS-05](iterations.md#ds-05--prueba-de-navegador-de-la-suscripción).
+
+El catálogo está disponible en español e inglés. El idioma y el tema se guardan en el navegador. [AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo).
 
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
