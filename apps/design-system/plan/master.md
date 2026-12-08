@@ -4,7 +4,7 @@ Catálogo independiente para probar y documentar los componentes React de `@dama
 
 El catálogo arranca provisionalmente con Next.js y exportación estática. El paquete expone React y CSS por separado para que el catálogo pueda evolucionar sin cambiar el componente. Storybook, los temas específicos por marca y la siguiente tanda de componentes quedan abiertos para el drill. La primera iteración no adopta el paquete en ninguna app existente ni en las plantillas.
 
-El alojamiento se prepara en Vercel como proyecto independiente `design-system` mediante [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
+El catálogo se publica mediante despliegues manuales de Vercel en el proyecto independiente `design-system`. [Producción](https://design-system-one-umber.vercel.app/) · [DS-02](iterations.md#ds-02--publicación-manual-en-vercel).
 
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
