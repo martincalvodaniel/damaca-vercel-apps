@@ -96,3 +96,5 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-33](iterations.md#agw-33--textfield-y-enlaces-del-catálogo) añade `TextField` a la API pública del paquete y fichas con enlaces directos y ejemplos copiables para `Button` y `TextField`.
 
 [AGW-34](iterations.md#agw-34--tema-e-idioma-del-catálogo) incorpora `IconButton` y la selección persistente de español o inglés en el catálogo.
+
+[AGW-35](iterations.md#agw-35--controles-compactos-y-combobox) incorpora ComboBox, compacta los botones y aplica el tema guardado antes de la hidratación.

@@ -4,7 +4,11 @@ import { type ReactNode, useId } from "react"
 import { CodeExample } from "@/components/code-example"
 import { useCatalogMessages } from "@/config/catalog-locale"
 
-const componentNames = { button: "Button", textField: "TextField" }
+const componentNames = {
+  button: "Button",
+  comboBox: "ComboBox",
+  textField: "TextField",
+}
 
 export function ComponentDocumentation({
   component,

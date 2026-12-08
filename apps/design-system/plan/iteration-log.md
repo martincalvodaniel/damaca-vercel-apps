@@ -42,3 +42,5 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 - Ejecución bajo demanda con `bun run --filter @damaca/design-system test:e2e`. [Instalación y uso](../README.md#prueba-de-navegador).
 
 [Registro de AGW-34](../../../plan/iteration-log.md#agw-34--tema-e-idioma-del-catálogo) para la verificación del tema y del selector EN/ES.
+
+[Registro de AGW-35](../../../plan/iteration-log.md#agw-35--controles-compactos-y-combobox) recoge las dimensiones, el teclado y el arranque en modo oscuro.

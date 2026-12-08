@@ -93,11 +93,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-24 — Diseño compacto en móvil](archive/2026-12-08/iteration-log.md#agw-24--diseño-compacto-en-móvil).
 
-## AGW-25 — Retirar un workspace y actualizar el inventario
+<a id="agw-25--retirar-un-workspace-y-actualizar-el-inventario"></a>
 
-- Inicio el 11 de noviembre de 2026 a las 11:00 CET, con 99 % de 5 h y 67 % de 7 d disponibles. [Aceptación](iterations.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
-- Retirado el workspace solicitado y regenerado `bun.lock`. La comprobación del README confirmó las nueve aplicaciones, sus puertos y los enlaces locales. La búsqueda de referencias al workspace retirado quedó vacía.
-- Pasaron `bun install --frozen-lockfile`, `bun run turbo ls`, las seis pruebas de `bun run test:generator` y `git diff --check`. Biome incremental terminó con cero archivos aplicables. El código de las aplicaciones activas queda fuera del alcance de las comprobaciones de tipos y builds de este corte.
+- [AGW-25 — Retirar un workspace y actualizar el inventario](archive/2026-12-08/iteration-log.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
 
 ## AGW-26 — Verificar la selección de base MongoDB
 
@@ -172,3 +170,12 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - El tema usa `@damaca/ui/icon-button` con un nombre accesible y un icono de sol o luna. EN/ES alterna un diccionario cliente español/inglés y actualiza el idioma del documento. Ambos controles guardan su preferencia local. La traducción conserva la ruta, los valores editados y el estado del ejemplo.
 - Cubiertos portada, navegación, fichas, ejemplos, mensajes del formulario y de copia, título y página de error. El HTML estático inicial sigue en español y las preferencias se aplican al iniciar el cliente.
 - Pasaron instalación congelada, Biome, tipos, cinco pruebas unitarias y ocho de Chromium a 320 px y 1440 px sobre la exportación estática. Se comprobaron visualmente las dos configuraciones de la cabecera y se verificó la página de error en ambos idiomas y el manifiesto de instalación de `int`.
+
+## AGW-35 — Controles compactos y ComboBox
+
+[Aceptación](iterations.md#agw-35--controles-compactos-y-combobox) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- Button reduce la altura mínima de 48 a 40 px y de 44 a 34 px en tamaño pequeño. Los ComboBox de variante y tamaño miden 34 px. La vista previa reduce sus márgenes internos y el espacio alrededor de los controles.
+- `@damaca/ui/combo-box` incorpora un selector cerrado con lista propia, foco y selección separados, búsqueda por escritura y soporte de ratón y toque. El catálogo incluye ficha interactiva y código en español e inglés.
+- Con React bloqueado, la 404 devolvía claro pese a tener oscuro guardado. Un script inline en la cabecera aplica el tema al documento antes de dibujar el contenido. La prueba pasó después para la 404 y la ficha TextField.
+- Pasaron Biome, tipos, cinco pruebas unitarias, build estático y catorce pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó que el menú abierto se mantiene visible dentro del viewport. Chromium expone el nombre, el valor y las opciones en el árbol de accesibilidad.

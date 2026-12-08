@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { CatalogFrame } from "@/components/catalog-frame"
 import { catalogMessages } from "@/config/catalog-messages"
+import { themeBootstrapScript } from "@/config/catalog-preferences"
 import { installName } from "@/config/install-name"
 
 // biome-ignore lint/style/useComponentExportOnlyModules: Next.js reads metadata from the layout module.
@@ -26,7 +27,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html data-damaca-theme="light" lang="es" suppressHydrationWarning>
+      <head>
+        <script>{themeBootstrapScript}</script>
+      </head>
       <body>
         <CatalogFrame>{children}</CatalogFrame>
       </body>

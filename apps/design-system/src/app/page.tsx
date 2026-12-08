@@ -35,6 +35,10 @@ export default function CatalogPage() {
             <strong>TextField</strong>
             <span>{home.textField}</span>
           </Link>
+          <Link className="panel" href={catalogSections.comboBoxPath}>
+            <strong>ComboBox</strong>
+            <span>{home.comboBox}</span>
+          </Link>
         </div>
       </section>
       <section className="component-section">

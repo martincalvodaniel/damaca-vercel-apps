@@ -1,6 +1,7 @@
 "use client"
 
 import { Button, type ButtonSize, type ButtonVariant } from "@damaca/ui/button"
+import { ComboBox } from "@damaca/ui/combo-box"
 import { type ChangeEvent, useCallback, useState } from "react"
 
 import { CodeExample } from "@/components/code-example"
@@ -40,16 +41,9 @@ export function Example() {
     setActivationCount((count) => count + 1)
   }, [])
 
-  const changeVariant = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    const selected = variants.find((variant) => variant === event.target.value)
-    if (selected) {
-      setVariant(selected)
-      setActivationCount(0)
-    }
-  }, [])
-
-  const changeSize = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setSize(event.target.value === "small" ? "small" : "medium")
+  const changeVariant = useCallback((value: ButtonVariant) => {
+    setVariant(value)
+    setActivationCount(0)
   }, [])
 
   const changeDisabled = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -57,7 +51,7 @@ export function Example() {
   }, [])
 
   return (
-    <div className="playground panel">
+    <div className="playground panel button-playground">
       <div className="panel-title">
         <h2>{preview.title}</h2>
       </div>
@@ -79,23 +73,24 @@ export function Example() {
         </div>
         <fieldset className="controls">
           <legend className="visually-hidden">{preview.controls}</legend>
-          <label>
-            {preview.variant}
-            <select onChange={changeVariant} value={variant}>
-              {variants.map((value) => (
-                <option key={value} value={value}>
-                  {preview.variants[value].name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {preview.size}
-            <select onChange={changeSize} value={size}>
-              <option value="medium">{preview.medium}</option>
-              <option value="small">{preview.small}</option>
-            </select>
-          </label>
+          <ComboBox
+            label={preview.variant}
+            onValueChange={changeVariant}
+            options={variants.map((value) => ({
+              value,
+              label: preview.variants[value].name,
+            }))}
+            value={variant}
+          />
+          <ComboBox<ButtonSize>
+            label={preview.size}
+            onValueChange={setSize}
+            options={[
+              { value: "medium", label: preview.medium },
+              { value: "small", label: preview.small },
+            ]}
+            value={size}
+          />
           <label className="disabled-control">
             <input
               checked={disabled}

@@ -12,6 +12,7 @@ import {
 } from "react"
 import { CatalogLanguage } from "@/config/catalog-locale"
 import { catalogMessages } from "@/config/catalog-messages"
+import { preferencePrefix, themeStorageKey } from "@/config/catalog-preferences"
 import { catalogSections } from "@/config/catalog-sections"
 
 const preferenceEvent = "damaca-design-system:preferences"
@@ -19,9 +20,7 @@ const preferences = { locale: "es", theme: "light" }
 
 function readPreference(key: keyof typeof preferences) {
   try {
-    return (
-      localStorage.getItem(`damaca-design-system:${key}`) ?? preferences[key]
-    )
+    return localStorage.getItem(`${preferencePrefix}${key}`) ?? preferences[key]
   } catch {
     return preferences[key]
   }
@@ -30,18 +29,27 @@ function readPreference(key: keyof typeof preferences) {
 function writePreference(key: keyof typeof preferences, value: string) {
   preferences[key] = value
   try {
-    localStorage.setItem(`damaca-design-system:${key}`, value)
+    localStorage.setItem(`${preferencePrefix}${key}`, value)
   } catch {
     // The preference remains available for this session.
   }
+  if (key === "theme") document.documentElement.dataset.damacaTheme = value
   window.dispatchEvent(new Event(preferenceEvent))
 }
 
 function subscribeToPreferences(listener: () => void) {
-  window.addEventListener("storage", listener)
+  function onStorage(event: StorageEvent) {
+    if (event.key === themeStorageKey || event.key === null) {
+      document.documentElement.dataset.damacaTheme =
+        event.newValue === "dark" ? "dark" : "light"
+    }
+    listener()
+  }
+
+  window.addEventListener("storage", onStorage)
   window.addEventListener(preferenceEvent, listener)
   return () => {
-    window.removeEventListener("storage", listener)
+    window.removeEventListener("storage", onStorage)
     window.removeEventListener(preferenceEvent, listener)
   }
 }
@@ -51,7 +59,7 @@ function getLocale() {
 }
 
 function getDark() {
-  return readPreference("theme") === "dark"
+  return document.documentElement.dataset.damacaTheme === "dark"
 }
 
 const initialLocale = () => "es" as const
@@ -84,6 +92,7 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
     const titles: Record<string, string> = {
       "/": "",
       [catalogSections.buttonPath]: "Button",
+      [catalogSections.comboBoxPath]: "ComboBox",
       [catalogSections.textFieldPath]: "TextField",
       [catalogSections.subscriptionPath]: messages.subscription.title,
     }
@@ -109,7 +118,7 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
 
   return (
     <CatalogLanguage value={locale}>
-      <div className="catalog" data-damaca-theme={dark ? "dark" : "light"}>
+      <div className="catalog">
         <a className="skip-link" href={`#${catalogSections.content}`}>
           {messages.shell.skip}
         </a>
@@ -125,7 +134,12 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
             </Link>
             <div className="catalog-actions">
               <IconButton
-                icon={<span className="theme-icon">{dark ? "☀︎" : "☾"}</span>}
+                icon={
+                  <span className="theme-icon">
+                    <span className="theme-moon">☾</span>
+                    <span className="theme-sun">☀︎</span>
+                  </span>
+                }
                 label={themeAction}
                 onClick={toggleTheme}
                 size="small"

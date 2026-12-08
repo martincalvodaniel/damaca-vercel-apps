@@ -9,11 +9,11 @@ it("switches the language and theme without losing the current example", async (
   const theme = page.getByRole("button", { name: "Activar tema oscuro" })
   const english = page.getByRole("button", { name: /Cambiar a inglés/ })
 
-  await expect(theme).toHaveText("☾")
+  await expect(theme).toHaveText("☾", { useInnerText: true })
   await theme.press("Enter")
   await expect(
     page.getByRole("button", { name: "Activar tema claro" })
-  ).toHaveText("☀︎")
+  ).toHaveText("☀︎", { useInnerText: true })
   await english.press("Enter")
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await expect(page).toHaveURL("/components/text-field/")
@@ -29,7 +29,7 @@ it("switches the language and theme without losing the current example", async (
     page.getByRole("button", { name: "Switch to light theme" })
   ).toBeVisible()
   await expect(page.getByRole("navigation", { name: "Catalog" })).toBeVisible()
-  await expect(page.locator(".catalog")).toHaveAttribute(
+  await expect(page.locator("html")).toHaveAttribute(
     "data-damaca-theme",
     "dark"
   )
@@ -42,7 +42,7 @@ it("switches the language and theme without losing the current example", async (
   await expect(
     page.getByRole("textbox", { name: "Email address" })
   ).toHaveValue("name@example.com")
-  await expect(page.locator(".catalog")).toHaveAttribute(
+  await expect(page.locator("html")).toHaveAttribute(
     "data-damaca-theme",
     "dark"
   )
@@ -95,4 +95,38 @@ it("translates the catalog, form validation, and copied code", async ({
     page.getByRole("textbox", { name: "Correo electrónico" })
   ).toHaveAccessibleDescription(/Escribe un correo electrónico/)
   await expect(page).toHaveTitle("Suscripción a avisos · Damaca Design System")
+})
+
+it("keeps the saved dark theme before React loads on normal and missing pages", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: "Activar tema oscuro" }).click()
+  await expect(
+    page.getByRole("button", { name: "Activar tema claro" })
+  ).toBeVisible()
+
+  await page.route("**/_next/static/**", (route) =>
+    route.request().resourceType() === "script"
+      ? route.abort()
+      : route.continue()
+  )
+  const missing = await page.goto("/missing-catalog-page/")
+  expect(missing?.status()).toBe(404)
+  await expect(
+    page.getByRole("heading", { name: "Página no encontrada" })
+  ).toBeVisible()
+  await expect(page.locator(".catalog")).toHaveCSS("color-scheme", "dark")
+  await expect(page.locator("html")).toHaveCSS(
+    "background-color",
+    "rgb(18, 27, 23)"
+  )
+
+  await page.goto("/components/text-field/")
+  await expect(page.getByRole("heading", { name: "TextField" })).toBeVisible()
+  await expect(page.locator(".catalog")).toHaveCSS("color-scheme", "dark")
+  await expect(page.locator("html")).toHaveCSS(
+    "background-color",
+    "rgb(18, 27, 23)"
+  )
 })

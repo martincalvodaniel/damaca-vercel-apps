@@ -24,6 +24,7 @@ const es = {
       "Prueba los componentes React de Damaca Apps y copia sus ejemplos.",
     button: "Acciones principales, secundarias y destructivas.",
     textField: "Campos de texto con etiqueta, ayuda y error.",
+    comboBox: "Selección de una opción en una lista desplegable.",
     examples: "Ejemplos",
     subscription: "Prueba un formulario con TextField y Button.",
     foundations:
@@ -95,6 +96,24 @@ const es = {
         ],
       ],
     } satisfies Documentation,
+    comboBox: {
+      category: "Componentes / Formularios",
+      introduction: "Elige un valor de una lista fija.",
+      usageTitle: "Cómo usarlo",
+      usage: [
+        ["label", "Etiqueta visible y accesible del control."],
+        ["options", "Opciones con un valor único y una etiqueta visible."],
+        ["value", "Valor seleccionado."],
+      ],
+      api: [
+        ["onValueChange", "Se ejecuta cuando cambia la selección."],
+        ["disabled", "Impide abrir el control."],
+        [
+          "Teclado",
+          "Explora con las flechas, selecciona con Enter o Espacio y cancela con Escape. Escribe para buscar una opción.",
+        ],
+      ],
+    } satisfies Documentation,
     iconButton:
       "Usa IconButton para una acción con un icono reconocible, como el selector de tema. Pasa el icono en icon y el nombre accesible en label.",
   },
@@ -117,6 +136,12 @@ const es = {
     emailExample: "nombre@ejemplo.com",
     emailHelp: "Usa la dirección donde quieres recibir avisos.",
     showError: "Mostrar error",
+  },
+  comboBox: {
+    label: "Frecuencia",
+    daily: "Diaria",
+    weekly: "Semanal",
+    monthly: "Mensual",
   },
   code: {
     show: "Ver código",
@@ -159,6 +184,7 @@ const en: typeof es = {
       "Try the Damaca Apps React components and copy their examples.",
     button: "Primary, secondary, and destructive actions.",
     textField: "Text fields with a label, help, and errors.",
+    comboBox: "Pick one option from a dropdown list.",
     examples: "Examples",
     subscription: "Try a form with TextField and Button.",
     foundations:
@@ -230,6 +256,24 @@ const en: typeof es = {
         ],
       ],
     },
+    comboBox: {
+      category: "Components / Forms",
+      introduction: "Choose one value from a fixed list.",
+      usageTitle: "How to use it",
+      usage: [
+        ["label", "A visible and accessible label for the control."],
+        ["options", "Options with a unique value and a visible label."],
+        ["value", "The value currently selected."],
+      ],
+      api: [
+        ["onValueChange", "Called when the selected value changes."],
+        ["disabled", "Prevents opening the control."],
+        [
+          "Keyboard",
+          "Use the arrow keys to browse, Enter or Space to select, and Escape to cancel. Type to find an option.",
+        ],
+      ],
+    },
     iconButton:
       "Use IconButton for an action with a recognizable icon, such as the header theme control. Pass the icon in icon and its accessible name in label.",
   },
@@ -252,6 +296,12 @@ const en: typeof es = {
     emailExample: "name@example.com",
     emailHelp: "Use the address where you want to receive alerts.",
     showError: "Show error",
+  },
+  comboBox: {
+    label: "Frequency",
+    daily: "Daily",
+    weekly: "Weekly",
+    monthly: "Monthly",
   },
   code: {
     show: "View code",

@@ -57,8 +57,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--damaca-space-2);
-    min-block-size: 3rem;
-    padding: var(--damaca-space-2) var(--damaca-space-4);
+    min-block-size: 2.5rem;
+    padding: var(--damaca-space-1) var(--damaca-space-3);
     border: 1px solid var(--_border);
     border-radius: var(--damaca-radius);
     background-color: var(--_background);
@@ -84,17 +84,19 @@
   }
 
   .damaca-button[data-size="small"] {
-    min-block-size: 2.75rem;
-    padding-inline: var(--damaca-space-3);
+    min-block-size: 2.125rem;
+    padding-inline: 0.625rem;
     font-size: 0.875rem;
   }
 
   .damaca-icon-button {
+    min-block-size: 3rem;
     inline-size: 3rem;
     padding-inline: 0;
   }
 
   .damaca-icon-button[data-size="small"] {
+    min-block-size: 2.75rem;
     inline-size: 2.75rem;
     padding-inline: 0;
   }
@@ -180,5 +182,103 @@
     background-color: var(--damaca-subtle);
     color: var(--damaca-muted);
     cursor: not-allowed;
+  }
+}
+
+@layer damaca {
+  .damaca-combo-box {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    gap: 0.1875rem;
+    color: var(--damaca-text);
+    font: 650 0.875rem / 1.25 var(--damaca-font);
+  }
+
+  .damaca-combo-trigger[data-size="small"] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    justify-content: space-between;
+    text-align: start;
+  }
+
+  .damaca-combo-trigger > span:first-child {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .damaca-combo-chevron {
+    flex: none;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    margin-inline-end: 0.125rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: translateY(-20%) rotate(45deg);
+  }
+
+  .damaca-combo-trigger[aria-expanded="true"] .damaca-combo-chevron {
+    transform: translateY(20%) rotate(225deg);
+  }
+
+  .damaca-combo-list {
+    position: absolute;
+    z-index: 3;
+    inset-inline: 0;
+    inset-block-start: calc(100% + var(--damaca-space-1));
+    max-block-size: min(12rem, 40dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.1875rem;
+    margin: 0;
+    border: 1px solid var(--damaca-border);
+    border-radius: var(--damaca-radius);
+    background-color: var(--damaca-surface);
+    box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 15%);
+  }
+
+  .damaca-combo-list[data-above="true"] {
+    inset-block: auto calc(100% + var(--damaca-space-1));
+  }
+
+  .damaca-combo-list button {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    padding: var(--damaca-space-1) 0.4375rem;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-radius: calc(var(--damaca-radius) - 0.1875rem);
+    background-color: transparent;
+    color: var(--damaca-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .damaca-combo-list button[aria-selected="true"] {
+    color: var(--damaca-action);
+    font-weight: 750;
+  }
+
+  .damaca-combo-list button[data-active="true"],
+  .damaca-combo-list button:hover {
+    background-color: var(--damaca-subtle);
+  }
+
+  @media (pointer: coarse) {
+    .damaca-combo-list button {
+      min-block-size: 2.375rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .damaca-combo-list button[data-active="true"] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
   }
 }

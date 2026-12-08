@@ -14,6 +14,8 @@ Playwright cubre el formulario de suscripción y la copia del ejemplo en Chromiu
 
 El catálogo está disponible en español e inglés. El idioma y el tema se guardan en el navegador. [AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo).
 
+La ficha de Button usa los selectores compactos de ComboBox, que también tiene una ficha propia. El tema se aplica antes de dibujar la página, incluida la 404. [AGW-35](../../../plan/iterations.md#agw-35--controles-compactos-y-combobox).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

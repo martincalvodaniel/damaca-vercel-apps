@@ -34,3 +34,9 @@ Inicio: 75% de 5 h y 95% de 7 d disponibles (10:10 CET).
 
 - Biome, tipos y build de Ebrias correctos.
 - En Chrome a 320 × 568, 390 × 844 y 1440 × 900, el título, el botón y el dibujo completo se ven sin desplazamiento horizontal ni vertical para alcanzarlos.
+
+## AGW-25 — Retirar un workspace y actualizar el inventario
+
+- Inicio el 11 de noviembre de 2026 a las 11:00 CET, con 99 % de 5 h y 67 % de 7 d disponibles. [Aceptación](../../iterations.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
+- Retirado el workspace solicitado y regenerado `bun.lock`. La comprobación del README confirmó las nueve aplicaciones, sus puertos y los enlaces locales. La búsqueda de referencias al workspace retirado quedó vacía.
+- Pasaron `bun install --frozen-lockfile`, `bun run turbo ls`, las seis pruebas de `bun run test:generator` y `git diff --check`. Biome incremental terminó con cero archivos aplicables. El código de las aplicaciones activas queda fuera del alcance de las comprobaciones de tipos y builds de este corte.

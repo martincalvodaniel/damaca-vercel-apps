@@ -323,3 +323,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: sol y luna con acciones accesibles; selector EN/ES junto al tema; traducción de navegación, fichas, ejemplos, validación y copia; selección persistente sin perder el contexto de la página.
 - Validación: Biome, tipos, pruebas del paquete, build estático y Playwright en escritorio y a 320 px.
 - [Evidencia](iteration-log.md#agw-34--tema-e-idioma-del-catálogo).
+
+## AGW-35 — Controles compactos y ComboBox
+
+- Estado: `validated`.
+- Objetivo: compactar Button y su vista previa y sustituir los selectores de variante y tamaño por un ComboBox propio.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: React, tokens y botón compartidos. Capacidad inicial el 8 de diciembre de 2026: 92% de 5 h y 88% de 7 d restantes.
+- Aceptación: menos altura y separación en Button y en los controles de su vista previa. ComboBox reutilizable, documentado en ambos idiomas y operable por teclado y puntero. Aplicar el tema guardado antes de hidratar, también al abrir la 404.
+- Validación: Biome, tipos, build estático, pruebas de componentes y Playwright en escritorio y a 320 px. Comparar dimensiones y verificar selección, cancelación, foco y desactivación. Comprobar la 404 con los scripts de React bloqueados.
+- [Evidencia](iteration-log.md#agw-35--controles-compactos-y-combobox).
