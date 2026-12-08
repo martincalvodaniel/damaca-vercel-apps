@@ -1,24 +1,26 @@
+"use client"
+
 import Link from "next/link"
+import { useCatalogMessages } from "@/config/catalog-locale"
 import { catalogSections } from "@/config/catalog-sections"
 
 const colorTokens = [
-  ["bg", "Fondo"],
-  ["surface", "Superficie"],
-  ["text", "Texto"],
-  ["action", "Acción"],
-  ["danger", "Peligro"],
-  ["focus", "Foco"],
+  "bg",
+  "surface",
+  "text",
+  "action",
+  "danger",
+  "focus",
 ] as const
 
 export default function CatalogPage() {
+  const { home, shell, subscription } = useCatalogMessages()
   return (
     <>
       <section className="component-section">
         <div className="section-intro">
-          <h1>Componentes</h1>
-          <p>
-            Prueba los componentes React de Damaca Apps y copia sus ejemplos.
-          </p>
+          <h1>{home.title}</h1>
+          <p>{home.introduction}</p>
         </div>
         <div className="component-links">
           <Link
@@ -27,22 +29,22 @@ export default function CatalogPage() {
             id={catalogSections.button}
           >
             <strong>Button</strong>
-            <span>Acciones principales, secundarias y destructivas.</span>
+            <span>{home.button}</span>
           </Link>
           <Link className="panel" href={catalogSections.textFieldPath}>
             <strong>TextField</strong>
-            <span>Campos de texto con etiqueta, ayuda y error.</span>
+            <span>{home.textField}</span>
           </Link>
         </div>
       </section>
       <section className="component-section">
         <div className="section-intro">
-          <h2>Ejemplos</h2>
+          <h2>{home.examples}</h2>
         </div>
         <div className="component-links">
           <Link className="panel" href={catalogSections.subscriptionPath}>
-            <strong>Suscripción a avisos</strong>
-            <span>Prueba un formulario con TextField y Button.</span>
+            <strong>{subscription.title}</strong>
+            <span>{home.subscription}</span>
           </Link>
         </div>
       </section>
@@ -51,33 +53,30 @@ export default function CatalogPage() {
         className="foundations"
       >
         <div className="section-intro">
-          <h2 id={catalogSections.foundations}>Fundamentos</h2>
-          <p>
-            Los tokens tienen el mismo nombre en ambos temas. Cambia el tema
-            para ver sus valores en uso.
-          </p>
+          <h2 id={catalogSections.foundations}>{shell.foundations}</h2>
+          <p>{home.foundations}</p>
         </div>
         <ul className="palette">
-          {colorTokens.map(([token, name]) => (
+          {colorTokens.map((token) => (
             <li className="panel" key={token}>
               <span aria-hidden="true" className={`swatch swatch-${token}`} />
-              <strong>{name}</strong>
+              <strong>{home.colors[token]}</strong>
               <code>--damaca-{token}</code>
             </li>
           ))}
         </ul>
         <div className="foundation-notes panel">
           <div>
-            <h3>Tipografía</h3>
+            <h3>{home.typography}</h3>
             <p>
-              <code>--damaca-font</code> y <code>--damaca-mono</code>
+              <code>--damaca-font</code> {home.and} <code>--damaca-mono</code>
             </p>
           </div>
           <div>
-            <h3>Espaciado</h3>
+            <h3>{home.spacing}</h3>
             <p>
-              <code>--damaca-space-1</code> a <code>--damaca-space-4</code>, en
-              pasos de 0,25 rem.
+              <code>--damaca-space-1</code> {home.through}{" "}
+              <code>--damaca-space-4</code>, {home.increments}
             </p>
           </div>
         </div>

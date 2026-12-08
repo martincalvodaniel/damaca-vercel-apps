@@ -12,6 +12,8 @@ El ejemplo de suscripción combina dos campos de texto y un botón en un flujo d
 
 Playwright cubre el formulario de suscripción y la copia del ejemplo en Chromium de escritorio y a 320 px. [DS-05](iterations.md#ds-05--prueba-de-navegador-de-la-suscripción).
 
+El catálogo está disponible en español e inglés. El idioma y el tema se guardan en el navegador. [AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)

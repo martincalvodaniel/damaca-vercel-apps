@@ -89,6 +89,21 @@
     font-size: 0.875rem;
   }
 
+  .damaca-icon-button {
+    inline-size: 3rem;
+    padding-inline: 0;
+  }
+
+  .damaca-icon-button[data-size="small"] {
+    inline-size: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .damaca-icon-button > span {
+    display: grid;
+    place-items: center;
+  }
+
   @media (hover: hover) {
     .damaca-button:enabled:hover {
       background-color: var(--_hover);

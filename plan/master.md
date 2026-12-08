@@ -94,3 +94,5 @@ La plantilla `mongo-google` inicializa Better Auth bajo demanda y vuelve a inten
 La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28) inicia un paquete interno React y un [catálogo independiente](../apps/design-system/plan/master.md). El primer corte cubre tokens semánticos, dos temas y `Button`. La elección definitiva de la herramienta de catálogo, el alojamiento, los temas de marca y el resto de componentes quedan abiertos.
 
 [AGW-33](iterations.md#agw-33--textfield-y-enlaces-del-catálogo) añade `TextField` a la API pública del paquete y fichas con enlaces directos y ejemplos copiables para `Button` y `TextField`.
+
+[AGW-34](iterations.md#agw-34--tema-e-idioma-del-catálogo) incorpora `IconButton` y la selección persistente de español o inglés en el catálogo.

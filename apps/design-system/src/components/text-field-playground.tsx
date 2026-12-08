@@ -4,14 +4,17 @@ import { TextField } from "@damaca/ui/text-field"
 import { type ChangeEvent, useCallback, useState } from "react"
 import { CodeExample } from "@/components/code-example"
 
-const label = "Correo electrónico"
-const description = "Usa la dirección donde quieres recibir avisos."
-const error = "Escribe un correo válido, como nombre@ejemplo.com."
+import { useCatalogMessages } from "@/config/catalog-locale"
 
 export function TextFieldPlayground() {
+  const { preview, subscription } = useCatalogMessages()
+  const label = preview.email
+  const description = preview.emailHelp
+  const error = subscription.form.invalidEmail
   const [showError, setShowError] = useState(false)
   const [disabled, setDisabled] = useState(false)
-  const [email, setEmail] = useState("nombre@ejemplo.com")
+  const [editedEmail, setEditedEmail] = useState<string>()
+  const email = editedEmail ?? preview.emailExample
   const example = `import { TextField } from "@damaca/ui/text-field"
 import "@damaca/ui/styles.css"
 
@@ -19,11 +22,11 @@ export function Example() {
   return (
     <div data-damaca-theme="light">
       <TextField
-        label="${label}"
-        description="${description}"
+        label={${JSON.stringify(label)}}
+        description={${JSON.stringify(description)}}
         type="email"
         name="email"
-        defaultValue={${JSON.stringify(email)}}${showError ? `\n        error="${error}"` : ""}${disabled ? "\n        disabled" : ""}
+        defaultValue={${JSON.stringify(email)}}${showError ? `\n        error={${JSON.stringify(error)}}` : ""}${disabled ? "\n        disabled" : ""}
       />
     </div>
   )
@@ -34,7 +37,7 @@ export function Example() {
   }, [])
 
   const changeEmail = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setEmail(event.target.value)
+    setEditedEmail(event.target.value)
   }, [])
 
   const changeDisabled = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -44,7 +47,7 @@ export function Example() {
   return (
     <div className="playground panel">
       <div className="panel-title">
-        <h2>Vista previa</h2>
+        <h2>{preview.title}</h2>
       </div>
       <div className="playground-grid">
         <div className="preview text-field-preview">
@@ -60,12 +63,10 @@ export function Example() {
           />
         </div>
         <fieldset className="controls">
-          <legend className="visually-hidden">
-            Controles de la vista previa
-          </legend>
+          <legend className="visually-hidden">{preview.controls}</legend>
           <label className="disabled-control">
             <input checked={showError} onChange={changeError} type="checkbox" />
-            Mostrar error
+            {preview.showError}
           </label>
           <label className="disabled-control">
             <input
@@ -73,7 +74,7 @@ export function Example() {
               onChange={changeDisabled}
               type="checkbox"
             />
-            Desactivado
+            {preview.disabled}
           </label>
         </fieldset>
       </div>

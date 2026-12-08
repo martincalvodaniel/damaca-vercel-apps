@@ -40,3 +40,5 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 - Tres paquetes añadidos al lockfile, solo para el runner de navegador del catálogo. Instalación congelada, tipos, Biome, cuatro pruebas del paquete y cuatro de navegador superadas.
 - Una réplica temporal sin el movimiento del foco produjo el fallo esperado en `toBeFocused`. Con una copia incompleta, falló la comparación con el texto mostrado. El código de la app en el checkout quedó intacto.
 - Ejecución bajo demanda con `bun run --filter @damaca/design-system test:e2e`. [Instalación y uso](../README.md#prueba-de-navegador).
+
+[Registro de AGW-34](../../../plan/iteration-log.md#agw-34--tema-e-idioma-del-catálogo) para la verificación del tema y del selector EN/ES.

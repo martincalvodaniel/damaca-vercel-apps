@@ -12,21 +12,32 @@ import {
 } from "react"
 import { flushSync } from "react-dom"
 
-function getFieldError(field: HTMLInputElement) {
+type FieldError = "missingName" | "missingEmail" | "invalidEmail"
+type Errors = { name?: FieldError; email?: FieldError }
+type SubscriptionMessages = Record<
+  | FieldError
+  | "name"
+  | "email"
+  | "emailHelp"
+  | "submit"
+  | "invalid"
+  | "success",
+  string
+>
+
+function getFieldError(field: HTMLInputElement): FieldError | undefined {
   if (!field.value.trim()) {
-    return field.type === "email"
-      ? "Escribe un correo electrónico."
-      : "Escribe tu nombre."
+    return field.type === "email" ? "missingEmail" : "missingName"
   }
 
-  return field.validity.typeMismatch
-    ? "Escribe un correo válido, como nombre@ejemplo.com."
-    : undefined
+  return field.validity.typeMismatch ? "invalidEmail" : undefined
 }
 
-type Errors = { name?: string; email?: string }
-
-export function SubscriptionForm() {
+export function SubscriptionForm({
+  messages,
+}: {
+  messages: SubscriptionMessages
+}) {
   const nameInput = useRef<HTMLInputElement>(null)
   const emailInput = useRef<HTMLInputElement>(null)
   const [errors, setErrors] = useState<Errors>({})
@@ -87,17 +98,17 @@ export function SubscriptionForm() {
       }}
     >
       <TextField
-        error={errors.name}
-        label="Nombre"
+        error={errors.name ? messages[errors.name] : undefined}
+        label={messages.name}
         name="name"
         onChange={edit}
         ref={nameInput}
         required
       />
       <TextField
-        description="Usa una dirección ficticia, como nombre@ejemplo.com."
-        error={errors.email}
-        label="Correo electrónico"
+        description={messages.emailHelp}
+        error={errors.email ? messages[errors.email] : undefined}
+        label={messages.email}
         name="email"
         onChange={edit}
         ref={emailInput}
@@ -113,14 +124,8 @@ export function SubscriptionForm() {
           fontSize: "0.875rem",
         }}
       >
-        <Button type="submit">Suscribirme</Button>
-        <output>
-          {status === "success"
-            ? "Suscripción simulada completada."
-            : status === "invalid"
-              ? "Revisa los campos indicados."
-              : ""}
-        </output>
+        <Button type="submit">{messages.submit}</Button>
+        <output>{status ? messages[status] : ""}</output>
       </div>
     </form>
   )

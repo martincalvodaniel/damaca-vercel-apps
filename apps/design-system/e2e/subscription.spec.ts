@@ -58,5 +58,5 @@ it("copies the complete example with the keyboard", async ({
   expect(clipboard).toBe(await example.textContent())
   expect(clipboard).toContain('from "@damaca/ui/text-field"')
   expect(clipboard).toContain('from "@damaca/ui/button"')
-  expect(clipboard).toContain("export function SubscriptionForm()")
+  expect(clipboard).toContain("export function SubscriptionForm(")
 })

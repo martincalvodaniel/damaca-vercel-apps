@@ -313,3 +313,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: campo nativo con etiqueta, ayuda, error, foco y desactivación; fichas estáticas con navegación y ejemplos copiables; ruta inicial y metadatos de instalación conservados.
 - Validación: Biome, tipos, pruebas del paquete, build del catálogo y Chrome a 320 px y en escritorio. Comprobar navegación directa, teclado, contraste y portapapeles.
 - [Evidencia](iteration-log.md#agw-33--textfield-y-enlaces-del-catálogo).
+
+## AGW-34 — Tema e idioma del catálogo
+
+- Estado: `validated`.
+- Objetivo: sustituir el control de tema por un `IconButton` y ofrecer el catálogo completo en español e inglés.
+- Rutas: `apps/design-system/**`, `packages/ui/**` y planificación raíz.
+- Dependencias: React, el botón compartido y la exportación estática. Capacidad inicial el 8 de diciembre de 2026: 56% de 5 h y 93% de 7 d restantes.
+- Aceptación: sol y luna con acciones accesibles; selector EN/ES junto al tema; traducción de navegación, fichas, ejemplos, validación y copia; selección persistente sin perder el contexto de la página.
+- Validación: Biome, tipos, pruebas del paquete, build estático y Playwright en escritorio y a 320 px.
+- [Evidencia](iteration-log.md#agw-34--tema-e-idioma-del-catálogo).

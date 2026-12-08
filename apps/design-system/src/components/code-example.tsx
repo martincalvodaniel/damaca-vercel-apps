@@ -3,29 +3,34 @@
 import { Button } from "@damaca/ui/button"
 import { useCallback, useState } from "react"
 
+import { useCatalogMessages } from "@/config/catalog-locale"
+
 export function CodeExample({ code }: { code: string }) {
-  const [feedback, setFeedback] = useState<{ code: string; message: string }>()
+  const messages = useCatalogMessages().code
+  const [feedback, setFeedback] = useState<{
+    code: string
+    status: "copied" | "failed"
+  }>()
 
   const copyCode = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(code)
-      setFeedback({ code, message: "Código copiado." })
+      setFeedback({ code, status: "copied" })
     } catch {
-      setFeedback({
-        code,
-        message: "Selecciona el código para copiarlo manualmente.",
-      })
+      setFeedback({ code, status: "failed" })
     }
   }, [code])
 
   return (
     <details className="example-code">
-      <summary>Ver código</summary>
+      <summary>{messages.show}</summary>
       <div className="example-actions">
         <Button onClick={copyCode} size="small" variant="secondary">
-          Copiar código
+          {messages.copy}
         </Button>
-        <output>{feedback?.code === code ? feedback.message : ""}</output>
+        <output>
+          {feedback?.code === code ? messages[feedback.status] : ""}
+        </output>
       </div>
       <pre>
         <code>{code}</code>

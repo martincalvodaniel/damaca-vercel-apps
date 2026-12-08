@@ -3,12 +3,13 @@ import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { CatalogFrame } from "@/components/catalog-frame"
+import { catalogMessages } from "@/config/catalog-messages"
 import { installName } from "@/config/install-name"
 
 // biome-ignore lint/style/useComponentExportOnlyModules: Next.js reads metadata from the layout module.
 export const metadata: Metadata = {
   title: "Damaca Design System",
-  description: "Catálogo de componentes React de Damaca Apps.",
+  description: catalogMessages.es.shell.description,
   applicationName: installName,
   manifest: "/manifest.webmanifest",
   appleWebApp: { title: installName, capable: true },

@@ -5,20 +5,17 @@ import { type ChangeEvent, useCallback, useState } from "react"
 
 import { CodeExample } from "@/components/code-example"
 
-const variants = [
-  { value: "primary", name: "Primario", action: "Guardar cambios" },
-  { value: "secondary", name: "Secundario", action: "Ver detalles" },
-  { value: "danger", name: "Destructivo", action: "Eliminar elemento" },
-] as const
+import { useCatalogMessages } from "@/config/catalog-locale"
+
+const variants = ["primary", "secondary", "danger"] as const
 
 export function ButtonPlayground() {
+  const { preview } = useCatalogMessages()
   const [variant, setVariant] = useState<ButtonVariant>("primary")
   const [size, setSize] = useState<ButtonSize>("medium")
   const [disabled, setDisabled] = useState(false)
   const [activationCount, setActivationCount] = useState(0)
-  const action =
-    variants.find((option) => option.value === variant)?.action ??
-    variants[0].action
+  const action = preview.variants[variant].action
 
   const props = [
     variant !== "primary" ? `variant="${variant}"` : "",
@@ -44,11 +41,9 @@ export function Example() {
   }, [])
 
   const changeVariant = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    const selected = variants.find(
-      (option) => option.value === event.target.value
-    )
+    const selected = variants.find((variant) => variant === event.target.value)
     if (selected) {
-      setVariant(selected.value)
+      setVariant(selected)
       setActivationCount(0)
     }
   }, [])
@@ -64,7 +59,7 @@ export function Example() {
   return (
     <div className="playground panel">
       <div className="panel-title">
-        <h2>Vista previa</h2>
+        <h2>{preview.title}</h2>
       </div>
       <div className="playground-grid">
         <div className="preview">
@@ -78,29 +73,27 @@ export function Example() {
           </Button>
           <output className="preview-status">
             {activationCount === 0
-              ? "Pulsa el botón para probarlo."
-              : `Activaciones: ${activationCount}`}
+              ? preview.activationPrompt
+              : `${preview.activations}: ${activationCount}`}
           </output>
         </div>
         <fieldset className="controls">
-          <legend className="visually-hidden">
-            Controles de la vista previa
-          </legend>
+          <legend className="visually-hidden">{preview.controls}</legend>
           <label>
-            Variante
+            {preview.variant}
             <select onChange={changeVariant} value={variant}>
-              {variants.map(({ value, name }) => (
+              {variants.map((value) => (
                 <option key={value} value={value}>
-                  {name}
+                  {preview.variants[value].name}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Tamaño
+            {preview.size}
             <select onChange={changeSize} value={size}>
-              <option value="medium">Mediano</option>
-              <option value="small">Pequeño</option>
+              <option value="medium">{preview.medium}</option>
+              <option value="small">{preview.small}</option>
             </select>
           </label>
           <label className="disabled-control">
@@ -109,7 +102,7 @@ export function Example() {
               onChange={changeDisabled}
               type="checkbox"
             />
-            Desactivado
+            {preview.disabled}
           </label>
         </fieldset>
       </div>

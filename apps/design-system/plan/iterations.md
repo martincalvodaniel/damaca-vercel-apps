@@ -45,3 +45,5 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: un comando construye y sirve el catálogo estático y ejecuta el recorrido público en escritorio y a 320 px. La prueba comprueba el portapapeles real y es sensible a regresiones de foco y copia.
 - Validación: instalación congelada, Biome, tipos, build y pruebas de navegador. Comprobar la sensibilidad con fallos controlados y restaurar el código original.
 - [Evidencia](iteration-log.md#ds-05--prueba-de-navegador-de-la-suscripción).
+
+[AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo) cubre el nuevo botón de tema y la traducción del catálogo.
