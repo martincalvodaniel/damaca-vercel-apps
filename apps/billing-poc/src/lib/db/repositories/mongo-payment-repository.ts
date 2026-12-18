@@ -67,6 +67,21 @@ export class MongoPaymentRepository implements PaymentRepository {
     return docs.map(toDomain)
   }
 
+  async findDatesByIds(ids: readonly string[]): Promise<Map<string, string>> {
+    const objectIds = ids.filter(isValidObjectId).map((id) => toObjectId(id))
+    if (objectIds.length === 0) return new Map()
+
+    const col = await this.collection()
+    const docs = await col
+      .find({ _id: { $in: objectIds } })
+      .project<Required<Pick<MongoPayment, "_id" | "date">>>({
+        _id: 1,
+        date: 1,
+      })
+      .toArray()
+    return new Map(docs.map(({ _id, date }) => [_id.toString(), date]))
+  }
+
   async findById(id: string): Promise<Payment | null> {
     if (!isValidObjectId(id)) return null
     const col = await this.collection()

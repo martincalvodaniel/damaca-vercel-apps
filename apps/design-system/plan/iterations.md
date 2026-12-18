@@ -47,3 +47,38 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - [Evidencia](iteration-log.md#ds-05--prueba-de-navegador-de-la-suscripción).
 
 [AGW-34](../../../plan/iterations.md#agw-34--tema-e-idioma-del-catálogo) cubre el nuevo botón de tema y la traducción del catálogo.
+
+[AGW-35](../../../plan/iterations.md#agw-35--controles-compactos-y-combobox) cubre los controles compactos, ComboBox y el tema de la 404.
+
+[AGW-36](../../../plan/iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) cubre el enlace y los tokens compartidos de los tres controles.
+
+[AGW-37](../../../plan/iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) cubre el Checkbox compartido y el índice con búsqueda y categorías.
+
+## DS-06 — Demostración interactiva de IconButton
+
+- Estado: `validated`.
+- Objetivo: mostrar un IconButton interactivo en su sección del catálogo.
+- Rutas: `apps/design-system/src/**`, `apps/design-system/e2e/**` y planificación de la app.
+- Dependencias: API pública de `@damaca/ui` y preferencias del catálogo. Capacidad inicial el 8 de diciembre de 2026: 45% de 5 h y 81% de 7 d restantes.
+- Aceptación: el enlace del índice lleva a un botón visible y accionable por teclado. Cambia el tema de la muestra y el nombre accesible se traduce.
+- Validación: Biome, tipos y pruebas de Chromium en escritorio y a 320 px.
+- [Evidencia](iteration-log.md#ds-06--demostración-interactiva-de-iconbutton).
+
+## DS-07 — Galería de variantes de IconButton
+
+- Estado: `validated`.
+- Objetivo: incorporar las variantes elegidas de las 52 entradas del inventario de botones de icono.
+- Rutas: ficha de Button, recursos locales, estilos, pruebas y planificación de `apps/design-system`.
+- Dependencias: inventario anterior, IconButton de `@damaca/ui` y traducciones del catálogo. Capacidad inicial el 8 de diciembre de 2026: 36% de 5 h y 80% de 7 d restantes.
+- Aceptación: conservar los números y el orden visual del inventario y mostrar solo las variantes elegidas. Guardar los puntos de uso originales como lista de migración. Probar cada control mediante interacción local con nombres accesibles en español e inglés.
+- Validación: cotejar el orden y las variantes con el inventario, ejecutar Biome, tipos y pruebas del catálogo a 320 px y en escritorio. Comprobar los enlaces de la lista de migración contra la revisión original.
+- [Evidencia](iteration-log.md#ds-07--galería-de-variantes-de-iconbutton).
+
+## DS-08 — Fichas de Collapsible y CodeBlock
+
+- Estado: `validated`.
+- Objetivo: añadir ambos componentes al menú, al índice y a la búsqueda.
+- Rutas: catálogo y planificación de la app.
+- Aceptación: fichas bilingües con ejemplos funcionales. Capacidad inicial: 10% de 5 h y 75% de 7 d restantes.
+- Validación: Biome, tipos y Chromium.
+- [Evidencia](iteration-log.md#ds-08--fichas-de-collapsible-y-codeblock).

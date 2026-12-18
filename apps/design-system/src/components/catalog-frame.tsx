@@ -12,16 +12,15 @@ import {
 } from "react"
 import { CatalogLanguage } from "@/config/catalog-locale"
 import { catalogMessages } from "@/config/catalog-messages"
-import { catalogSections } from "@/config/catalog-sections"
+import { preferencePrefix, themeStorageKey } from "@/config/catalog-preferences"
+import { catalogComponents, catalogSections } from "@/config/catalog-sections"
 
 const preferenceEvent = "damaca-design-system:preferences"
 const preferences = { locale: "es", theme: "light" }
 
 function readPreference(key: keyof typeof preferences) {
   try {
-    return (
-      localStorage.getItem(`damaca-design-system:${key}`) ?? preferences[key]
-    )
+    return localStorage.getItem(`${preferencePrefix}${key}`) ?? preferences[key]
   } catch {
     return preferences[key]
   }
@@ -30,18 +29,27 @@ function readPreference(key: keyof typeof preferences) {
 function writePreference(key: keyof typeof preferences, value: string) {
   preferences[key] = value
   try {
-    localStorage.setItem(`damaca-design-system:${key}`, value)
+    localStorage.setItem(`${preferencePrefix}${key}`, value)
   } catch {
     // The preference remains available for this session.
   }
+  if (key === "theme") document.documentElement.dataset.damacaTheme = value
   window.dispatchEvent(new Event(preferenceEvent))
 }
 
 function subscribeToPreferences(listener: () => void) {
-  window.addEventListener("storage", listener)
+  function onStorage(event: StorageEvent) {
+    if (event.key === themeStorageKey || event.key === null) {
+      document.documentElement.dataset.damacaTheme =
+        event.newValue === "dark" ? "dark" : "light"
+    }
+    listener()
+  }
+
+  window.addEventListener("storage", onStorage)
   window.addEventListener(preferenceEvent, listener)
   return () => {
-    window.removeEventListener("storage", listener)
+    window.removeEventListener("storage", onStorage)
     window.removeEventListener(preferenceEvent, listener)
   }
 }
@@ -51,7 +59,7 @@ function getLocale() {
 }
 
 function getDark() {
-  return readPreference("theme") === "dark"
+  return document.documentElement.dataset.damacaTheme === "dark"
 }
 
 const initialLocale = () => "es" as const
@@ -72,29 +80,52 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
   )
   const messages = catalogMessages[locale]
   const destinations = [
-    { href: catalogSections.buttonPath, label: "Button" },
-    { href: catalogSections.textFieldPath, label: "TextField" },
-    {
-      href: `/#${catalogSections.foundations}`,
-      label: messages.shell.foundations,
-    },
+    { section: catalogSections.components, label: messages.home.title },
+    { section: catalogSections.examples, label: messages.home.examples },
+    { section: catalogSections.foundations, label: messages.shell.foundations },
   ]
+  const activeSection = route.startsWith("/components/")
+    ? catalogSections.components
+    : route.startsWith("/examples/")
+      ? catalogSections.examples
+      : undefined
 
   useEffect(() => {
     const titles: Record<string, string> = {
       "/": "",
-      [catalogSections.buttonPath]: "Button",
-      [catalogSections.textFieldPath]: "TextField",
       [catalogSections.subscriptionPath]: messages.subscription.title,
     }
-    const title = titles[route] ?? messages.notFound.title
-    document.documentElement.lang = locale
-    document.title = title
-      ? `${title} · Damaca Design System`
+    const pageTitle =
+      catalogComponents.find(({ href }) => href === route)?.title ??
+      titles[route] ??
+      messages.notFound.title
+    const title = pageTitle
+      ? `${pageTitle} · Damaca Design System`
       : "Damaca Design System"
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", messages.shell.description)
+    document.documentElement.lang = locale
+
+    function updateMetadata() {
+      if (document.title !== title) document.title = title
+      const description = document.querySelector('meta[name="description"]')
+      if (
+        description &&
+        description.getAttribute("content") !== messages.shell.description
+      ) {
+        description.setAttribute("content", messages.shell.description)
+      }
+    }
+
+    updateMetadata()
+    // Next.js can replace prerendered metadata after a client navigation.
+    const observer = new MutationObserver(updateMetadata)
+    observer.observe(document.head, {
+      attributes: true,
+      attributeFilter: ["content"],
+      characterData: true,
+      childList: true,
+      subtree: true,
+    })
+    return () => observer.disconnect()
   }, [locale, messages, route])
 
   const toggleTheme = useCallback(() => {
@@ -109,7 +140,7 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
 
   return (
     <CatalogLanguage value={locale}>
-      <div className="catalog" data-damaca-theme={dark ? "dark" : "light"}>
+      <div className="catalog">
         <a className="skip-link" href={`#${catalogSections.content}`}>
           {messages.shell.skip}
         </a>
@@ -125,7 +156,12 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
             </Link>
             <div className="catalog-actions">
               <IconButton
-                icon={<span className="theme-icon">{dark ? "☀︎" : "☾"}</span>}
+                icon={
+                  <span className="theme-icon">
+                    <span className="theme-moon">☾</span>
+                    <span className="theme-sun">☀︎</span>
+                  </span>
+                }
                 label={themeAction}
                 onClick={toggleTheme}
                 size="small"
@@ -148,15 +184,28 @@ export function CatalogFrame({ children }: { children: ReactNode }) {
         <div className="catalog-layout">
           <nav aria-label={messages.shell.catalog} className="catalog-nav">
             <p>{messages.shell.catalog}</p>
-            {destinations.map(({ href, label }) => (
+            {destinations.map(({ section, label }) => (
               <Link
-                aria-current={route === href ? "page" : undefined}
-                href={href}
-                key={href}
+                aria-current={
+                  activeSection === section ? "location" : undefined
+                }
+                href={`/#${section}`}
+                key={section}
               >
                 {label}
               </Link>
             ))}
+            <div className="catalog-component-links">
+              {catalogComponents.map(({ href, title }) => (
+                <Link
+                  aria-current={route === href ? "page" : undefined}
+                  href={href}
+                  key={title}
+                >
+                  {title}
+                </Link>
+              ))}
+            </div>
           </nav>
           <main
             className="catalog-content"

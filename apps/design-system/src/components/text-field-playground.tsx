@@ -1,5 +1,6 @@
 "use client"
 
+import { Checkbox } from "@damaca/ui/checkbox"
 import { TextField } from "@damaca/ui/text-field"
 import { type ChangeEvent, useCallback, useState } from "react"
 import { CodeExample } from "@/components/code-example"
@@ -15,7 +16,8 @@ export function TextFieldPlayground() {
   const [disabled, setDisabled] = useState(false)
   const [editedEmail, setEditedEmail] = useState<string>()
   const email = editedEmail ?? preview.emailExample
-  const example = `import { TextField } from "@damaca/ui/text-field"
+  const example = `import { Checkbox } from "@damaca/ui/checkbox"
+import { TextField } from "@damaca/ui/text-field"
 import "@damaca/ui/styles.css"
 
 export function Example() {
@@ -64,18 +66,16 @@ export function Example() {
         </div>
         <fieldset className="controls">
           <legend className="visually-hidden">{preview.controls}</legend>
-          <label className="disabled-control">
-            <input checked={showError} onChange={changeError} type="checkbox" />
-            {preview.showError}
-          </label>
-          <label className="disabled-control">
-            <input
-              checked={disabled}
-              onChange={changeDisabled}
-              type="checkbox"
-            />
-            {preview.disabled}
-          </label>
+          <Checkbox
+            checked={showError}
+            label={preview.showError}
+            onChange={changeError}
+          />
+          <Checkbox
+            checked={disabled}
+            label={preview.disabled}
+            onChange={changeDisabled}
+          />
         </fieldset>
       </div>
       <CodeExample code={example} />

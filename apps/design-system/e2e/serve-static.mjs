@@ -28,12 +28,12 @@ serve({
       return new Response(null, { status: 404 })
     }
 
-    const asset = file(path)
-    if (!(await asset.exists())) {
-      return new Response(null, { status: 404 })
-    }
+    const requested = file(path)
+    const exists = await requested.exists()
+    const asset = exists ? requested : file(resolve(root, "404.html"))
 
     return new Response(request.method === "HEAD" ? null : asset, {
+      status: exists ? 200 : 404,
       headers: { "Content-Type": asset.type },
     })
   },

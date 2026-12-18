@@ -3,6 +3,7 @@
 }
 
 html {
+  background: var(--damaca-bg);
   scroll-padding-top: 4.5rem;
   scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
@@ -98,7 +99,8 @@ body {
 }
 
 .language-toggle {
-  inline-size: 2.75rem;
+  min-block-size: 2.5rem;
+  inline-size: 2.5rem;
   padding-inline: 0;
 }
 
@@ -107,6 +109,15 @@ body {
   font:
     1.375rem / 1 system-ui,
     sans-serif;
+}
+
+.theme-sun,
+html[data-damaca-theme="dark"] .theme-moon {
+  display: none;
+}
+
+html[data-damaca-theme="dark"] .theme-sun {
+  display: inline;
 }
 
 .catalog-nav {
@@ -127,7 +138,7 @@ body {
 
 .catalog-nav a {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
@@ -137,6 +148,18 @@ body {
   font-size: 0.875rem;
   font-weight: 650;
   text-decoration: none;
+}
+
+@media (max-width: 24rem) {
+  .catalog-nav {
+    gap: 0.1875rem;
+    padding-inline: 0.375rem;
+  }
+
+  .catalog-nav a {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
 }
 
 .catalog-nav a:hover,
@@ -265,41 +288,22 @@ h3 {
   font-weight: 600;
 }
 
-.controls label {
+.controls .damaca-combo-box label {
   display: grid;
   min-width: 0;
   gap: 0.25rem;
 }
 
-.controls select {
-  width: 100%;
-  min-height: 2.75rem;
-  padding-inline: 0.5rem;
-  border: 1px solid var(--damaca-border);
-  border-radius: var(--damaca-radius);
-  background: var(--damaca-surface);
-  color: var(--damaca-text);
-  font: inherit;
-}
-
-.controls .disabled-control {
-  display: flex;
+.controls .damaca-checkbox {
   grid-column: 1 / -1;
-  align-items: center;
-  min-height: 2.75rem;
-  gap: var(--damaca-space-2);
-  cursor: pointer;
-}
-
-.disabled-control input {
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 0;
-  accent-color: var(--damaca-action);
 }
 
 .example-code {
   border-top: 1px solid var(--damaca-line);
+}
+
+.example-code[open] {
+  padding-bottom: 0.625rem;
 }
 
 summary {
@@ -315,15 +319,6 @@ code,
 pre {
   font-family: var(--damaca-mono);
   font-size: 0.8125rem;
-}
-
-.example-code pre {
-  padding: 0.75rem;
-  margin: 0 0 0.875rem;
-  border-radius: var(--damaca-radius);
-  background: var(--damaca-bg);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .usage {
@@ -506,7 +501,8 @@ pre {
   }
 }
 
-.catalog-nav a[aria-current="page"] {
+.catalog-nav a[aria-current="page"],
+.catalog-nav a[aria-current="location"] {
   background: var(--damaca-subtle);
   color: var(--damaca-text);
 }
@@ -529,22 +525,20 @@ pre {
   border-color: var(--damaca-border);
 }
 
-.component-links span,
-.example-actions output {
+.component-links span {
   color: var(--damaca-muted);
   font-size: 0.875rem;
 }
 
-.text-field-preview > * {
-  width: min(100%, 24rem);
+.component-categories > .damaca-button {
+  inline-size: auto;
+  min-block-size: var(--damaca-control-height);
 }
 
-.example-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--damaca-space-2);
-  margin-bottom: var(--damaca-space-2);
+.text-field-preview > *,
+.combo-box-preview > *,
+.button-playground .preview > .damaca-button {
+  inline-size: min(100%, 16rem);
 }
 
 .subscription-example {
@@ -563,4 +557,177 @@ pre {
   margin: 0.375rem 0 0;
   color: var(--damaca-muted);
   font-size: 0.875rem;
+}
+
+.button-playground .panel-title {
+  padding-block: 0.6rem;
+}
+
+.button-playground .preview,
+.icon-button-docs .preview {
+  min-height: 6rem;
+  padding-block: 0.625rem;
+  align-content: center;
+  gap: var(--damaca-space-2);
+}
+
+.button-playground .preview-status {
+  position: static;
+}
+
+.button-playground .controls {
+  gap: 0.375rem 0.625rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.button-playground .damaca-checkbox {
+  min-height: 2rem;
+}
+
+.button-playground .example-code summary {
+  min-height: 2.25rem;
+}
+
+.catalog-component-links {
+  display: none;
+}
+
+@media (min-width: 46rem) {
+  .catalog-component-links {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    margin-top: 0.375rem;
+    border-top: 1px solid var(--damaca-line);
+  }
+
+  .catalog-component-links a {
+    padding-inline-start: 1.25rem;
+  }
+}
+
+.component-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--damaca-space-2) var(--damaca-space-3);
+}
+
+.component-filters > .damaca-search-field {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+}
+
+.component-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--damaca-space-1);
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.component-group {
+  display: grid;
+  gap: var(--damaca-space-2);
+}
+
+.component-group h2 {
+  font-size: 1.125rem;
+}
+
+.component-empty {
+  color: var(--damaca-muted);
+}
+
+.icon-gallery {
+  padding: 0.875rem;
+  border-top: 1px solid var(--damaca-line);
+}
+
+.icon-gallery h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.icon-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--damaca-space-2);
+  margin: var(--damaca-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-gallery-card {
+  min-width: 0;
+  padding: var(--damaca-space-2);
+  border: 1px solid var(--damaca-line);
+  border-radius: var(--damaca-radius);
+  background: var(--damaca-bg);
+}
+
+.icon-gallery-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--damaca-space-2);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.icon-gallery-number {
+  color: var(--damaca-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-gallery-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--damaca-space-2);
+  min-width: 0;
+  margin: var(--damaca-space-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.icon-gallery-buttons svg,
+.icon-gallery-chatgpt-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-gallery-chatgpt {
+  position: relative;
+  display: grid;
+  place-items: start;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-gallery-chatgpt-mark {
+  background: currentColor;
+  mask: url("/icons/chatgpt-mark.png") center / contain no-repeat;
+}
+
+.icon-gallery-chatgpt-copy {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: 1px;
+  border: 1px solid currentColor;
+  border-radius: 0.1875rem;
+  background: var(--damaca-surface);
+  color: var(--damaca-text);
+}
+
+.icon-gallery-chatgpt-copy svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (max-width: 39rem) {
+  .icon-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
 }

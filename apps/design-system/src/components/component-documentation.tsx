@@ -1,19 +1,25 @@
 "use client"
 
 import { type ReactNode, useId } from "react"
-import { CodeExample } from "@/components/code-example"
 import { useCatalogMessages } from "@/config/catalog-locale"
 
-const componentNames = { button: "Button", textField: "TextField" }
+const componentNames = {
+  button: "Button",
+  checkbox: "Checkbox",
+  comboBox: "ComboBox",
+  textField: "TextField",
+}
 
 export function ComponentDocumentation({
   component,
   children,
+  footer,
 }: {
   component: keyof typeof componentNames
   children: ReactNode
+  footer?: ReactNode
 }) {
-  const { docs, shell } = useCatalogMessages()
+  const { docs } = useCatalogMessages()
   const usageId = useId()
   const componentDocs = docs[component]
 
@@ -49,26 +55,7 @@ export function ComponentDocumentation({
           </dl>
         </details>
       </section>
-      {component === "button" ? (
-        <div className="panel icon-button-docs">
-          <div className="panel-title">
-            <h2>IconButton</h2>
-            <p>{docs.iconButton}</p>
-          </div>
-          <CodeExample
-            code={`import { IconButton } from "@damaca/ui/icon-button"
-import "@damaca/ui/styles.css"
-
-export function Example() {
-  return (
-    <div data-damaca-theme="light">
-      <IconButton icon="☾" label={${JSON.stringify(shell.dark)}} variant="secondary" />
-    </div>
-  )
-}`}
-          />
-        </div>
-      ) : null}
+      {footer}
     </div>
   )
 }

@@ -24,6 +24,18 @@ const es = {
       "Prueba los componentes React de Damaca Apps y copia sus ejemplos.",
     button: "Acciones principales, secundarias y destructivas.",
     textField: "Campos de texto con etiqueta, ayuda y error.",
+    comboBox: "Selección de una opción en una lista desplegable.",
+    checkbox: "Casilla para activar o desactivar una opción.",
+    iconButton: "Acciones con un icono y nombre accesible.",
+    collapsible: "Abre y cierra una sección de contenido.",
+    codeBlock: "Muestra código que se puede copiar al portapapeles.",
+    search: "Buscar componentes",
+    clearSearch: "Limpiar búsqueda",
+    categories: "Categorías",
+    all: "Todas",
+    actions: "Acciones",
+    forms: "Formularios",
+    noResults: "No hay componentes que coincidan con la búsqueda.",
     examples: "Ejemplos",
     subscription: "Prueba un formulario con TextField y Button.",
     foundations:
@@ -85,6 +97,7 @@ const es = {
       ],
       api: [
         ["type", "text (por defecto), email, password, search, tel o url."],
+        ["size", "small o medium. Por defecto, medium."],
         [
           "Props nativas",
           "Admite name, autoComplete, required, disabled, ref y los modos controlado y no controlado.",
@@ -95,8 +108,48 @@ const es = {
         ],
       ],
     } satisfies Documentation,
+    checkbox: {
+      category: "Componentes / Formularios",
+      introduction: "Activa o desactiva una opción independiente.",
+      usageTitle: "Cómo usarlo",
+      usage: [
+        ["label", "Texto visible y pulsable asociado a la casilla."],
+        ["checked", "Valor actual cuando el padre controla la selección."],
+        ["disabled", "Impide interactuar con la casilla."],
+      ],
+      api: [
+        [
+          "Props nativas",
+          "Admite defaultChecked, onChange, name, value y required.",
+        ],
+        ["Teclado", "Tab enfoca la casilla. Espacio alterna su estado."],
+      ],
+    } satisfies Documentation,
+    comboBox: {
+      category: "Componentes / Formularios",
+      introduction: "Elige un valor de una lista fija.",
+      usageTitle: "Cómo usarlo",
+      usage: [
+        ["label", "Etiqueta visible y accesible del control."],
+        ["options", "Opciones con un valor único y una etiqueta visible."],
+        ["value", "Valor seleccionado."],
+      ],
+      api: [
+        ["onValueChange", "Se ejecuta cuando cambia la selección."],
+        ["disabled", "Impide abrir el control."],
+        ["size", "small o medium. Por defecto, medium."],
+        [
+          "Teclado",
+          "Explora con las flechas, selecciona con Enter o Espacio y cancela con Escape. Escribe para buscar una opción.",
+        ],
+      ],
+    } satisfies Documentation,
     iconButton:
       "Usa IconButton para una acción con un icono reconocible, como el selector de tema. Pasa el icono en icon y el nombre accesible en label.",
+    iconButtonGallery: {
+      title: "Galería de iconos",
+      instructions: "Pulsa un botón para previsualizar su estado activo.",
+    },
   },
   preview: {
     title: "Vista previa",
@@ -118,6 +171,13 @@ const es = {
     emailHelp: "Usa la dirección donde quieres recibir avisos.",
     showError: "Mostrar error",
   },
+  comboBox: {
+    label: "Frecuencia",
+    daily: "Diaria",
+    weekly: "Semanal",
+    monthly: "Mensual",
+  },
+  checkbox: { label: "Recibir avisos" },
   code: {
     show: "Ver código",
     copy: "Copiar código",
@@ -159,6 +219,18 @@ const en: typeof es = {
       "Try the Damaca Apps React components and copy their examples.",
     button: "Primary, secondary, and destructive actions.",
     textField: "Text fields with a label, help, and errors.",
+    comboBox: "Pick one option from a dropdown list.",
+    checkbox: "A checkbox for turning an option on or off.",
+    iconButton: "Actions with an icon and an accessible name.",
+    collapsible: "Open and close a section of content.",
+    codeBlock: "Display code with a clipboard action.",
+    search: "Search components",
+    clearSearch: "Clear search",
+    categories: "Categories",
+    all: "All",
+    actions: "Actions",
+    forms: "Forms",
+    noResults: "No components match your search.",
     examples: "Examples",
     subscription: "Try a form with TextField and Button.",
     foundations:
@@ -220,6 +292,7 @@ const en: typeof es = {
       ],
       api: [
         ["type", "text (default), email, password, search, tel, or url."],
+        ["size", "small or medium. Defaults to medium."],
         [
           "Native props",
           "Supports name, autoComplete, required, disabled, ref, and controlled and uncontrolled modes.",
@@ -230,8 +303,48 @@ const en: typeof es = {
         ],
       ],
     },
+    checkbox: {
+      category: "Components / Forms",
+      introduction: "Turn an independent option on or off.",
+      usageTitle: "How to use it",
+      usage: [
+        ["label", "Visible, clickable text associated with the checkbox."],
+        ["checked", "The current value when controlled by the parent."],
+        ["disabled", "Prevents interaction with the checkbox."],
+      ],
+      api: [
+        [
+          "Native props",
+          "Supports defaultChecked, onChange, name, value, and required.",
+        ],
+        ["Keyboard", "Tab focuses the checkbox. Space toggles it."],
+      ],
+    },
+    comboBox: {
+      category: "Components / Forms",
+      introduction: "Choose one value from a fixed list.",
+      usageTitle: "How to use it",
+      usage: [
+        ["label", "A visible and accessible label for the control."],
+        ["options", "Options with a unique value and a visible label."],
+        ["value", "The value currently selected."],
+      ],
+      api: [
+        ["onValueChange", "Called when the selected value changes."],
+        ["disabled", "Prevents opening the control."],
+        ["size", "small or medium. Defaults to medium."],
+        [
+          "Keyboard",
+          "Use the arrow keys to browse, Enter or Space to select, and Escape to cancel. Type to find an option.",
+        ],
+      ],
+    },
     iconButton:
       "Use IconButton for an action with a recognizable icon, such as the header theme control. Pass the icon in icon and its accessible name in label.",
+    iconButtonGallery: {
+      title: "Icon gallery",
+      instructions: "Press a button to preview its active state.",
+    },
   },
   preview: {
     title: "Preview",
@@ -253,6 +366,13 @@ const en: typeof es = {
     emailHelp: "Use the address where you want to receive alerts.",
     showError: "Show error",
   },
+  comboBox: {
+    label: "Frequency",
+    daily: "Daily",
+    weekly: "Weekly",
+    monthly: "Monthly",
+  },
+  checkbox: { label: "Receive alerts" },
   code: {
     show: "View code",
     copy: "Copy code",

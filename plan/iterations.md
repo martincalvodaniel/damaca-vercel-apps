@@ -323,3 +323,62 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: sol y luna con acciones accesibles; selector EN/ES junto al tema; traducción de navegación, fichas, ejemplos, validación y copia; selección persistente sin perder el contexto de la página.
 - Validación: Biome, tipos, pruebas del paquete, build estático y Playwright en escritorio y a 320 px.
 - [Evidencia](iteration-log.md#agw-34--tema-e-idioma-del-catálogo).
+
+## AGW-35 — Controles compactos y ComboBox
+
+- Estado: `validated`.
+- Objetivo: compactar Button y su vista previa y sustituir los selectores de variante y tamaño por un ComboBox propio.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: React, tokens y botón compartidos. Capacidad inicial el 8 de diciembre de 2026: 92% de 5 h y 88% de 7 d restantes.
+- Aceptación: menos altura y separación en Button y en los controles de su vista previa. ComboBox reutilizable, documentado en ambos idiomas y operable por teclado y puntero. Aplicar el tema guardado antes de hidratar, también al abrir la 404.
+- Validación: Biome, tipos, build estático, pruebas de componentes y Playwright en escritorio y a 320 px. Comparar dimensiones y verificar selección, cancelación, foco y desactivación. Comprobar la 404 con los scripts de React bloqueados.
+- [Evidencia](iteration-log.md#agw-35--controles-compactos-y-combobox).
+
+## AGW-36 — Navegación y medidas compartidas de controles
+
+- Estado: `validated`.
+- Objetivo: añadir ComboBox al menú y unificar altura, anchura, padding, margen y tamaño de texto en Button, TextField y ComboBox.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: tokens y controles del paquete, catálogo bilingüe y Playwright. Capacidad inicial el 8 de diciembre de 2026: 75% de 5 h y 86% de 7 d restantes.
+- Aceptación: enlace directo desde la barra móvil y de escritorio; medidas comunes por tamaño y fichas con la misma anchura de ejemplo. Ningún desplazamiento horizontal a 320 px.
+- Validación: Biome, tipos, build estático y pruebas del paquete y del catálogo. Comparar estilos calculados y probar la navegación en Chromium de escritorio y a 320 px.
+- [Evidencia](iteration-log.md#agw-36--navegación-y-medidas-compartidas-de-controles).
+
+## AGW-37 — Checkbox reutilizable e índice del catálogo
+
+- Estado: `validated`.
+- Objetivo: extraer Checkbox a la biblioteca y usarlo en los ejemplos de Button y TextField. Adaptar la navegación móvil a un índice con búsqueda y categorías.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: controles nativos, tokens y catálogo bilingüe. Capacidad inicial el 8 de diciembre de 2026: 66% de 5 h y 84% de 7 d restantes.
+- Aceptación: etiqueta pulsable, foco visible, estados marcado y desactivado, y ficha con ejemplo copiable en ambos idiomas. En móvil se muestran Componentes, Ejemplos y Fundamentos. El índice enlaza todas las fichas y permite buscar y filtrar por categoría.
+- Validación: Biome, tipos, build y pruebas del paquete y Chromium a 320 px y en escritorio.
+- [Evidencia](iteration-log.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo).
+
+## AGW-38 — SearchField reutilizable y ficha de IconButton
+
+- Estado: `validated`.
+- Objetivo: extraer el buscador del índice y mover IconButton a una ficha independiente.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: controles compartidos, estilos de ComboBox, React y exportación estática. Capacidad inicial el 8 de diciembre de 2026: 25% de 5 h y 78% de 7 d restantes.
+- Aceptación: el botón de limpiar usa el token de peligro y sigue visible con texto aunque se pierda el foco. Las sugerencias se ofrecen opcionalmente, comparten el estilo de ComboBox y permiten abrir una ficha por teclado o puntero. IconButton tiene ruta propia y el enlace anterior conduce a ella.
+- Validación: Biome, tipos, pruebas de `@damaca/ui`, exportación estática y Chromium en escritorio y a 320 px.
+- [Evidencia](iteration-log.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton).
+
+## AGW-39 — Controles más compactos
+
+- Estado: `validated`.
+- Objetivo: reducir la altura y el padding de los controles compartidos y retirar el enlace visible a IconButton de Button.
+- Rutas: `packages/ui/**`, `apps/design-system/**` y planificación raíz.
+- Dependencias: tokens compartidos y catálogo. Capacidad inicial: 17% de 5 h y 77% de 7 d restantes.
+- Aceptación: controles de 36 y 30 px según tamaño, con medidas comunes. El enlace anterior por ancla sigue redirigiendo.
+- Validación: Biome, tipos y pruebas de Chromium en ambos tamaños de pantalla.
+- [Evidencia](iteration-log.md#agw-39--controles-más-compactos).
+
+## AGW-40 — Desplegable y bloque de código
+
+- Estado: `validated`.
+- Objetivo: extraer Collapsible y CodeBlock y colocar un icono de copia arriba a la derecha.
+- Rutas: `packages/ui/**`, catálogo y planificación raíz.
+- Dependencias: detalles nativos, IconButton y Clipboard API. Capacidad inicial: 13% de 5 h y 76% de 7 d restantes.
+- Aceptación: ejemplos existentes desplegables, copia por teclado y mensajes traducidos. Validación con Biome, tipos y Chromium.
+- [Evidencia](iteration-log.md#agw-40--desplegable-y-bloque-de-código).

@@ -16,6 +16,7 @@ export interface Commission {
   concepts: PaymentConcept[]
   vat: number
   paymentId?: string
+  paymentDate?: string
   // A durable reservation allows safe retries after creation or linking fails.
   paymentGeneration?: CommissionPaymentGeneration
   createdAt: Date
@@ -51,5 +52,8 @@ export function partitionCommissions(commissions: readonly Commission[]) {
     if (commission.paymentId) withPayment.push(commission)
     else withoutPayment.push(commission)
   }
+  withPayment.sort((a, b) =>
+    (b.paymentDate ?? "").localeCompare(a.paymentDate ?? "")
+  )
   return { withoutPayment, withPayment }
 }

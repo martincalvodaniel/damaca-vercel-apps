@@ -96,3 +96,15 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-33](iterations.md#agw-33--textfield-y-enlaces-del-catálogo) añade `TextField` a la API pública del paquete y fichas con enlaces directos y ejemplos copiables para `Button` y `TextField`.
 
 [AGW-34](iterations.md#agw-34--tema-e-idioma-del-catálogo) incorpora `IconButton` y la selección persistente de español o inglés en el catálogo.
+
+[AGW-35](iterations.md#agw-35--controles-compactos-y-combobox) incorpora ComboBox, compacta los botones y aplica el tema guardado antes de la hidratación.
+
+[AGW-36](iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) unifica las medidas de Button, TextField y ComboBox y añade ComboBox a la barra del catálogo.
+
+[AGW-37](iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) añade Checkbox y agrupa la navegación móvil en Componentes, Ejemplos y Fundamentos.
+
+[AGW-38](iterations.md#agw-38--searchfield-reutilizable-y-ficha-de-iconbutton) incorpora SearchField con sugerencias opcionales y da a IconButton una ficha independiente.
+
+[AGW-39](iterations.md#agw-39--controles-más-compactos) reduce las alturas comunes a 36 y 30 px y compacta el padding.
+
+[AGW-40](iterations.md#agw-40--desplegable-y-bloque-de-código) extrae Collapsible y CodeBlock para los ejemplos copiables.

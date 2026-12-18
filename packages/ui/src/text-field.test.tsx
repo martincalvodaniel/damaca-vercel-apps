@@ -51,3 +51,12 @@ describe("TextField", () => {
     expect(markup).not.toContain("aria-describedby")
   })
 })
+
+it("supports a compact design size alongside the native character width", () => {
+  const compact = renderToStaticMarkup(<TextField label="Name" size="small" />)
+  const native = renderToStaticMarkup(<TextField label="Name" size={20} />)
+
+  expect(compact).toContain('data-size="small"')
+  expect(native).toContain('data-size="medium"')
+  expect(native).toContain(' size="20"')
+})

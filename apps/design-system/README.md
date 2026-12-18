@@ -38,6 +38,8 @@ export function Example() {
 }
 ```
 
+El buscador se importa desde `@damaca/ui/search-field`. Se controla con `value` y `onValueChange`. Para mostrar sugerencias, pasa `suggestions` con las opciones que coinciden con la búsqueda y una función `onSelect`. Omite `suggestions` para usar solo la búsqueda y el borrado.
+
 Consulta el [plan](plan/master.md) para el alcance del primer corte.
 
 ## Prueba de navegador

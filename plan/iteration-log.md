@@ -93,51 +93,29 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-24 — Diseño compacto en móvil](archive/2026-12-08/iteration-log.md#agw-24--diseño-compacto-en-móvil).
 
-## AGW-25 — Retirar un workspace y actualizar el inventario
+<a id="agw-25--retirar-un-workspace-y-actualizar-el-inventario"></a>
 
-- Inicio el 11 de noviembre de 2026 a las 11:00 CET, con 99 % de 5 h y 67 % de 7 d disponibles. [Aceptación](iterations.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
-- Retirado el workspace solicitado y regenerado `bun.lock`. La comprobación del README confirmó las nueve aplicaciones, sus puertos y los enlaces locales. La búsqueda de referencias al workspace retirado quedó vacía.
-- Pasaron `bun install --frozen-lockfile`, `bun run turbo ls`, las seis pruebas de `bun run test:generator` y `git diff --check`. Biome incremental terminó con cero archivos aplicables. El código de las aplicaciones activas queda fuera del alcance de las comprobaciones de tipos y builds de este corte.
+- [AGW-25 — Retirar un workspace y actualizar el inventario](archive/2026-12-08/iteration-log.md#agw-25--retirar-un-workspace-y-actualizar-el-inventario).
 
-## AGW-26 — Verificar la selección de base MongoDB
+<a id="agw-26--verificar-la-selección-de-base-mongodb"></a>
 
-- [Criterios](iterations.md#agw-26--verificar-la-selección-de-base-mongodb). Inicio a las 11:18 CET del 11 de noviembre de 2026, con 95 % de 5 h y 66 % de 7 d disponibles.
-- Ebrias seleccionaba su valor predeterminado incluso con `MONGODB_DB` configurado. Tras el cambio, se verificaron el override y el valor predeterminado en desarrollo, integración y producción. Better Auth, los repositorios y los scripts usan la misma conexión.
-- Confirmados el override y el valor predeterminado en Billing, Dalis Home, Dalis Tasks, Hub y una app generada con `mongo-google`. Pasó la regresión de Damaca POCs. Las comprobaciones observaron la base seleccionada en el driver con configuración ficticia y sin conexión a MongoDB.
-- Pasaron las seis pruebas del generador, los tipos y el build de Ebrias, Biome y `git diff --check`.
+- [AGW-26 — Verificar la selección de base MongoDB](archive/2026-12-08/iteration-log.md#agw-26--verificar-la-selección-de-base-mongodb).
 
-## AGW-27 — Iconos de Damaca Secrets
+<a id="agw-27--iconos-de-damaca-secrets"></a>
 
-- Capacidad inicial de Codex de 59 % en 5 horas y 33 % en 7 días.
-- El generador compartido produce el favicon ICO, los PNG de 192 y 512 px, la variante maskable, el icono de Apple de 180 px y el SVG del Hub. El manifiesto y los recursos de instalación forman parte de la interfaz disponible sin conexión.
-- Pasaron Biome, TypeScript y el build Webpack. Se verificaron los tres tamaños del ICO, las dimensiones PNG, los metadatos de la página de acceso y HTTP 200 para cada recurso y el manifiesto.
-- La API de Vercel confirmó la carga y la lectura posterior del avatar de Damaca Secrets. La instalación en un dispositivo real sigue pendiente.
-- El commit queda local porque `int` contiene el commit ajeno sin publicar `44e6431`.
+- [AGW-27 — Iconos de Damaca Secrets](archive/2026-12-08/iteration-log.md#agw-27--iconos-de-damaca-secrets).
 
-## AGW-28 — Instalación uniforme de webapps
+<a id="agw-28--instalación-uniforme-de-webapps"></a>
 
-- [Alcance y aceptación](iterations.md#agw-28--instalación-uniforme-de-webapps). Inicio en `int`, árbol limpio y base remota `f3830f7`. Capacidad inicial del 89% en 5h y 23% en 7d.
-- Diez manifiestos con los nombres acordados y sufijo de integración. Metadatos de instalación alineados, arte local para los manifiestos nuevos y referencia Git incluida en la clave de caché. La regla se aplica en las dos bases del generador y está documentada en AGENTS.md.
-- Biome, tipos, pruebas de los 10 workspaces con suites y seis pruebas del generador correctos. Las integraciones que requieren MongoDB aislado conservaron sus exclusiones. El primer pase restringido no pudo abrir el puerto local que usa la suite de identidad y pasó al ejecutarla con acceso a ese puerto.
-- Compiladas las diez apps para cada rama y contrastados los 20 manifiestos generados. Se usó Webpack donde Turbopack falló por fuentes o puertos locales. Las rutas de inicio y los identificadores existentes se conservaron.
-- Por HTTP local con el build de `int` se verificaron en las diez apps los manifiestos e iconos públicos y el enlace al manifiesto, `application-name` y título Apple en el HTML. Los procesos que sirven rutas dinámicas recibieron la misma referencia Git que el build. No se realizó una instalación en un dispositivo Android.
+- [AGW-28 — Instalación uniforme de webapps](archive/2026-12-08/iteration-log.md#agw-28--instalación-uniforme-de-webapps).
 
-## AGW-29 — Actualizar dependencias del monorepo
+<a id="agw-29--actualizar-dependencias-del-monorepo"></a>
 
-- [Aceptación](iterations.md#agw-29--actualizar-dependencias-del-monorepo). Inicio en `int` con cambios locales en el catálogo y lockfile. Capacidad inicial del 66% en 5h y 19% en 7d.
-- La instalación congelada y los tipos de los 12 workspaces pasan. Los mocks de índices de cuatro apps aceptan las opciones opcionales de MongoDB 7.9 sin cambiar las pruebas de comportamiento. Se sincronizó la versión del esquema de Biome.
-- Pasaron las seis pruebas del generador y nueve de las diez suites del monorepo. Web Push 4 entregó una petición cifrada con VAPID a un servidor HTTPS local y conservó el tipo y el código de error para respuestas 404 y 410.
-- La suite de identidad pasa 18 de 18 en la versión base. En el lote actualizado pasan 12 y fallan 6. El mismo fallo se reproduce en una copia aislada al actualizar únicamente Better Auth y su proveedor OAuth a 1.7.23. El primer fallo devuelve la redirección al Hub en lugar de a la app consumidora.
-- El fallo de autenticación impide validar el lote. Quedan por resolver esa incompatibilidad y pasar los builds. Los cambios se conservan localmente.
+- [AGW-29 — Actualizar dependencias del monorepo](archive/2026-12-08/iteration-log.md#agw-29--actualizar-dependencias-del-monorepo).
 
-- Resolución: la actualización exige HTTPS para los callbacks web. Se conserva el flujo HTTP local con una excepción que solo se activa cuando la URL del Hub es HTTP de loopback y el destino también es de loopback. Better Auth sigue exigiendo que el callback esté registrado. La prueba rechaza destinos HTTP externos y rutas de loopback sin registrar.
-- Validación final: instalación congelada, Biome, tipos en los 12 workspaces, 18 pruebas de identidad, 10 suites, 6 pruebas del generador y builds de las diez apps y los paquetes compartidos. Las pruebas que requieren MongoDB aislado conservan sus omisiones. La autenticación se probó con servidores locales.
+<a id="agw-30--generar-los-iconos-de-damaca-digest"></a>
 
-## AGW-30 — Generar los iconos de Damaca Digest
-
-- [Aceptación](iterations.md#agw-30--generar-los-iconos-de-damaca-digest). Inicio en `int`, árbol limpio, base `8571cd0` y capacidad inicial del 68% en 5h y 53% en 7d.
-- El generador raíz produjo ICO 16/32/48, PNG de 192/512, variante maskable opaca y Apple Touch de 180 px desde un SVG de Digest. El PNG de 512 px queda disponible para el avatar de Vercel.
-- Pasaron Biome y tipos. Los builds Webpack de `main` e `int` sirvieron por HTTP los manifiestos, vínculos HTML, favicon, SVG y los PNG con sus dimensiones esperadas. La instalación en Android y la carga del avatar a Vercel no se realizaron.
+- [AGW-30 — Generar los iconos de Damaca Digest](archive/2026-12-08/iteration-log.md#agw-30--generar-los-iconos-de-damaca-digest).
 
 ## AGW-31 — Hacer recuperable la inicialización de la plantilla MongoDB
 
@@ -172,3 +150,46 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - El tema usa `@damaca/ui/icon-button` con un nombre accesible y un icono de sol o luna. EN/ES alterna un diccionario cliente español/inglés y actualiza el idioma del documento. Ambos controles guardan su preferencia local. La traducción conserva la ruta, los valores editados y el estado del ejemplo.
 - Cubiertos portada, navegación, fichas, ejemplos, mensajes del formulario y de copia, título y página de error. El HTML estático inicial sigue en español y las preferencias se aplican al iniciar el cliente.
 - Pasaron instalación congelada, Biome, tipos, cinco pruebas unitarias y ocho de Chromium a 320 px y 1440 px sobre la exportación estática. Se comprobaron visualmente las dos configuraciones de la cabecera y se verificó la página de error en ambos idiomas y el manifiesto de instalación de `int`.
+
+## AGW-35 — Controles compactos y ComboBox
+
+[Aceptación](iterations.md#agw-35--controles-compactos-y-combobox) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- Button reduce la altura mínima de 48 a 40 px y de 44 a 34 px en tamaño pequeño. Los ComboBox de variante y tamaño miden 34 px. La vista previa reduce sus márgenes internos y el espacio alrededor de los controles.
+- `@damaca/ui/combo-box` incorpora un selector cerrado con lista propia, foco y selección separados, búsqueda por escritura y soporte de ratón y toque. El catálogo incluye ficha interactiva y código en español e inglés.
+- Con React bloqueado, la 404 devolvía claro pese a tener oscuro guardado. Un script inline en la cabecera aplica el tema al documento antes de dibujar el contenido. La prueba pasó después para la 404 y la ficha TextField.
+- Pasaron Biome, tipos, cinco pruebas unitarias, build estático y catorce pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó que el menú abierto se mantiene visible dentro del viewport. Chromium expone el nombre, el valor y las opciones en el árbol de accesibilidad.
+
+## AGW-36 — Navegación y medidas compartidas de controles
+
+[Aceptación](iterations.md#agw-36--navegación-y-medidas-compartidas-de-controles) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- ComboBox figura en la barra y su enlace indica la ficha activa. Button, TextField y ComboBox comparten anchura fluida, tokens de altura y padding y las mismas métricas de texto. Las fichas limitan la anchura del control a 16 rem.
+- La prueba comparó los rectángulos y estilos calculados de los tres controles. A 320 px y en escritorio los ejemplos midieron 256 × 40 px con tipografía de 16 px, interlineado de 20 px, padding de 4 × 12 px y margen cero. El tamaño pequeño compartido mantiene 34 px de alto.
+- Pasaron Biome, tipos, seis pruebas del paquete y 16 pruebas de Chromium sobre la exportación estática. Se inspeccionaron las barras de navegación de 320 px y 1440 px y se verificó la ausencia de desplazamiento horizontal.
+
+## AGW-37 — Checkbox reutilizable e índice del catálogo
+
+[Aceptación](iterations.md#agw-37--checkbox-reutilizable-e-índice-del-catálogo) · [Plan del catálogo](../apps/design-system/plan/master.md).
+
+- `@damaca/ui/checkbox` envuelve la casilla nativa con su etiqueta y comparte los estilos de foco y desactivación. Button y TextField lo usan en sus vistas previas. La ficha incluye código copiable en español e inglés.
+- La barra móvil muestra Componentes, Ejemplos y Fundamentos. El índice busca por nombre o descripción, agrupa las fichas y filtra Acciones o Formularios. Los accesos directos se mantienen en el lateral de escritorio.
+- La suite detectó que un título prerenderizado podía reemplazar el título traducido en una navegación cliente. Un observador de la cabecera vuelve a aplicar el título y la descripción activos.
+- Pasaron Biome, tipos, siete pruebas unitarias, build estático y veinte pruebas de Chromium a 320 px y en escritorio. La inspección visual confirmó los tres destinos visibles en móvil y el índice con búsqueda y categorías en ambos tamaños.
+
+## AGW-38 — SearchField reutilizable y ficha de IconButton
+
+- El índice usa SearchField. La × se mantiene visible con texto y toma el color de `--damaca-danger`. Las sugerencias siguen la categoría activa, usan los estilos de ComboBox y abren las fichas al seleccionarlas. Se pueden omitir mediante la API del componente.
+- La ficha de IconButton, su ejemplo y las 72 variantes se sirven en `/components/icon-button/`. El ancla anterior abre la nueva ruta y conserva un enlace directo en Button.
+- Pasaron los tipos de ambas áreas, las 9 pruebas de `@damaca/ui`, la exportación estática y las 28 pruebas de Chromium a 320 px y en escritorio. La comparación visual y de estilos calculados confirmó las mismas dimensiones para las opciones de ambos controles y la ausencia de desplazamiento horizontal.
+
+## AGW-39 — Controles más compactos
+
+- Los tokens comunes pasan de 40 y 34 px a 36 y 30 px, con padding vertical de 2 px. IconButton pasa a 44 y 40 px. Se redujo el espacio de las vistas previas de Button e IconButton.
+- Se retiró el enlace visible en Button. Se conserva la redirección del ancla anterior.
+- Pasaron los tipos, las 9 pruebas de UI y las 28 pruebas de Chromium, incluidas las medidas y la redirección a 320 px y en escritorio.
+
+## AGW-40 — Desplegable y bloque de código
+
+- Collapsible y CodeBlock se exportan desde el paquete compartido. El bloque usa un icono de copia arriba a la derecha y conserva el nombre accesible y la confirmación traducida.
+- Pasaron tipos, las 9 pruebas del paquete y las 28 pruebas de Chromium a 320 px y en escritorio. La prueba de suscripción verifica el teclado y el contenido del portapapeles.
