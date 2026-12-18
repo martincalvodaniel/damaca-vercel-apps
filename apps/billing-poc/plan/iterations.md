@@ -183,7 +183,7 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Dependencias: breakpoint `xl` y slot de acciones existentes.
 - Aceptación: escritorio sin Billing/título de página; menú antes de acciones/buscador, con orden de foco coherente; móvil conserva título, acciones y menú actuales; todas las páginas y ambos temas.
 - Validación: Biome, tipos, suite y build de billing; revisión de clases responsive y DOM.
-- Evidencia: [BILL-18](iteration-log.md#bill-18--navegación-de-escritorio).
+- Evidencia: [BILL-18](archive/2026-12-18/bill-18.md).
 
 ## BILL-19 — Controles de cabecera en navegación de escritorio
 
@@ -275,3 +275,13 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Aceptación: `billing-int` en `int`, `billing` por defecto, sello rojo sobre fondo neutro en las variantes opacas.
 - Validación: manifiesto en ambas ramas simuladas, píxeles de fondo, lint, tipos, pruebas y build.
 - Evidencia: [BILL-27](iteration-log.md#bill-27--identidad-de-instalación).
+
+## BILL-28 — Orden por fecha de pago
+
+- Estado: `validated`.
+- Objetivo: ordenar los desplegables de Encargos y Cocciones del pago más reciente al más antiguo.
+- Rutas: listado compartido de encargos y cocciones, entidad y prueba de encargos, repositorio de pagos y planificación de Billing.
+- Dependencias: fecha del pago vinculado y revalidación SWR existente.
+- Aceptación: ordenar los registros pagados por la fecha vigente de su pago; ubicar los pagos sin fecha al final y conservar el orden de los pendientes.
+- Validación: prueba de orden con fechas límite distintas de las de pago, Biome, tipos, suite y build.
+- Evidencia: [BILL-28](iteration-log.md#bill-28--orden-por-fecha-de-pago).

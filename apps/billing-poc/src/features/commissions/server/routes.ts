@@ -54,7 +54,18 @@ export function createCommissionRoutes(resource: "commissions" | "firings") {
     try {
       const denied = await requireAuth()
       if (denied) return denied
-      return NextResponse.json({ commissions: await commissions.findAll() })
+      const items = await commissions.findAll()
+      const paymentDates = await payments.findDatesByIds(
+        items.flatMap(({ paymentId }) => (paymentId ? [paymentId] : []))
+      )
+      return NextResponse.json({
+        commissions: items.map((item) => ({
+          ...item,
+          paymentDate: item.paymentId
+            ? paymentDates.get(item.paymentId)
+            : undefined,
+        })),
+      })
     } catch (error) {
       return failure(error)
     }

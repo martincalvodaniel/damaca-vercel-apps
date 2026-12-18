@@ -9,11 +9,18 @@ const base: Commission = {
   createdAt: new Date("2026-01-01"),
   updatedAt: new Date("2026-01-01"),
 }
-it("groups only by a generated payment link and sorts both groups by deadline", () => {
+it("groups by payment link and sorts paid work by payment date", () => {
   const items: Commission[] = [
-    { ...base, _id: "paid-undated", paymentId: "p1" },
+    { ...base, _id: "paid-undated", paymentId: "p1", dueDate: "2026-10-01" },
+    { ...base, _id: "paid-new", paymentId: "p3", paymentDate: "2026-12-01" },
     { ...base, _id: "prepaid", prepaidAmount: 25.5, dueDate: "2026-11-12" },
-    { ...base, _id: "paid-dated", paymentId: "p2", dueDate: "2026-11-01" },
+    {
+      ...base,
+      _id: "paid-dated",
+      paymentId: "p2",
+      paymentDate: "2026-11-01",
+      dueDate: "2026-11-01",
+    },
     {
       ...base,
       _id: "pending",
@@ -28,6 +35,7 @@ it("groups only by a generated payment link and sorts both groups by deadline", 
   ]
   const groups = partitionCommissions(items)
   expect(groups.withPayment.map((item) => item._id)).toEqual([
+    "paid-new",
     "paid-dated",
     "paid-undated",
   ])
