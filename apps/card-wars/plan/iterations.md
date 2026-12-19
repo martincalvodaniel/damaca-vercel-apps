@@ -1,5 +1,7 @@
 # Iteraciones de producto
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Este archivo es la fuente única del estado de las iteraciones. Sigue el [workflow raíz](../../../plan/workflow.md).
 
 ## 01 — MVP de partidas y marcador

@@ -1,8 +1,8 @@
 # Registro de entregas transversales
 
-Las evidencias AGW-01 y AGW-02 están en el [archivo del 31 de octubre](archive/2026-10-31/README.md); AGW-03 y AGW-04, en el [archivo del 1 de noviembre](archive/2026-11-01/README.md).
+> Historical reference. Check the [current workflow](workflow.md) for tracking and delivery.
 
-Los hechos de publicación se verifican en Git. El estado normativo está en [iterations.md](iterations.md); este registro conserva evidencia, límites e incidentes observados.
+Las evidencias AGW-01 y AGW-02 están en el [archivo del 31 de octubre](archive/2026-10-31/README.md); AGW-03 y AGW-04, en el [archivo del 1 de noviembre](archive/2026-11-01/README.md).
 
 <a id="agw-01-centralizar-el-flujo-y-el-contrato-documental"></a>
 <a id="agw-02-generación-de-apps-con-turborepo"></a>
@@ -196,3 +196,11 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 - UI SDK React y Core, fijados a 0.1.0-beta.26, aportan Button, Input y la búsqueda por teclado del ComboBox. Checkbox y Collapsible conservan su semántica HTML nativa.
 - Pasaron Biome, tipos, las 9 pruebas de UI y las 28 pruebas de Chromium del catálogo. En Storybook se comprobaron las ocho fichas, interacciones con teclado, portapapeles y suscripción a 320 y 1440 px, con ambos temas. Verificados por HTTP los manifiestos de main e int, sus metadatos HTML y los iconos de 192 y 512 px.
 - Pasaron los builds de Card Wars y Pocha Score y la prueba en navegador de los ajustes y la cancelación a 320 y 1440 px. La app Storybook queda disponible como compilación estática.
+
+## AGW-43 — Simplificar el seguimiento de entregas
+
+- Alcance y aceptación en [AGW-43](iterations.md#agw-43--simplificar-el-seguimiento-de-entregas).
+- Instrucciones y documentación alineadas con seguimiento directo para cambios acotados e Issues para trabajo complejo. Los planes maestros conservan las decisiones de producto y los registros anteriores mantienen sus rutas.
+- Los dos starters generan las instrucciones de la app con un enlace al workflow raíz. `bun run test:generator` ejecutó 6 pruebas y 65 comprobaciones correctas, incluida la generación de ambos modos sin el directorio de planificación. La primera prueba detectó que se copiaban los dos directorios vacíos que habían quedado en el árbol de trabajo. Se retiraron y se volvió a ejecutar la suite.
+- Biome comprobó los 50 archivos editados tras corregir formato en nueve. Se verificaron 83 enlaces locales añadidos o actualizados y `git diff --check`.
+- La prueba de continuidad de Billing queda para las próximas entregas reales que permitan comparar ambos casos.

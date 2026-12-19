@@ -1,6 +1,6 @@
 # Product iterations
 
-This file is the source of iteration status. Follow the [root workflow](../../../plan/workflow.md). Evidence belongs in the [delivery log](iteration-log.md).
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
 
 ## 01 — Google access and app foundation
 

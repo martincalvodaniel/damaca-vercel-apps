@@ -1,5 +1,7 @@
 # Registro de entregas de Damaca Digest
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 [Entregas archivadas el 2026-11-16](archive/2026-11-16/iteration-log.md).
 
 [Entregas archivadas el 2026-11-21](archive/2026-11-21/iteration-log.md).

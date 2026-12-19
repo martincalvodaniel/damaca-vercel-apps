@@ -55,7 +55,7 @@ Abre [localhost:@@APP_PORT@@](http://localhost:@@APP_PORT@@). La ruta `/` requie
 2. Cambia `name` en `package.json` y actualiza `bun.lock` con Bun. Adapta la marca en `src/app/layout.tsx`, `src/features/home/components/home-screen.tsx`, `src/components/shared/app-navigation.tsx`, `src/features/auth/components/sign-in-card.tsx` y el favicon. Añade los recursos de marca propios en `public/` cuando los necesites.
 3. La UI de la plantilla está íntegramente en inglés y declara `lang="en"`. Si cambias el idioma del producto, alinea todos los textos visibles y accesibles; no hay un sistema de traducciones.
 4. Crea secretos y credenciales OAuth propios. Configura al menos un administrador en `ALLOWED_EMAILS` y una base de datos independiente; no reutilices datos ni credenciales del repositorio de origen.
-5. Completa [el plan del producto](plan/master.md) y la iteración `01` en [el orden de entregas](plan/iterations.md) antes de desarrollar funcionalidades.
+5. Documenta el alcance del producto cuando esté definido y usa una issue si el trabajo necesita seguimiento.
 6. Implementa el dominio bajo `src/features/<feature>/`, valida entradas con esquemas compartidos y registra colecciones e índices junto con las consultas que los necesitan.
 7. Configura hosting, variables y verificaciones del entorno de destino. El flujo autoriza commit y push a `origin/int`; el merge y push de `main` corresponden al usuario. Hosting, producción y automatizaciones requieren su configuración y autorización específicas.
 
@@ -84,7 +84,6 @@ Una lista vacía de administradores impide administrar, aunque los usuarios prev
 ## Organización
 
 ```text
-plan/                  Objetivo, decisiones, iteraciones y evidencias
 src/app/               Páginas, layouts y route handlers
 src/features/          Componentes, hooks y acciones por dominio
 src/components/        Componentes genéricos reutilizables
@@ -125,11 +124,11 @@ Las dos entradas rechazan destinos que no cumplan sus guardias de aislamiento y 
 
 ## Trabajar con agentes
 
-Empieza por [AGENTS.md](AGENTS.md), el [plan maestro](plan/master.md), las [iteraciones](plan/iterations.md), el [registro](plan/iteration-log.md) y el [workflow común](../../plan/workflow.md). El flujo define alcance y aceptación antes de editar, entrega cambios pequeños, registra las pruebas y deja el siguiente paso listo para otra sesión. `CLAUDE.md` remite a las mismas reglas.
+Empieza por [AGENTS.md](AGENTS.md) y el [workflow común](../../plan/workflow.md). `CLAUDE.md` remite a las mismas reglas. Define el objetivo y las comprobaciones pertinentes para el cambio.
 
 Ejemplo de petición inicial:
 
-> Lee AGENTS.md y plan/master.md. Quiero crear [producto] para [usuarios]. Concreta el MVP, las decisiones pendientes y las primeras iteraciones. Implementa la primera entrega autorizada y valida su aceptación.
+> Lee AGENTS.md. Quiero crear [producto] para [usuarios]. Concreta el MVP, las decisiones pendientes y las primeras entregas. Implementa la primera entrega autorizada y valida su aceptación.
 
 Consulta el [flujo agéntico común](../../plan/workflow.md) para delegación, capacidad, cierre y publicación. Este documento mantiene únicamente los límites del producto de la plantilla.
 

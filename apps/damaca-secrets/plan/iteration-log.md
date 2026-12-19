@@ -1,5 +1,7 @@
 # Delivery log
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Record observed evidence for completed iterations here. See [archived evidence](archive/2026-11-13/iteration-log.md) for iterations 01 and 02 and [offline, preview, and startup evidence](archive/2026-11-15/iteration-log.md) for iterations 03 through 05. See [controls and generation evidence](archive/2026-11-20/iteration-log.md) for iterations 06 through 08.
 
 ## 19 — Shared IconButton

@@ -31,4 +31,4 @@ bun run build --filter=@damaca/pocha-score
 
 Verifica persistencia local y navegación offline en la vista previa. Registra por separado la inspección visual, instalación nativa y cualquier limitación del navegador.
 
-Consulta [AGENTS.md](AGENTS.md), el [plan maestro](plan/master.md), las [iteraciones](plan/iterations.md), el [registro](plan/iteration-log.md) y el [workflow raíz](../../plan/workflow.md). La retirada del login y el retorno al modo offline se registran en [AGW-08 raíz](../../plan/iterations.md#agw-08--public-games-and-hub-managed-oidc-clients).
+Sigue las [instrucciones de la app](AGENTS.md) y el [workflow raíz](../../plan/workflow.md). La retirada del login y el retorno al modo offline se registran en [AGW-08 raíz](../../plan/iterations.md#agw-08--public-games-and-hub-managed-oidc-clients).

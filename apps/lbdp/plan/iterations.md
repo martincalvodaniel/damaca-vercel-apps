@@ -1,5 +1,7 @@
 # Iteraciones LBDP
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## LBDP-01 — Esqueleto público
 
 - Estado: `validated`.

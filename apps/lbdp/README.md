@@ -50,6 +50,6 @@ No hay dominio personalizado, variables de negocio ni producción desplegada por
 
 ## Plan y decisiones pendientes
 
-[Plan maestro](plan/master.md), [iteraciones](plan/iterations.md) y [evidencia](plan/iteration-log.md). La integración y reglas de comercio siguen en el [dossier](../../docs/research/la-bottega-di-pali/README.md).
+[Plan maestro](plan/master.md), [iteraciones históricas](plan/iterations.md) y [evidencia histórica](plan/iteration-log.md). La integración y reglas de comercio siguen en el [dossier](../../docs/research/la-bottega-di-pali/README.md).
 
 Validación pendiente en [LBDP-03](plan/iterations.md#lbdp-03--reparar-el-lanzador-de-instalación-de-vercel): la instalación del intento 996618a falló en Vercel antes de iniciar Bun; se cambió el bootstrap de bunx a npx y el Preview de comprobación sigue bloqueado por cuota.

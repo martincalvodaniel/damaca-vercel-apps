@@ -16,7 +16,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Agent Workflow
 
-Follow the [root agent workflow](../../plan/workflow.md) for branch, planning, capacity, validation, commits, and publication. Read this app's `plan/master.md`, the relevant `plan/iterations.md` entry, and recent `plan/iteration-log.md` entries for product-specific acceptance. Nested app instructions add their local constraints.
+Follow the [root agent workflow](../../plan/workflow.md). Nested app instructions add their local constraints. Consult the [product plan](plan/master.md) when the change affects its scope or decisions.
 
 ## Authoritative Stack
 
@@ -73,6 +73,7 @@ src/hooks/                       Global client hooks, created when needed
 ## Definition of Done
 
 For code, configuration, or package changes:
+
 - Correct paths and client/server directives; no server-only imports reachable from a client component.
 - Existing components reused; new components extracted and scoped correctly.
 - Inputs validated, operations authorized, persistence routed through the singleton, and index needs evaluated where applicable.

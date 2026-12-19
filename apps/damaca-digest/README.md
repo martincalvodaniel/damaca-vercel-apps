@@ -1,6 +1,6 @@
 # Damaca Digest
 
-Biblioteca privada de lecturas con Next.js 16, React 19 y TypeScript. La aplicación incluye captura de artículos por MCP, búsqueda y filtros, edición de fichas y un vocabulario privado de topics. El estado de la captura MCP y la biblioteca se sigue en [las iteraciones](plan/iterations.md). Incluye acceso con Google mediante Better Auth, administradores definidos por entorno y usuarios autorizados en MongoDB, rutas protegidas, una capa MongoDB con conexión compartida y un flujo de desarrollo agéntico por iteraciones.
+Biblioteca privada de lecturas con Next.js 16, React 19 y TypeScript. La aplicación incluye captura de artículos por MCP, búsqueda y filtros, edición de fichas y un vocabulario privado de topics. La evolución de la captura MCP y la biblioteca está documentada en el [histórico de iteraciones](plan/iterations.md). Incluye acceso con Google mediante Better Auth, administradores definidos por entorno y usuarios autorizados en MongoDB, rutas protegidas, una capa MongoDB con conexión compartida y el workflow de desarrollo del monorepo.
 
 ## Qué incluye realmente
 
@@ -155,7 +155,7 @@ Tras publicar los cambios, instala Digest desde Chrome en Android y comparte una
 
 ## Trabajar con agentes
 
-Empieza por [AGENTS.md](AGENTS.md), el [plan maestro](plan/master.md), las [iteraciones](plan/iterations.md), el [registro](plan/iteration-log.md) y el [workflow común](../../plan/workflow.md). El flujo define alcance y aceptación antes de editar, entrega cambios pequeños, registra las pruebas y deja el siguiente paso listo para otra sesión. `CLAUDE.md` remite a las mismas reglas.
+Empieza por [AGENTS.md](AGENTS.md) y el [workflow común](../../plan/workflow.md). Consulta el [plan de producto](plan/master.md) cuando el cambio afecte a su alcance o decisiones. `CLAUDE.md` remite a las mismas reglas.
 
 Consulta el [flujo agéntico común](../../plan/workflow.md) para delegación, capacidad, cierre y publicación.
 

@@ -1,5 +1,7 @@
 # Iteraciones
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## EPJ-01 — Landing instalable
 
 - Estado: `validated`. [Evidencia archivada](archive/2026-11-08/iteration-log.md#epj-01).

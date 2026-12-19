@@ -2,16 +2,14 @@
 
 ## Objetivo vigente
 
-Aplicar un único protocolo de trabajo para todas las aplicaciones presentes y futuras bajo `apps/*`, con cambios transversales planificados en la raíz. Cada app conserva sus requisitos y límites de producto.
+Aplicar un protocolo de entrega común para todas las aplicaciones y conservar sus requisitos y límites de producto.
 
 ## Decisiones vigentes
 
-- [workflow.md](workflow.md) es el único protocolo normativo. Los tres documentos de planificación tienen responsabilidades separadas descritas allí.
-- La política común conserva trabajo en `int`, cierre de iteraciones validadas con commit/push a `origin/int`, verificación del SHA remoto y reservas mínimas de capacidad de 7% en 5h y 2% en 7d. `main` sigue bajo gestión humana.
-- Trabajo secuencial por defecto; delegación solo con autorización explícita.
-- Las skills de ingeniería complementan el workflow raíz. [GitHub Issues](../docs/agents/issue-tracker.md) conserva solicitudes y especificaciones; los planes enlazan los tickets sin duplicarlos. Las [etiquetas de triaje](../docs/agents/triage-labels.md) expresan preparación, no autorización de ejecución. La [documentación de dominio](../docs/agents/domain.md) usa contextos por aplicación o paquete y se crea cuando se resuelven términos o decisiones. Los modelos de ramas o concurrencia de otras skills requieren acordar explícitamente su compatibilidad con el workflow antes de usarlos.
-- Toda app bajo `apps/*` adopta `plan/master.md`, `plan/iterations.md` y `plan/iteration-log.md` antes de su primera implementación no trivial.
-- [Turborepo Generate](https://turborepo.dev/docs/reference/generate) crea apps desde dos bases: Google OAuth y MongoDB, o PWA local con IndexedDB. La configuración del generador vive fuera de `apps/*` y crea los tres documentos de planificación antes de cualquier trabajo de producto.
+- El [workflow raíz](workflow.md) define cómo validar y entregar cambios en `int`. El usuario gestiona `main`. El trabajo es secuencial salvo autorización explícita de delegación.
+- Los cambios acotados se tramitan directamente. [GitHub Issues](../docs/agents/issue-tracker.md) conserva objetivo, estado y evidencia del trabajo complejo que necesita seguimiento. Las etiquetas expresan preparación dentro de las reglas de autorización.
+- La documentación de producto conserva sus reglas y decisiones duraderas. Las [iteraciones](iterations.md) y el [registro](iteration-log.md) anteriores quedan como referencia histórica.
+- El generador raíz crea apps con Google OAuth y MongoDB o con PWA local e IndexedDB. Cada app generada incluye sus instrucciones específicas y un enlace al workflow común.
 
 ## Diagnóstico de cuota Vercel
 
@@ -25,7 +23,7 @@ Damaca Digest dispone de un origen vectorial propio y usa el generador raíz par
 
 ## Aplicaciones
 
-El [inventario de aplicaciones activas](../README.md#applications) recoge los workspaces y sus puertos de desarrollo. Las bases `mongo-google` y `local-pwa` viven en `turbo/generators/templates/`, fuera de `apps/*`, y crean nuevos workspaces bajo demanda. La lista de apps activas puede cambiar; la obligación documental aplica a todas las apps futuras. El alcance y registro de producto se mantienen en cada plan de app.
+El [inventario de aplicaciones activas](../README.md#applications) recoge los workspaces y sus puertos de desarrollo. Las bases `mongo-google` y `local-pwa` viven en `turbo/generators/templates/`, fuera de `apps/*`, y crean nuevos workspaces bajo demanda. Consultar las instrucciones y la documentación de cada app para conocer su alcance y decisiones de producto.
 
 ## Exclusiones y dudas
 

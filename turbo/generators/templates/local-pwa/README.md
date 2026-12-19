@@ -53,7 +53,7 @@ La plantilla solo persiste una preferencia de tema. Antes de almacenar datos de 
 1. Copia los archivos del proyecto **sin** `.git`, `node_modules`, `.next`, `out`, `.env*` locales ni cachés generadas. No copies credenciales ni el remoto del repositorio original. No hay plantilla de entorno porque no se necesita configuración secreta.
 2. Inicializa el repositorio y configura el remoto propio antes de autorizar el cierre con push. Los agentes trabajan en `int`; tú revisas e integras `main`.
 3. Personaliza `name` en `package.json` y regenera `bun.lock` con `bun install`. Cambia nombre, descripción y namespaces en [src/config/app.ts](src/config/app.ts), iconos en `public/icons/`, favicon y textos de Home. Los namespaces de tema se derivan de esa configuración.
-4. Sustituye el alcance del producto en [plan/master.md](plan/master.md), inicia `01` en [plan/iterations.md](plan/iterations.md) y conserva el historial solo como referencia. No heredes roles o requisitos de iteraciones antiguas.
+4. Documenta el alcance del producto cuando esté definido y usa una issue si el trabajo necesita seguimiento.
 5. Implementa funcionalidades en `src/features/<feature>/`, con esquemas compartidos y repositorios bajo `src/lib/storage/`. Cada store/índice/migración corresponde a una necesidad real.
 6. Mantén la salida estática y las invariantes locales de [AGENTS.md](AGENTS.md). No añadas login, backend o servicios externos sin una nueva decisión humana explícita.
 
@@ -76,7 +76,6 @@ El bloqueo se evalúa en las peticiones que llegan a Vercel. **Una copia de la P
 ## Organización y validación
 
 ```text
-plan/                    Alcance, iteraciones, reglas y evidencias
 src/app/                 Composición de rutas y metadata estática
 src/components/          Primitivas, navegación y providers
 src/features/            UI y comportamiento por funcionalidad
@@ -101,8 +100,8 @@ Las pruebas de IndexedDB simulan su API; las del worker comprueban caché/errore
 
 ## Iteraciones con agentes
 
-Empieza por [AGENTS.md](AGENTS.md), el [plan maestro](plan/master.md), las [iteraciones](plan/iterations.md), el [registro](plan/iteration-log.md) y el [workflow común](../../plan/workflow.md). `CLAUDE.md` remite a las mismas reglas. Define objetivo, rutas, dependencias, aceptación y pruebas antes de editar. Mantén las invariantes locales en cada entrega y registra evidencia real.
+Empieza por [AGENTS.md](AGENTS.md) y el [workflow común](../../plan/workflow.md). `CLAUDE.md` remite a las mismas reglas. Define el objetivo y las comprobaciones pertinentes para el cambio.
 
-> Lee AGENTS.md y plan/master.md. Quiero crear [producto] local para [usuarios]. Concreta el MVP y las primeras iteraciones con IndexedDB, offline e instalación. Define recuperación si habrá datos irremplazables. Implementa la primera entrega autorizada y valida su aceptación.
+> Lee AGENTS.md. Quiero crear [producto] local para [usuarios]. Concreta el MVP y las primeras entregas con IndexedDB, offline e instalación. Define recuperación si habrá datos irremplazables. Implementa la primera entrega autorizada y valida su aceptación.
 
 Consulta el [flujo agéntico común](../../plan/workflow.md) para delegación, capacidad, cierre y publicación. Este documento mantiene únicamente los límites del producto de la plantilla.

@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Scope and Language
 
-- This is a reusable, local-only, installable webapp starter. Its current scope supersedes the authentication/database implementation documented in historical iterations 00–06. Do not infer a product domain or roadmap from Git ancestry or neighboring repositories.
+- This is a reusable, local-only, installable webapp starter. Do not infer a product domain or roadmap from Git ancestry or neighboring repositories.
 - All code, identifiers, code comments, technical errors and commit messages must be in English. Communicate in the user's language; README and product plans may be Spanish.
 - Keep visible UI, validation, accessibility text and `lang="en"` in English unless explicitly requested otherwise.
 - Read nested `AGENTS.md` before editing scoped directories. They add constraints without weakening these boundaries.
@@ -24,7 +24,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Agent Workflow
 
-Follow the [root agent workflow](../../plan/workflow.md) for branch, planning, capacity, validation, commits, and publication. Read this app's `plan/master.md`, the relevant `plan/iterations.md` entry, and recent `plan/iteration-log.md` entries for product-specific acceptance. Nested app instructions add their local constraints.
+Follow the [root agent workflow](../../plan/workflow.md). Nested app instructions add their local constraints.
 
 ## Local Iteration Constraints
 
@@ -73,6 +73,7 @@ scripts/                        Static preview and service-worker generation
 ## Definition of Done
 
 For code/config/package changes:
+
 - Scope, directives and prerender boundaries correct; no backend/runtime service dependence or external asset requests.
 - Shared components reused, inputs/records validated, storage/index/migration impact evaluated.
 - `bun run lint`, `bun run type-check`, relevant `bun run test`, `bun run build` and `git diff --check` pass.

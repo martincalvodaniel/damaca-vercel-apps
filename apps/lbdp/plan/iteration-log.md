@@ -1,5 +1,7 @@
 # Registro LBDP
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## LBDP-01 — Esqueleto público
 
 - Alcance: [aceptación](iterations.md#lbdp-01--esqueleto-público). App independiente `@damaca/lbdp`, portada, dos categorías, siete fichas, clases, bonos, celebraciones, servicios y contacto: 18 páginas. Next.js del catálogo, componentes de servidor y una cabecera cliente para el menú. Sin conexión a otras apps, API, base de datos, auth, carrito o pagos.

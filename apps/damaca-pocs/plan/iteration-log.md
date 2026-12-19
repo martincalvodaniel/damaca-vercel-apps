@@ -1,5 +1,7 @@
 # Registro de entregas
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## POC-01
 
 - [Criterios](iterations.md#poc-01--landing-y-autenticación)

@@ -1,6 +1,6 @@
 # Iteraciones transversales
 
-Este archivo es la única fuente de estado de cada iteración transversal. `validated` indica que se cumplieron los criterios documentados; publicación y SHA se verifican en Git y se evidencian en el registro.
+> Historical reference. Check the [current workflow](workflow.md) for tracking and delivery.
 
 ## AGW-16 — Investigación de La Bottega y su integración con billing
 
@@ -402,3 +402,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: ocho componentes públicos accesibles desde Storybook, estilos claros y oscuros y API existente compatible.
 - Validación: instalación, Biome, tipos, pruebas y revisión de Storybook compilado en Chromium.
 - [Evidencia](iteration-log.md#agw-42--storybook-y-ui-sdk).
+
+## AGW-43 — Simplificar el seguimiento de entregas
+
+- Estado: `validated`.
+- Objetivo: tramitar cambios acotados directamente y usar GitHub Issues para trabajo complejo que requiera seguimiento.
+- Rutas: instrucciones y workflow raíz, convenciones de agentes, referencias activas de las apps, planes históricos y ambos starters con sus pruebas.
+- Dependencias: convenciones existentes de GitHub Issues y generador raíz. Capacidad inicial restante: 69 % de 5 h y 57 % de 7 d.
+- Aceptación: retirar la obligación de los tres archivos y su generación, conservar documentos y enlaces históricos, y mantener las reglas de validación y publicación.
+- Validación: pruebas del generador en ambos modos, Biome incremental, enlaces modificados y revisión del diff.
+- Evidencia: [AGW-43](iteration-log.md#agw-43--simplificar-el-seguimiento-de-entregas).

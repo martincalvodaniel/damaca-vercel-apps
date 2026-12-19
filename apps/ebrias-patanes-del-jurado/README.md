@@ -1,6 +1,6 @@
 # Ebrias Patanes del Jurado
 
-Landing instalable para el grupo de amigos. [Plan](plan/master.md) · [Iteraciones](plan/iterations.md) · [Registro](plan/iteration-log.md).
+Landing instalable para el grupo de amigos. [Plan](plan/master.md) · [Iteraciones históricas](plan/iterations.md) · [Registro histórico](plan/iteration-log.md).
 
 Desde la raíz: `bun install --frozen-lockfile` y `bun run dev --filter=@damaca/ebrias-patanes-del-jurado`. Abre http://localhost:3020.
 

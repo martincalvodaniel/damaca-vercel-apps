@@ -1,5 +1,7 @@
 # Registro de entregas
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 [Entregas EPJ-01 a EPJ-07 archivadas](archive/2026-11-08/iteration-log.md).
 
 [Entregas EPJ-08 a EPJ-59 archivadas](archive/2026-11-14/iteration-log.md).

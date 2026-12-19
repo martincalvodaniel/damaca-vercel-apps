@@ -49,4 +49,4 @@ La suite automatizada no demuestra un login real con Google. La integración Mon
 
 ## Plan
 
-El alcance y las iteraciones de producto están en [plan/master.md](plan/master.md) y [plan/iterations.md](plan/iterations.md). El protocolo común se mantiene en [el workflow raíz](../../plan/workflow.md).
+Consulta el [alcance de producto](plan/master.md) y las [iteraciones anteriores](plan/iterations.md). El protocolo común se mantiene en [el workflow raíz](../../plan/workflow.md).

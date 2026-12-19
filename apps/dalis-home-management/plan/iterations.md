@@ -1,5 +1,7 @@
 # Iteraciones
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## HM-23 — Consultar el menú por MCP
 
 - Estado: `validated`.
