@@ -2,11 +2,17 @@
 
 import { type ChangeEvent, useCallback, useId, useState } from "react"
 import Toast from "@/components/ui/Toast"
+import { THEME_IDS, type ThemeId } from "@/lib/domain/entities/user-preferences"
 import { useUpdateUserPreferences } from "../hooks/useUserPreferences"
 import { useUserTheme } from "./UserThemeProvider"
 
+const THEME_LABELS: Record<ThemeId, string> = {
+  original: "Original",
+  olive: "Oliva y terracota",
+}
+
 export default function ThemeSettings() {
-  const selectId = useId()
+  const groupName = useId()
   const descriptionId = useId()
   const { theme, userKey } = useUserTheme()
   const { trigger, isMutating } = useUpdateUserPreferences(userKey)
@@ -15,9 +21,11 @@ export default function ThemeSettings() {
 
   const closeToast = useCallback(() => setSaved(false), [])
   const handleThemeChange = useCallback(
-    async (event: ChangeEvent<HTMLSelectElement>) => {
-      const nextTheme = event.target.value
-      if (nextTheme !== "original" && nextTheme !== "olive") return
+    async (event: ChangeEvent<HTMLInputElement>) => {
+      const nextTheme = THEME_IDS.find(
+        (option) => option === event.target.value
+      )
+      if (!nextTheme || nextTheme === theme || isMutating) return
       setError("")
       setSaved(false)
       try {
@@ -27,33 +35,47 @@ export default function ThemeSettings() {
         setError("No se pudo guardar el tema. Inténtalo de nuevo.")
       }
     },
-    [trigger]
+    [isMutating, theme, trigger]
   )
 
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-        Configuración de usuario
-      </h1>
-      <div className="mt-6 max-w-md space-y-2">
-        <label
-          htmlFor={selectId}
-          className="block text-sm font-medium text-zinc-700 dark:text-zinc-200"
-        >
+    <section className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <fieldset aria-describedby={descriptionId} disabled={isMutating}>
+        <legend className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
           Tema
-        </label>
-        <select
-          id={selectId}
-          value={theme}
-          disabled={isMutating}
-          aria-describedby={descriptionId}
-          aria-busy={isMutating}
-          onChange={handleThemeChange}
-          className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:ring-offset-zinc-900"
-        >
-          <option value="original">Original</option>
-          <option value="olive">Oliva y terracota</option>
-        </select>
+        </legend>
+        <div className="mt-3 grid max-w-xl grid-cols-2 gap-2 sm:gap-3">
+          {THEME_IDS.map((option) => (
+            <label
+              key={option}
+              className="flex min-w-0 cursor-pointer flex-col gap-2 rounded-lg border border-zinc-300 p-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 has-checked:border-blue-600 has-checked:bg-blue-50 has-focus-visible:ring-2 has-focus-visible:ring-blue-500 has-focus-visible:ring-offset-2 has-disabled:cursor-wait sm:p-3 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:has-checked:border-blue-400 dark:has-checked:bg-blue-950"
+            >
+              <span
+                aria-hidden="true"
+                data-theme-sample={option}
+                className="grid h-10 grid-cols-4 overflow-hidden rounded-md border border-[var(--palette-neutral-300)] dark:border-[var(--palette-neutral-700)]"
+              >
+                <span className="bg-[var(--palette-neutral-50)] dark:bg-[var(--palette-neutral-950)]" />
+                <span className="bg-[var(--palette-primary-600)]" />
+                <span className="bg-[var(--palette-success-600)]" />
+                <span className="bg-[var(--palette-danger-600)]" />
+              </span>
+              <span className="flex items-start gap-2">
+                <input
+                  type="radio"
+                  name={groupName}
+                  value={option}
+                  checked={theme === option}
+                  onChange={handleThemeChange}
+                  className="mt-0.5 size-4 shrink-0"
+                />
+                {THEME_LABELS[option]}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="mt-3 space-y-2">
         <p
           id={descriptionId}
           className="text-sm text-zinc-500 dark:text-zinc-400"
@@ -65,7 +87,7 @@ export default function ThemeSettings() {
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="min-h-5 text-sm text-zinc-600 dark:text-zinc-300"
+          className="text-sm text-zinc-600 empty:sr-only dark:text-zinc-300"
         >
           {isMutating ? "Guardando tema…" : ""}
         </p>

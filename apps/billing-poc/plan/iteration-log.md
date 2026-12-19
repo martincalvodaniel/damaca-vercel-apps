@@ -10,15 +10,7 @@ Archivo adicional: [BILL-18](archive/2026-12-18/bill-18.md).
 
 Archivo adicional: [BILL-19](archive/2026-12-19/bill-19.md).
 
-## BILL-20 — Una fila de controles en escritorio
-
-- Inicio: 2026-11-02, rama `int`, árbol limpio y sin commits locales pendientes. Capacidad: 75 % en 5 h y 51 % en 7 d; estimación suficiente para completar y publicar con reservas.
-- Aceptación: [BILL-20](iterations.md#bill-20--una-fila-de-controles-en-escritorio).
-
-- Implementado: NavigationBar oculta en escritorio la fila de altas separada cuando hay cabecera integrada. Eventos incorpora su + junto al selector mensual; Productos junto al buscador y acciones, con filtros en la misma banda horizontal. Mes reutiliza el + ya existente junto a plantillas y oculta el superior solo en escritorio.
-- Móvil: las altas superiores mantienen visibilidad y los botones adicionales de las cabeceras de Eventos/Productos se ocultan. Mes conserva sus dos +. Los controles con estado no se duplican; los botones de alta sin estado comparten exactamente sus callbacks. Sin cambios de datos, dependencias ni efectos.
-- Revisión estática de clases responsive, árbol, labels y callbacks; no se realizó verificación visual interactiva en navegador. Se archiva BILL-10 para mantener diez entregas recientes.
-- Validación: Biome sobre cinco TSX editados sin hallazgos; `bun run type-check --filter=@damaca/billing-poc` correcto; `bun run test --filter=@damaca/billing-poc`: 992 correctas, 0 fallos y 1802 assertions; `bun run build --filter=@damaca/billing-poc -- --webpack` correcto (10,676 s). Caché remota de Turbo no disponible; comprobaciones locales completas. Enlaces locales comprobados. Lint preparado, diff check, commit, push y SHA remoto se verifican al cerrar.
+Archivo adicional: [BILL-20](archive/2026-12-19/bill-20.md).
 
 ## BILL-21 — Ausencias localizadas y tabla de pagos del cliente
 
@@ -106,3 +98,10 @@ Archivo adicional: [BILL-19](archive/2026-12-19/bill-19.md).
 - Cambios: acceso a Configuración solo con avatar o icono en ambas navegaciones. Cuenta agrupa nombre, correo y cierre de sesión. El menú móvil permite desplazarse en pantallas bajas.
 - Validación: Biome sobre los archivos editados, tipos, 1.025 pruebas y build de Billing con webpack correctos. Chrome a 320, 1280 y 1440 px, con los componentes y CSS reales y una sesión simulada. Verificados el acceso a Configuración, la fila de escritorio, el correo largo, la presencia del selector de tema y la redirección después del cierre simulado.
 - El ensayo en Chrome simuló la respuesta de cierre de sesión y usó una cuenta sin foto. El cierre contra el proveedor de autenticación queda sin verificar.
+
+## BILL-30 — Muestras de temas en Configuración
+
+- Inicio: 2026-12-19, 11:15 UTC, rama `int` limpia y sin commits pendientes. Capacidad restante: 65 % en 5 h y 72 % en 7 d.
+- Aceptación: [BILL-30](iterations.md#bill-30--muestras-de-temas-en-configuración).
+- Cambios: tarjetas con selección de radio y cuatro muestras basadas en los tokens de cada paleta. La selección solo cambia tras guardar la preferencia.
+- Validación: Biome, tipos, 1.025 pruebas y build con webpack correctos. Chrome a 320 y 1280 px en claro y 1440 px en oscuro. Verificados el ancho de las tarjetas, los colores independientes, la selección por teclado y la recuperación tras un fallo con la API de preferencias simulada.

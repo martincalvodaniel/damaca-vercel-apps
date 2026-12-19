@@ -2,7 +2,8 @@
 
 /* The original palette is pinned to the Tailwind values used by main at 11a5f3e.
    Components keep their utility names; palettes define semantic roles only. */
-:root {
+:root,
+[data-theme-sample="original"] {
   --background: #ffffff;
   --foreground: #171717;
   --palette-surface: #ffffff;
@@ -237,7 +238,8 @@
 }
 
 /* Root scope also themes dialogs rendered into document.body through portals. */
-:root:has([data-palette="olive"]) {
+:root:has([data-palette="olive"]),
+[data-theme-sample="olive"] {
   --background: #faf9f6;
   --foreground: #22211f;
   --palette-neutral-50: #faf9f6;
