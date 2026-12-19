@@ -213,7 +213,7 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Dependencias: Modal stableHeight, tabla/filtros/acciones de pagos y modal de cliente existentes; sin nuevas dependencias.
 - Aceptación: encabezados Ausencias/Recuperaciones/Última ausencia; Mañana/Tarde/Alumno/a/Fecha; modales de día/edición a altura disponible sin foco automático en nombre al editar; calendarios lun/mar/mié/jue/vie/sáb/dom; lápiz antes de papelera abre edición sin navegar; pagos del cliente usan tabla mensual con fecha completa y mismas columnas/filtros/orden/acciones/exportación, sin filtrar por mes ni perder actividad histórica.
 - Validación: regresiones de etiquetas/calendario, fecha completa y acciones de cliente; Biome, tipos, suite y build de billing; revisión de foco y accesibilidad.
-- Evidencia: [BILL-21](iteration-log.md#bill-21--ausencias-localizadas-y-tabla-de-pagos-del-cliente).
+- Evidencia: [BILL-21](archive/2026-12-19/bill-21.md#bill-21--ausencias-localizadas-y-tabla-de-pagos-del-cliente).
 
 ## BILL-22 — Fecha y hora de eventos y favicon original
 
@@ -305,3 +305,13 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Aceptación: una tarjeta por tema con su paleta, selección visible, interacción por teclado y guardado por cuenta.
 - Validación: Biome, tipos, suite, build y navegadores en móvil estrecho y escritorio.
 - Evidencia: [BILL-30](iteration-log.md#bill-30--muestras-de-temas-en-configuración).
+
+## BILL-31 — Quitar Horno de Productos
+
+- Estado: `validated`.
+- Objetivo: retirar el botón Horno de la barra de `/products`.
+- Rutas: acciones y contenido de Productos, icono Horno y planificación de Billing.
+- Dependencias: barra compartida entre tamaños de pantalla.
+- Aceptación: Horno desaparece de Productos en móvil y escritorio. Local y Mercado siguen disponibles al seleccionar productos.
+- Validación: Biome, tipos, suite, build y comprobación en móvil estrecho y escritorio.
+- Evidencia: [BILL-31](iteration-log.md#bill-31--quitar-horno-de-productos).
