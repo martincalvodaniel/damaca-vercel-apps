@@ -8,5 +8,5 @@ export default {
     name: "@storybook/react-vite",
     options: { docgen: false },
   },
-  staticDirs: [{ from: "../../design-system/public/icons", to: "/icons" }],
+  staticDirs: [{ from: "../public/icons", to: "/icons" }],
 } satisfies StorybookConfig

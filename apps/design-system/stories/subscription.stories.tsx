@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { SubscriptionForm } from "../../design-system/src/components/subscription-form"
-import { catalogMessages } from "../../design-system/src/config/catalog-messages"
+import { SubscriptionForm } from "../src/components/subscription-form"
+import { catalogMessages } from "../src/config/catalog-messages"
 
 const meta = {
   title: "Examples/Subscription",

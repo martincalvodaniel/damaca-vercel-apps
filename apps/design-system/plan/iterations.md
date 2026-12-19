@@ -82,3 +82,10 @@ El paquete compartido y las fichas de Button y TextField se amplían en [AGW-33]
 - Aceptación: fichas bilingües con ejemplos funcionales. Capacidad inicial: 10% de 5 h y 75% de 7 d restantes.
 - Validación: Biome, tipos y Chromium.
 - [Evidencia](iteration-log.md#ds-08--fichas-de-collapsible-y-codeblock).
+
+## DS-09 — Storybook en la app Design System
+
+- Estado: `validated`.
+- Objetivo: servir Storybook desde la app y el proyecto Vercel existentes.
+- Aceptación: un solo workspace, identidad de instalación conservada y acceso desde los enlaces previos.
+- [Evidencia](iteration-log.md#ds-09--storybook-en-la-app-design-system).

@@ -1,6 +1,6 @@
 import { IconButton } from "@damaca/ui/icon-button"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { iconButtonGalleryGroups } from "../../design-system/src/components/icon-button-gallery-icons"
+import { iconButtonGalleryGroups } from "../src/components/icon-button-gallery-icons"
 
 const meta = {
   title: "Components/IconButton",
