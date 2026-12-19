@@ -44,6 +44,7 @@
       "name": "@damaca/card-wars",
       "version": "0.1.0",
       "dependencies": {
+        "@damaca/ui": "workspace:*",
         "idb": "catalog:",
         "next": "catalog:",
         "react": "catalog:",
@@ -304,6 +305,7 @@
       "name": "@damaca/pocha-score",
       "version": "0.1.0",
       "dependencies": {
+        "@damaca/ui": "workspace:*",
         "idb": "catalog:",
         "next": "catalog:",
         "react": "catalog:",

@@ -117,12 +117,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-30 — Generar los iconos de Damaca Digest](archive/2026-12-08/iteration-log.md#agw-30--generar-los-iconos-de-damaca-digest).
 
-## AGW-31 — Hacer recuperable la inicialización de la plantilla MongoDB
+<a id="agw-31--hacer-recuperable-la-inicialización-de-la-plantilla-mongodb"></a>
 
-- [Aceptación](iterations.md#agw-31--hacer-recuperable-la-inicialización-de-la-plantilla-mongodb). Inicio en `int`, base `9888847`. Capacidad inicial del 61% en 5h y 52% en 7d.
-- La base `mongo-google` comparte una inicialización diferida de Better Auth y descarta la promesa rechazada. Conserva las sesiones por cookie. Las instrucciones indican cómo esperar al cliente conectado si la app añade su propio adaptador persistente.
-- Pasaron las 6 pruebas del generador, los tipos, 37 pruebas, el build y la prueba HTTP de acceso de una app recién generada. Se ajustó el mock de índices a la firma MongoDB vigente para que pasen los tipos de la app generada.
-- En una copia de prueba de esa app, se activó un adaptador MongoDB persistente usando la secuencia documentada. Con MongoDB detenido, la consulta devolvió 503. Al arrancar la base desechable, tres peticiones devolvieron 200 sin reiniciar Next y sin `MongoTopologyClosedError`.
+- [AGW-31 — Hacer recuperable la inicialización de la plantilla MongoDB](archive/2026-12-08/iteration-log.md#agw-31--hacer-recuperable-la-inicialización-de-la-plantilla-mongodb).
 
 ## AGW-32 — Esqueleto del sistema de diseño
 
@@ -193,3 +190,8 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - Collapsible y CodeBlock se exportan desde el paquete compartido. El bloque usa un icono de copia arriba a la derecha y conserva el nombre accesible y la confirmación traducida.
 - Pasaron tipos, las 9 pruebas del paquete y las 28 pruebas de Chromium a 320 px y en escritorio. La prueba de suscripción verifica el teclado y el contenido del portapapeles.
+
+## AGW-41 — IconButton en Card Wars y Pocha Score
+
+- Card Wars usa IconButton para ajustar vidas y cancelar una partida nueva. Pocha Score lo usa para aumentar y disminuir valores numéricos. Los controles conservan sus estilos locales.
+- Pasaron Biome, tipos, pruebas de ambas apps y builds estáticos con generación de service workers. Chromium verificó cancelación, ajustes, límite inferior y ausencia de desbordamiento a 320 y 1440 px.

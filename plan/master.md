@@ -108,3 +108,5 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-39](iterations.md#agw-39--controles-más-compactos) reduce las alturas comunes a 36 y 30 px y compacta el padding.
 
 [AGW-40](iterations.md#agw-40--desplegable-y-bloque-de-código) extrae Collapsible y CodeBlock para los ejemplos copiables.
+
+[AGW-41](iterations.md#agw-41--iconbutton-en-card-wars-y-pocha-score) migra a IconButton los controles inventariados en Card Wars y Pocha Score.

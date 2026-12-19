@@ -1,3 +1,4 @@
+import { IconButton } from "@damaca/ui/icon-button"
 import { useCallback } from "react"
 
 type NumberStepperProps = {
@@ -38,15 +39,13 @@ export function NumberStepper({
 
   return (
     <div className="flex items-center gap-0.5">
-      <button
-        type="button"
+      <IconButton
+        icon="−"
         className={buttonClass}
-        aria-label={`Disminuir ${label}`}
+        label={`Disminuir ${label}`}
         disabled={value === null ? min === 0 : value <= min}
         onClick={decrement}
-      >
-        −
-      </button>
+      />
       <input
         aria-label={label}
         type="number"
@@ -58,15 +57,13 @@ export function NumberStepper({
         onChange={handleChange}
         className="min-h-9 w-10 rounded-lg border border-zinc-300 bg-transparent px-0.5 text-center text-lg font-bold tabular-nums dark:border-zinc-700"
       />
-      <button
-        type="button"
+      <IconButton
+        icon="+"
         className={buttonClass}
-        aria-label={`Aumentar ${label}`}
+        label={`Aumentar ${label}`}
         disabled={value !== null && value >= max}
         onClick={increment}
-      >
-        +
-      </button>
+      />
     </div>
   )
 }

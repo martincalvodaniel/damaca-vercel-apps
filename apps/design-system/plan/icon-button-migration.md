@@ -33,8 +33,8 @@ En `design-system`, el selector de tema ya utiliza el componente compartido. En 
 
 ## card-wars
 
-- [ ] **03** · Sumar o restar vidas (con el valor del ajuste). [game-play.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/game-play.tsx#L85)
-- [ ] **06** · Cancelar partida nueva. [new-game-form.tsx:97](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/new-game-form.tsx#L97)
+- [x] **03** · Sumar o restar vidas (con el valor del ajuste). [game-play.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/game-play.tsx#L85)
+- [x] **06** · Cancelar partida nueva. [new-game-form.tsx:97](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/new-game-form.tsx#L97)
 
 ## dalis-home-management
 
@@ -125,4 +125,4 @@ En `design-system`, el selector de tema ya utiliza el componente compartido. En 
 
 ## pocha-score
 
-- [ ] **03** · Ajustar el valor en el marcador. [number-stepper.tsx:41](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/pocha-score/src/features/home/components/number-stepper.tsx#L41)
+- [x] **03** · Ajustar el valor en el marcador. [number-stepper.tsx:41](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/pocha-score/src/features/home/components/number-stepper.tsx#L41)

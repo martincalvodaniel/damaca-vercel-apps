@@ -382,3 +382,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Dependencias: detalles nativos, IconButton y Clipboard API. Capacidad inicial: 13% de 5 h y 76% de 7 d restantes.
 - Aceptación: ejemplos existentes desplegables, copia por teclado y mensajes traducidos. Validación con Biome, tipos y Chromium.
 - [Evidencia](iteration-log.md#agw-40--desplegable-y-bloque-de-código).
+
+## AGW-41 — IconButton en Card Wars y Pocha Score
+
+- Estado: `validated`.
+- Objetivo: migrar los controles identificados en el inventario de IconButton de ambas apps.
+- Rutas: Card Wars, Pocha Score, lockfile, lista de migración y planificación raíz.
+- Dependencias: `@damaca/ui/icon-button` y los estilos propios de cada app. Capacidad inicial: 41% de 5 h y 69% de 7 d restantes.
+- Aceptación: ajustes de vidas y cancelación en Card Wars y marcador en Pocha Score usan IconButton con sus etiquetas, tamaños y comportamiento originales.
+- Validación: Biome, tipos, tests, builds estáticos y comprobaciones de interacción en Chromium.
+- [Evidencia](iteration-log.md#agw-41--iconbutton-en-card-wars-y-pocha-score).
