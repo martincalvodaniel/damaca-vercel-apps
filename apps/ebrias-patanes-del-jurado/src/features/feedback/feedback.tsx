@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type ReactNode,
   useCallback,
@@ -28,22 +29,20 @@ export function Confirmation({
     >
       <header>
         <h2 id={titleId}>{title}</h2>
-        <button
+        <IconButton
           type="button"
           className="action-cancel"
-          aria-label="Cancelar"
           onClick={controls.cancel}
-        >
-          ×
-        </button>
-        <button
+          label="Cancelar"
+          icon="×"
+        />
+        <IconButton
           type="button"
           className="action-accept"
-          aria-label="Confirmar"
           onClick={controls.accept}
-        >
-          ✓
-        </button>
+          label="Confirmar"
+          icon="✓"
+        />
       </header>
       <div className="action-confirmation-copy">{children}</div>
     </dialog>
@@ -82,14 +81,13 @@ export function ActionPopup() {
   return (
     <div ref={popup} popover="manual" className="action-popup">
       <div role="status">{message}</div>
-      <button
+      <IconButton
         type="button"
         className="action-cancel"
-        aria-label="Cerrar aviso"
         onClick={dismiss}
-      >
-        ×
-      </button>
+        label="Cerrar aviso"
+        icon="×"
+      />
     </div>
   )
 }
@@ -105,23 +103,21 @@ export function DialogActions({
 }) {
   return (
     <>
-      <button
+      <IconButton
         type="button"
         className="action-cancel"
-        aria-label="Cancelar"
         onClick={cancel}
-      >
-        ×
-      </button>
-      <button
+        label="Cancelar"
+        icon="×"
+      />
+      <IconButton
         type="submit"
         form={formId}
         className="action-accept"
-        aria-label="Confirmar"
         disabled={pending}
-      >
-        ✓
-      </button>
+        label="Confirmar"
+        icon="✓"
+      />
     </>
   )
 }

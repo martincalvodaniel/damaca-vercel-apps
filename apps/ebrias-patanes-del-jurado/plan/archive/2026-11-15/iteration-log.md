@@ -18,3 +18,8 @@
 
 - Capacidad inicial de 98% en 5 h y 87% en 7 días. La animación muestra los puntos y solo al llegar a cero anuncia los autores con sus avatares. El empate en cabeza abre la votación tras el anuncio.
 - Biome, tipos, trece pruebas de Tapas y build correctos. La prueba cubre la ocultación de finalistas y la apertura del desempate al expirar el anuncio. Pendiente la comprobación visual con dos sesiones.
+
+## EPJ-64 — Votos de la ganadora y avatares de miembros
+
+- Capacidad inicial de 87% en 5 h y 86% en 7 días. La animación muestra el recuento de la ganadora tras la cuenta atrás. Ajustes y Tapas comparten el avatar con iniciales de respaldo. Se retiran los avisos genéricos de guardado.
+- Biome, tipos, catorce pruebas de Tapas y build correctos. Las pruebas cubren cero, uno, varios votos y ausencia de desempate. Pendiente la revisión visual con una sesión autenticada.

@@ -540,3 +540,11 @@
 - Dependencias: sesión admitida, rol efectivo y ficha existente de Letux.
 - Aceptación: enlace de Eventos visible en la barra solo para administradores en su vista de administrador, enlace directo a Nochevieja 26 para todas las cuentas admitidas y archivo agrupado por fecha local. Estilos de Inicio y Ajustes, con barra usable en un móvil estrecho.
 - Validación: Biome, tipos, pruebas de fechas, build y comprobación a 320 px y en escritorio.
+
+## EPJ-74 — IconButton compartido
+
+- Estado: `validated`.
+- Objetivo: migrar los 14 puntos del [inventario](../../design-system/plan/icon-button-migration.md#ebrias-patanes-del-jurado).
+- Aceptación: conservar iconos, tamaños, acciones de formulario, teclado y gestos.
+- Validación: Biome, tipos, pruebas, build y comprobación en Chromium. Capacidad inicial: 89% de 5 h y 60% de 7 d restantes.
+- [Evidencia](iteration-log.md#epj-74--iconbutton-compartido).

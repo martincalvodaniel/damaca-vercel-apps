@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type ChangeEvent,
   type MouseEvent,
@@ -113,24 +114,25 @@ export function CostumePicker({
             disabled={pending}
           />
           {query.length > 0 && (
-            <button
+            <IconButton
               type="button"
               className={styles.clearSearch}
               onClick={clearQuery}
               disabled={pending}
-              aria-label="Limpiar búsqueda"
               title="Limpiar búsqueda"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                aria-hidden="true"
-              >
-                <path d="m5 5 10 10M15 5 5 15" />
-              </svg>
-            </button>
+              label="Limpiar búsqueda"
+              icon={
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="m5 5 10 10M15 5 5 15" />
+                </svg>
+              }
+            />
           )}
         </div>
         {(suggestions.length > 0 || creating) && (

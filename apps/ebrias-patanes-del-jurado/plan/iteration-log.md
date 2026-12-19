@@ -6,10 +6,9 @@
 
 [Entregas EPJ-60 a EPJ-63 archivadas](archive/2026-11-15/iteration-log.md).
 
-## EPJ-64 — Votos de la ganadora y avatares de miembros
+<a id="epj-64--votos-de-la-ganadora-y-avatares-de-miembros"></a>
 
-- Capacidad inicial de 87% en 5 h y 86% en 7 días. La animación muestra el recuento de la ganadora tras la cuenta atrás. Ajustes y Tapas comparten el avatar con iniciales de respaldo. Se retiran los avisos genéricos de guardado.
-- Biome, tipos, catorce pruebas de Tapas y build correctos. Las pruebas cubren cero, uno, varios votos y ausencia de desempate. Pendiente la revisión visual con una sesión autenticada.
+[Entrega EPJ-64 archivada](archive/2026-11-15/iteration-log.md#epj-64--votos-de-la-ganadora-y-avatares-de-miembros).
 
 ## EPJ-65 — Markdown y alojamiento desplegable
 
@@ -54,3 +53,8 @@
 - Capacidad inicial a las 17:01 CET: 46% en 5 h y 64% en 7 días. Se incorporó el índice privado y la barra muestra Eventos según el rol efectivo. La ficha de Letux comparte sus datos con el índice.
 - Tipos, Biome, 22 pruebas de Ebrias y build correctos. Una comprobación adicional confirmó que Letux pasa al histórico al terminar el 1 de enero en Madrid.
 - Chromium con HTML de prueba y los estilos de la app a 320, 390 y 1280 px, sin desbordamientos y con enlaces de al menos 44 px en los tres modos de navegación. No se usaron sesiones autenticadas para la comprobación visual. Ver [aceptación de EPJ-73](iterations.md#epj-73--índice-de-eventos).
+
+## EPJ-74 — IconButton compartido
+
+- 26 controles del evento y de las funciones compartidas migrados a IconButton. Los 14 puntos del inventario están cubiertos. Se conservaron estilos locales, iconos, atributos y manejadores.
+- Pasaron Biome, tipos, 22 pruebas y el build. Chromium verificó confirmación, cancelación, envío y aviso a 320 y 1440 px con un formulario aislado. Las pruebas unitarias cubren la lógica de reordenar y anidar productos.

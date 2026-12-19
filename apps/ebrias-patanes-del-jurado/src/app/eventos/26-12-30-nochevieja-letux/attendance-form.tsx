@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type DragEvent,
   type MouseEvent,
@@ -172,27 +173,28 @@ function AttendanceSection({
               </>
             ) : null}
             {mode === "attendance" ? (
-              <button
+              <IconButton
                 className={styles.addAttendee}
                 type="button"
                 onClick={openPicker}
                 aria-haspopup="dialog"
-                aria-label={`Añadir a ${block.label}`}
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </button>
+                label={`Añadir a ${block.label}`}
+                icon={
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                }
+              />
             ) : null}
           </div>
         ) : null}
@@ -206,26 +208,27 @@ function AttendanceSection({
         >
           <div className={styles.blockHeader}>
             <h2 id={titleId}>Añadir a {block.label}</h2>
-            <button
+            <IconButton
               type="button"
               className={styles.addAttendee}
               onClick={closePicker}
-              aria-label="Cerrar"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            </button>
+              label="Cerrar"
+              icon={
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              }
+            />
           </div>
           <form action={action} className={styles.picker}>
             <input type="hidden" name="status" value={block.id} />
@@ -353,15 +356,14 @@ export function CarSection({
       <summary className={styles.carSummary}>
         Reparto de coches
         {canManage ? (
-          <button
+          <IconButton
             type="button"
             className={styles.addCar}
-            aria-label="Añadir coche"
             aria-haspopup="dialog"
             onClick={openDialog}
-          >
-            +
-          </button>
+            label="Añadir coche"
+            icon="+"
+          />
         ) : null}
       </summary>
       {children}
@@ -425,15 +427,14 @@ export function AttendanceBlocksSection({
       <summary className={styles.carSummary}>
         ¿Quién viene?
         {canManage ? (
-          <button
+          <IconButton
             type="button"
             className={styles.addCar}
-            aria-label="Añadir bloque"
             aria-haspopup="dialog"
             onClick={openDialog}
-          >
-            +
-          </button>
+            label="Añadir bloque"
+            icon="+"
+          />
         ) : null}
       </summary>
       {children}
@@ -505,27 +506,28 @@ function RemoveEntry({
         : "Se quitará de la lista de asistencia y del coche que tenga asignado."
   return (
     <>
-      <button
+      <IconButton
         className={styles.removeBlock}
         type="button"
         onClick={openDialog}
-        aria-label={title}
         aria-haspopup="dialog"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 6 12 12M18 6 6 18" />
-        </svg>
-      </button>
+        label={title}
+        icon={
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        }
+      />
       <dialog
         closedby="any"
         ref={dialog}
@@ -579,27 +581,28 @@ function EditBlock({
 
   return (
     <>
-      <button
+      <IconButton
         type="button"
         className={styles.addAttendee}
-        aria-label={`Editar ${block.label}`}
         aria-haspopup="dialog"
         onClick={openDialog}
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m4 20 4-1 11-11-3-3L5 16zM14 7l3 3" />
-        </svg>
-      </button>
+        label={`Editar ${block.label}`}
+        icon={
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m4 20 4-1 11-11-3-3L5 16zM14 7l3 3" />
+          </svg>
+        }
+      />
       <dialog
         closedby="any"
         ref={dialog}

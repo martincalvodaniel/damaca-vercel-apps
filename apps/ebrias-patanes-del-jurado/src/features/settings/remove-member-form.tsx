@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   useActionFeedback,
   useConfirmation,
@@ -14,14 +15,13 @@ export function RemoveMemberForm({ id, alias }: { id: string; alias: string }) {
     <>
       <form action={action} onSubmit={controls.request}>
         <input type="hidden" name="memberId" value={id} />
-        <button
+        <IconButton
           className="remove-member"
           type="submit"
-          aria-label={`Eliminar a ${alias}`}
           disabled={pending}
-        >
-          ×
-        </button>
+          label={`Eliminar a ${alias}`}
+          icon="×"
+        />
       </form>
       <Confirmation controls={controls} title="Eliminar miembro">
         Se eliminarán definitivamente {alias} y sus datos de asistencia.
