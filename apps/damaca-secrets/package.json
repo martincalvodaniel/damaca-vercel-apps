@@ -13,6 +13,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@damaca/ui": "workspace:*",
     "@noble/hashes": "catalog:",
     "@vercel/config": "catalog:",
     "better-auth": "catalog:",

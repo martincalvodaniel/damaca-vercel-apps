@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type ComponentPropsWithRef,
   type PointerEvent,
@@ -77,18 +78,17 @@ export function PasswordInput({
           autoCapitalize="none"
           className={`${className} pe-10`}
         />
-        <button
+        <IconButton
           type="button"
-          aria-label={t.showPasswordBriefly}
+          label={t.showPasswordBriefly}
+          icon={<ActionIcon icon={visible ? "hide" : "show"} />}
           title={t.showPasswordBriefly}
           aria-controls={inputId}
           data-revealed={visible ? "true" : undefined}
           onPointerDown={preserveInputFocus}
           onClick={reveal}
           className="absolute inset-y-0 end-0 flex w-9 items-center justify-center rounded-e-lg text-zinc-600 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 dark:text-zinc-300"
-        >
-          <ActionIcon icon={visible ? "hide" : "show"} />
-        </button>
+        />
       </div>
     </div>
   )

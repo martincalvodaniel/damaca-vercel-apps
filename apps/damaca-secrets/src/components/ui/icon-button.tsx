@@ -1,3 +1,4 @@
+import { IconButton as SharedIconButton } from "@damaca/ui/icon-button"
 import type { ComponentPropsWithoutRef } from "react"
 import { ActionIcon, type ActionIconName } from "@/components/ui/action-icon"
 
@@ -30,14 +31,13 @@ export function IconButton({
   ...props
 }: IconButtonProps) {
   return (
-    <button
+    <SharedIconButton
       {...props}
       type={type}
-      aria-label={label}
+      label={label}
+      icon={<ActionIcon icon={icon} />}
       title={label}
       className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-600 disabled:opacity-50 ${tones[tone]} ${className}`}
-    >
-      <ActionIcon icon={icon} />
-    </button>
+    />
   )
 }

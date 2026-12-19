@@ -124,3 +124,11 @@ This file is the source of iteration status. Follow the [root workflow](../../..
 - Paths: password fields, unlock and recovery UI, page headings, and app plans.
 - Acceptance: one-second reveal, compact online and offline unlock, ordered recovery options online, and accessible visually hidden page headings.
 - Validation: Biome, types, tests, build, and browser checks at 320 px and desktop.
+
+## 19 — Shared IconButton
+
+- Status: `validated`.
+- Scope: the icon controls listed in the [migration inventory](../../design-system/plan/icon-button-migration.md#damaca-secrets).
+- Acceptance: reuse the shared IconButton with existing styles, labels, form behavior and timed reveal.
+- Validation: lint, types, app tests, build and isolated browser interaction. Starting capacity: 97% of 5 h and 62% of 7 d.
+- [Evidence](iteration-log.md#19--shared-iconbutton).

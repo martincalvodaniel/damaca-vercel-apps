@@ -2,6 +2,11 @@
 
 Record observed evidence for completed iterations here. See [archived evidence](archive/2026-11-13/iteration-log.md) for iterations 01 and 02 and [offline, preview, and startup evidence](archive/2026-11-15/iteration-log.md) for iterations 03 through 05. See [controls and generation evidence](archive/2026-11-20/iteration-log.md) for iterations 06 through 08.
 
+## 19 — Shared IconButton
+
+- The local vault adapter and password reveal delegate to the shared IconButton. Local icons, tones, labels and 36 px controls are preserved.
+- Biome, types, 52 tests and the build with offline worker passed. An isolated Chromium fixture verified timed concealment, disabled actions and keyboard form submission at 320 and 1440 px with fictitious data.
+
 ## 18 — Compact unlock and password reveal
 
 - Starting capacity was 61% of 5 hours and 76% of 7 days.
@@ -53,12 +58,9 @@ Record observed evidence for completed iterations here. See [archived evidence](
 - Documented browser-side AES-GCM encryption, the MongoDB snapshot, password/passkey/recovery key wrapping, and security boundaries in the README; added Mermaid storage and unlock diagrams.
 - Checked implementation details against `crypto.ts`, `use-vault.ts`, the API route, and Mongo repository. `git diff --check` passed. No application tests were run for this documentation-only change.
 
-## 09 — Vault header alignment
+<a id="09--vault-header-alignment"></a>
 
-- Starting capacity: 67% of 5 hours and 34% of 7 days.
-- Grouped the lock icon with the Vault heading. Save and cancel remain together at the far right of the entry editor.
-- Biome, TypeScript, and the Webpack build passed. Chrome confirmed an 8px title-to-lock gap, right-aligned editor actions, no horizontal overflow, and working cancel and lock at 320px and 1200px.
-- Publication remains pending because `int` includes the unrelated local commit `44e6431`.
+[Iteration 09 evidence](archive/2026-11-20/iteration-log.md#09--vault-header-alignment).
 
 ## 10 — Vault action colors
 
