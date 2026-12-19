@@ -12,17 +12,7 @@ Archivo adicional: [BILL-19](archive/2026-12-19/bill-19.md).
 
 Archivo adicional: [BILL-20](archive/2026-12-19/bill-20.md).
 
-## BILL-21 — Ausencias localizadas y tabla de pagos del cliente
-
-- Inicio: 2026-11-02, rama `int`, árbol limpio y sin commits pendientes. Capacidad: 72 % en 5 h y 50 % en 7 d; estimación suficiente para implementación, validación y publicación con reservas.
-- Aceptación: [BILL-21](iterations.md#bill-21--ausencias-localizadas-y-tabla-de-pagos-del-cliente).
-
-- Ausencias: columnas reducidas a Ausencias/Recuperaciones/Última ausencia; Mañana/Tarde, Alumno/a y Fecha, tipos y vacíos traducidos. Modales de día y alumno con stableHeight (100dvh menos márgenes), scroll interno y foco inicial en el contenedor; el controlador inline omite foco en el nombre al editar y conserva scroll/restauración de foco. Confirmaciones de estos modales en español.
-- Calendarios: constantes compartidas lun/mar/mié/jue/vie/sáb/dom, orden lunes→domingo, reutilizadas por Ausencias y Eventos.
-- Clientes: botón de lápiz antes de papelera, con stopPropagation y ClientFormModal existente; conserva enlace a ficha y copia de contactos. Actividad usa PaymentsView extraída de la vista mensual, sin nueva consulta mensual. Misma tabla/filtros/orden/columnas compacto-todo, exportación y modales de detalle/duplicado/borrado; fecha completa en modo historial y limpieza de deep links sin añadir parámetros de mes. Excel incluye todo el historial y nombre de archivo por cliente. Las mutaciones existentes invalidan actividad automáticamente.
-- Regresiones: render de tabla con fechas de dos años, controles/filtros/acciones, fecha corta conservada en Mes, siete encabezados españoles y orden editar→borrar en clientes. Expectativas de etiquetas de ausencia actualizadas al español. Se archiva BILL-11 para mantener diez entregas recientes.
-- Revisión React: SWR existente, sin fetch ni efectos de datos nuevos; modales de pago continúan diferidos; callbacks estables, fechas y moneda compartidas, foco de teclado y estilos claros/oscuros conservados. No hay verificación visual interactiva ni prueba del teclado virtual en dispositivo; el foco se revisa en la implementación y la traducción/tabla mediante render estático.
-- Validación final: `bun run type-check --filter=@damaca/billing-poc`, correcto; `bun run test --filter=@damaca/billing-poc`: 995 correctas, 0 fallos, 100 archivos y 1824 assertions; `bun run build --filter=@damaca/billing-poc -- --webpack`, correcto (9,474 s). Biome de todos los TS/TSX editados/nuevos sin hallazgos después de corregir imports y estabilizar un callback. Caché remota de Turbo no disponible; comprobaciones locales completas. Enlaces y diff check correctos; lint preparado, commit, push y SHA remoto se verifican al cierre.
+Archivo adicional: [BILL-21](archive/2026-12-19/bill-21.md).
 
 ## BILL-22 — Fecha y hora de eventos y favicon original
 
@@ -105,3 +95,10 @@ Archivo adicional: [BILL-20](archive/2026-12-19/bill-20.md).
 - Aceptación: [BILL-30](iterations.md#bill-30--muestras-de-temas-en-configuración).
 - Cambios: tarjetas con selección de radio y cuatro muestras basadas en los tokens de cada paleta. La selección solo cambia tras guardar la preferencia.
 - Validación: Biome, tipos, 1.025 pruebas y build con webpack correctos. Chrome a 320 y 1280 px en claro y 1440 px en oscuro. Verificados el ancho de las tarjetas, los colores independientes, la selección por teclado y la recuperación tras un fallo con la API de preferencias simulada.
+
+## BILL-31 — Quitar Horno de Productos
+
+- Inicio: 2026-12-19, 12:42 UTC, rama `int` limpia y sin commits pendientes. Capacidad restante: 51 % en 5 h y 70 % en 7 d.
+- Aceptación: [BILL-31](iterations.md#bill-31--quitar-horno-de-productos).
+- Se retiraron el botón Horno, su callback y el icono sin referencias.
+- Biome, tipos, 1.025 pruebas y build con webpack correctos. En Chrome, a 320, 1280 y 1440 px, se verificó la ausencia del botón y la activación de Local y Mercado tras seleccionar un producto simulado.

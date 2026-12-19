@@ -28,17 +28,15 @@ import {
   sortProducts,
 } from "./product-sort-utils"
 import { extractProductApiError } from "./product-utils"
-import {
-  buildSalePaymentFormData,
-  type SalePaymentTag,
-} from "./productPayment-utils"
+import { buildSalePaymentFormData } from "./productPayment-utils"
 
 const TODAY = new Date().toISOString().split("T")[0]
-const SALE_PAYMENT_TITLES: Record<SalePaymentTag, string> = {
+const SALE_PAYMENT_TITLES = {
   LocalSale: "Nuevo pago de venta local",
   MarketSale: "Nuevo pago de venta en mercado",
-  Cocción: "Nuevo pago de cerámica",
 }
+
+type ProductSaleTag = keyof typeof SALE_PAYMENT_TITLES
 
 export default function ProductsPageContent() {
   const [search, setSearch] = useState("")
@@ -54,7 +52,7 @@ export default function ProductsPageContent() {
   const [selectedProductsById, setSelectedProductsById] = useState<
     Record<string, Product>
   >({})
-  const [saleTag, setSaleTag] = useState<SalePaymentTag | null>(null)
+  const [saleTag, setSaleTag] = useState<ProductSaleTag | null>(null)
   const [sortState, setSortState] =
     useState<ProductSortState>(DEFAULT_PRODUCT_SORT)
   const [deletingProductId, setDeletingProductId] = useState<string | null>(
@@ -184,7 +182,7 @@ export default function ProductsPageContent() {
   }, [deleteProduct, deletingProductId])
 
   const openSalePayment = useCallback(
-    (tag: SalePaymentTag) => {
+    (tag: ProductSaleTag) => {
       if (selectedProducts.length === 0) return
       setShowCreateModal(false)
       setEditingProductId(null)
@@ -200,11 +198,6 @@ export default function ProductsPageContent() {
 
   const handleMarketSaleClick = useCallback(
     () => openSalePayment("MarketSale"),
-    [openSalePayment]
-  )
-
-  const handleKilnClick = useCallback(
-    () => openSalePayment("Cocción"),
     [openSalePayment]
   )
 
@@ -242,7 +235,6 @@ export default function ProductsPageContent() {
                 hasSelection={selectedProducts.length > 0}
                 onLocalSaleClick={handleLocalSaleClick}
                 onMarketSaleClick={handleMarketSaleClick}
-                onKilnClick={handleKilnClick}
               />
             </div>
           </div>

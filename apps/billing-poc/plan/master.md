@@ -52,7 +52,7 @@ En escritorio (`xl`), la navegación oculta Billing y el título de página y mu
 
 Ausencias, Eventos, Mes, Productos y Año integran sus controles iniciales en el bloque fijo de navegación en escritorio (`xl`), debajo del menú y las altas. Incluye filtros/acciones de productos, selector de plantillas de Mes y controles de periodos/gráficos. En móvil, esos controles permanecen bajo la navegación y se desplazan con el contenido. Se mantiene una sola instancia de cada control. Alcance: [BILL-19](iterations.md#bill-19--controles-de-cabecera-en-navegación-de-escritorio).
 
-En escritorio, las altas de Eventos y Productos comparten fila con sus controles iniciales; los filtros de Productos se integran en esa misma banda. Mes muestra solo el + de su fila de controles en escritorio. Las altas superiores permanecen visibles en móvil y el + local de Mes se conserva, manteniendo los dos botones móviles. Alcance: [BILL-20](iterations.md#bill-20--una-fila-de-controles-en-escritorio).
+En escritorio, las altas de Eventos y Productos comparten fila con sus controles iniciales; los filtros de Productos se integran en esa misma banda. Mes muestra solo el + de su fila de controles en escritorio. Las altas superiores permanecen visibles en móvil y el + local de Mes se conserva, manteniendo los dos botones móviles. Alcance: [BILL-20](iterations.md#bill-20--una-fila-de-controles-en-escritorio). Con productos seleccionados, la barra de Productos permite iniciar ventas Local y Mercado.
 
 ## Ausencias y actividad de cliente
 
