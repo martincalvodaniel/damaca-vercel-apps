@@ -52,3 +52,7 @@ bun run --filter @damaca/design-system test:e2e
 ```
 
 Playwright construye y sirve la exportación estática en el puerto 3910. Prueba en Chromium de escritorio y a 320 px el envío con Enter, el foco en el primer error, la corrección y la copia del ejemplo.
+
+## Storybook
+
+El [catálogo Storybook](../design-system-storybook/README.md) ofrece historias interactivas de todos los componentes reutilizables con los temas de Damaca.

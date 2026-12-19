@@ -1,3 +1,6 @@
+"use client"
+
+import { Input } from "@ui-sdk/react/input"
 import { type ComponentProps, useId } from "react"
 import type { ButtonSize } from "./button"
 
@@ -22,6 +25,8 @@ export function TextField({
   type = "text",
   size = "medium",
   className,
+  value,
+  defaultValue,
   "aria-describedby": describedBy,
   "aria-invalid": invalid,
   ...props
@@ -37,7 +42,7 @@ export function TextField({
   return (
     <div className="damaca-text-field">
       <label htmlFor={inputId}>{label}</label>
-      <input
+      <Input
         {...props}
         aria-describedby={descriptionIds || undefined}
         aria-invalid={error ? true : invalid}
@@ -48,6 +53,10 @@ export function TextField({
         id={inputId}
         size={typeof size === "number" ? size : undefined}
         type={type}
+        value={value === undefined ? undefined : String(value)}
+        defaultValue={
+          defaultValue === undefined ? undefined : String(defaultValue)
+        }
       />
       {descriptionId ? <p id={descriptionId}>{description}</p> : null}
       {errorId ? (

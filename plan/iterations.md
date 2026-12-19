@@ -392,3 +392,13 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Aceptación: ajustes de vidas y cancelación en Card Wars y marcador en Pocha Score usan IconButton con sus etiquetas, tamaños y comportamiento originales.
 - Validación: Biome, tipos, tests, builds estáticos y comprobaciones de interacción en Chromium.
 - [Evidencia](iteration-log.md#agw-41--iconbutton-en-card-wars-y-pocha-score).
+
+## AGW-42 — Storybook y UI SDK
+
+- Estado: `validated`.
+- Objetivo: ofrecer todos los componentes reutilizables de Damaca en una app Storybook y adoptar UI SDK.
+- Rutas: Storybook, `packages/ui`, catálogo existente, dependencias y planificación.
+- Dependencias: UI SDK React, Storybook React Vite y tokens Damaca. Capacidad inicial: 33% de 5 h y 67% de 7 d restantes.
+- Aceptación: ocho componentes públicos accesibles desde Storybook, estilos claros y oscuros y API existente compatible.
+- Validación: instalación, Biome, tipos, pruebas y revisión de Storybook compilado en Chromium.
+- [Evidencia](iteration-log.md#agw-42--storybook-y-ui-sdk).

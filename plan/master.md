@@ -110,3 +110,5 @@ La [issue #28](https://github.com/martincalvodaniel/damaca-vercel-apps/issues/28
 [AGW-40](iterations.md#agw-40--desplegable-y-bloque-de-código) extrae Collapsible y CodeBlock para los ejemplos copiables.
 
 [AGW-41](iterations.md#agw-41--iconbutton-en-card-wars-y-pocha-score) migra a IconButton los controles inventariados en Card Wars y Pocha Score.
+
+[AGW-42](iterations.md#agw-42--storybook-y-ui-sdk) crea la app Storybook para el catálogo reutilizable y adopta UI SDK en los controles compartidos.

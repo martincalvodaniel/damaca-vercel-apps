@@ -1,5 +1,6 @@
 "use client"
 
+import { Input } from "@ui-sdk/react/input"
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -171,7 +172,7 @@ export function SearchField({
     <div className="damaca-search-field">
       <label htmlFor={inputId}>{label}</label>
       <div className="damaca-search-control">
-        <input
+        <Input
           {...(hasSuggestions
             ? {
                 role: "combobox",

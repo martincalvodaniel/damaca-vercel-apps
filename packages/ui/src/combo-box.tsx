@@ -1,5 +1,6 @@
 "use client"
 
+import { createTypeahead, isTypeaheadKey } from "@ui-sdk/core"
 import {
   type KeyboardEvent,
   type MouseEvent,
@@ -39,7 +40,7 @@ export function ComboBox<Value extends string>({
   const listId = `${id}-options`
   const trigger = useRef<HTMLButtonElement>(null)
   const root = useRef<HTMLDivElement>(null)
-  const search = useRef({ text: "", time: 0 })
+  const [search] = useState(() => createTypeahead(600))
   const [active, setActive] = useState<number | null>(null)
   const [above, setAbove] = useState(false)
   const selected = options.findIndex((option) => option.value === value)
@@ -51,9 +52,9 @@ export function ComboBox<Value extends string>({
   )
 
   const close = useCallback(() => {
-    search.current = { text: "", time: 0 }
+    search.reset()
     setActive(null)
-  }, [])
+  }, [search])
 
   const openAt = useCallback(
     (index: number) => {
@@ -178,23 +179,16 @@ export function ComboBox<Value extends string>({
           return
       }
 
-      if (event.key.length !== 1) return
+      if (!isTypeaheadKey(event.nativeEvent)) return
       event.preventDefault()
-      const time = Date.now()
-      const character = event.key.toLocaleLowerCase()
-      const previous =
-        time - search.current.time < 600 ? search.current.text : ""
-      const prefix = previous === character ? character : previous + character
-      search.current = { text: prefix, time }
-      const start = prefix.length === 1 ? activeIndex + 1 : 0
-      const index = options.findIndex((_, offset) =>
-        options[(start + offset) % options.length].label
-          .toLocaleLowerCase()
-          .startsWith(prefix)
+      const index = search(
+        event.key,
+        options.map(({ label }) => label),
+        activeIndex
       )
-      if (index >= 0) openAt((start + index) % options.length)
+      if (index >= 0) openAt(index)
     },
-    [activeIndex, choose, close, open, openAt, options, selected]
+    [activeIndex, choose, close, open, openAt, options, search, selected]
   )
 
   return (

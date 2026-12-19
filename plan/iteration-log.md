@@ -121,15 +121,9 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - [AGW-31 — Hacer recuperable la inicialización de la plantilla MongoDB](archive/2026-12-08/iteration-log.md#agw-31--hacer-recuperable-la-inicialización-de-la-plantilla-mongodb).
 
-## AGW-32 — Esqueleto del sistema de diseño
+<a id="agw-32--esqueleto-del-sistema-de-diseño"></a>
 
-[Aceptación](iterations.md#agw-32--esqueleto-del-sistema-de-diseño) · [Plan del catálogo](../apps/design-system/plan/master.md)
-
-- El catálogo provisional usa la exportación estática de Next.js y consume `@damaca/ui/button` y `@damaca/ui/styles.css`. Documenta las variantes primario, secundario y destructivo, dos tamaños, foco y desactivación. Storybook queda abierto para el drill de la issue.
-- Instalación congelada con la caché local de Bun, Biome en los dos workspaces, tipos del catálogo y del paquete, dos pruebas de Button y seis pruebas del generador superadas. El lockfile añade solo los dos workspaces y sus enlaces.
-- Desarrollo verificado con HTTP 200 en el puerto 3010. Builds estáticos `main` e `int` superados. Verificados por HTTP el manifiesto, sus metadatos HTML, modo `standalone` y PNG de 192×192 y 512×512 de ambos builds. Instalación nativa en Android pendiente.
-- Chrome a 320 px y 1440 px, inspección visual clara y oscura sin desbordamiento horizontal. Verificados salto al contenido, foco visible, activación con Enter y Espacio, selector de variantes y tamaños, desactivación, ejemplo de código y navegación interna. En los pares comprobados, contraste mínimo de texto 5,54:1 claro y 7,15:1 oscuro, y de foco 4,48:1 claro y 8,68:1 oscuro.
-- Alcance de publicación: rama `int`. El alojamiento del catálogo sigue pendiente de decisión.
+- [AGW-32 — Esqueleto del sistema de diseño](archive/2026-12-08/iteration-log.md#agw-32--esqueleto-del-sistema-de-diseño).
 
 ## AGW-33 — TextField y enlaces del catálogo
 
@@ -195,3 +189,10 @@ Evidencias históricas [AGW-03 y AGW-04](archive/2026-11-01/iteration-log.md) ar
 
 - Card Wars usa IconButton para ajustar vidas y cancelar una partida nueva. Pocha Score lo usa para aumentar y disminuir valores numéricos. Los controles conservan sus estilos locales.
 - Pasaron Biome, tipos, pruebas de ambas apps y builds estáticos con generación de service workers. Chromium verificó cancelación, ajustes, límite inferior y ausencia de desbordamiento a 320 y 1440 px.
+
+## AGW-42 — Storybook y UI SDK
+
+- La app independiente documenta los ocho componentes públicos de Damaca, 72 variantes de iconos, colores y suscripción en inglés y español. Las historias comparten fuentes de componentes y tokens con el catálogo existente.
+- UI SDK React y Core, fijados a 0.1.0-beta.26, aportan Button, Input y la búsqueda por teclado del ComboBox. Checkbox y Collapsible conservan su semántica HTML nativa.
+- Pasaron Biome, tipos, las 9 pruebas de UI y las 28 pruebas de Chromium del catálogo. En Storybook se comprobaron las ocho fichas, interacciones con teclado, portapapeles y suscripción a 320 y 1440 px, con ambos temas. Verificados por HTTP los manifiestos de main e int, sus metadatos HTML y los iconos de 192 y 512 px.
+- Pasaron los builds de Card Wars y Pocha Score y la prueba en navegador de los ajustes y la cancelación a 320 y 1440 px. La app Storybook queda disponible como compilación estática.

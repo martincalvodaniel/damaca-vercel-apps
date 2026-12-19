@@ -28,6 +28,8 @@ El índice usa SearchField con sugerencias que abren las fichas. IconButton tien
 
 Collapsible y CodeBlock tienen fichas propias, accesibles desde el menú lateral y el índice. [DS-08](iterations.md#ds-08--fichas-de-collapsible-y-codeblock).
 
+La [app Storybook](../../design-system-storybook/plan/master.md) documenta los componentes y los temas del Design System. [AGW-42](../../../plan/iterations.md#agw-42--storybook-y-ui-sdk).
+
 - [Iteraciones](iterations.md)
 - [Evidencia](iteration-log.md)
 - [Plan del monorepo](../../../plan/master.md#sistema-de-diseño-de-damaca-apps)
