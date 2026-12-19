@@ -74,7 +74,7 @@ El menú desplegable usa el mismo breakpoint `xl` que su botón: disponible tamb
 
 ## Paletas y configuración de usuario
 
-La identidad del menú (nombre/correo) y la navegación de escritorio enlazan a `/settings`, que contiene el selector de tema. Ofrece Original, con los colores fijados de `main` en `11a5f3e`, y Oliva y terracota, con las superficies neutras de BILL-25. Original es la opción por defecto para cuentas sin preferencia. Claro/oscuro sigue el sistema y los donuts conservan siempre sus colores multicolor originales.
+En móvil y escritorio, el avatar o icono de usuario enlaza a `/settings`. La sección Cuenta muestra el nombre y el correo de la sesión y permite cerrarla. Configuración también contiene el selector de tema. Ofrece Original, con los colores fijados de `main` en `11a5f3e`, y Oliva y terracota, con las superficies neutras de BILL-25. Original es la opción por defecto para cuentas sin preferencia. Claro/oscuro sigue el sistema y los donuts conservan siempre sus colores multicolor originales.
 
 La preferencia se guarda en la colección MongoDB `userPreferences`, identificada por el correo normalizado de la sesión Better Auth. Se utiliza correo porque la autenticación actual es sin persistencia de usuarios: no se presupone que su identificador generado sobreviva a una nueva sesión. El cliente no elige la identidad del registro. El índice único `_id` garantiza un documento por cuenta y el guardado usa upsert atómico. No hay configuración global ni almacenamiento local como fuente de verdad; una nueva carga recupera la preferencia en cualquier dispositivo.
 

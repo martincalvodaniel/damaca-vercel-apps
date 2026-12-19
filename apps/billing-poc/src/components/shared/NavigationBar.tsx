@@ -1,9 +1,9 @@
 "use client"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useCallback, useState } from "react"
 import { useEscapeKey } from "@/hooks/useEscapeKey"
-import { signOut, useSession } from "@/lib/auth/auth-client"
+import { useSession } from "@/lib/auth/auth-client"
 import MobileMenuOverlay, { type NavItem } from "./MobileMenuOverlay"
 import UserSettingsLink from "./UserSettingsLink"
 
@@ -67,16 +67,8 @@ export default function NavigationBar({
 }: NavigationBarProps) {
   const handleMenuOpenChange = () => setMenuOpen(true)
   const pathname = usePathname()
-  const router = useRouter()
   const { data: session } = useSession()
   const [menuOpen, setMenuOpen] = useState(false)
-  const handleSignOut = useCallback(() => {
-    signOut({
-      fetchOptions: {
-        onSuccess: () => router.push("/auth/signin"),
-      },
-    })
-  }, [router])
   const buildLinkClass = (isActive: boolean) => {
     const base =
       "block rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900"
@@ -104,7 +96,7 @@ export default function NavigationBar({
         </div>
 
         {/* Desktop nav links */}
-        <div className="hidden w-full flex-wrap items-center justify-end gap-2 xl:flex">
+        <div className="hidden w-full items-center justify-end gap-2 whitespace-nowrap xl:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = item.matches(pathname)
             return (
@@ -125,13 +117,6 @@ export default function NavigationBar({
                 user={session.user}
                 active={pathname === "/settings"}
               />
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus:ring-offset-zinc-900"
-              >
-                Cerrar sesión
-              </button>
             </>
           ) : null}
         </div>
@@ -172,10 +157,9 @@ export default function NavigationBar({
         <MobileMenuOverlay
           items={NAV_ITEMS}
           pathname={pathname}
-          session={session}
+          user={session?.user}
           buildLinkClass={buildLinkClass}
           onClose={closeMenu}
-          onSignOut={handleSignOut}
         />
       ) : null}
     </>

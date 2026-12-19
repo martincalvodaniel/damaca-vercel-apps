@@ -8,28 +8,19 @@ export interface NavItem {
   label: string
   matches: (pathname: string) => boolean
 }
-interface SessionLike {
-  user?: {
-    name?: string | null
-    email?: string | null
-    image?: string | null
-  } | null
-}
 interface MobileMenuOverlayProps {
   items: readonly NavItem[]
   pathname: string
-  session: SessionLike | null | undefined
+  user: { image?: string | null } | null | undefined
   buildLinkClass: (isActive: boolean) => string
   onClose: () => void
-  onSignOut: () => void
 }
 export default function MobileMenuOverlay({
   items,
   pathname,
-  session,
+  user,
   buildLinkClass,
   onClose,
-  onSignOut,
 }: MobileMenuOverlayProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   useFocusTrap(panelRef, true)
@@ -47,7 +38,7 @@ export default function MobileMenuOverlay({
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
-        className="absolute bottom-0 right-0 top-0 w-64 bg-white p-6 shadow-xl dark:bg-zinc-900"
+        className="absolute bottom-0 right-0 top-0 w-64 overflow-y-auto bg-white p-6 shadow-xl dark:bg-zinc-900"
       >
         <div className="mb-6 flex items-center justify-between">
           <p className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -92,22 +83,13 @@ export default function MobileMenuOverlay({
           })}
         </div>
 
-        {session?.user ? (
-          <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-700">
-            <div className="mb-3">
-              <UserSettingsLink
-                user={session.user}
-                onNavigate={onClose}
-                active={pathname === "/settings"}
-              />
-            </div>
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="w-full rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 dark:text-red-400 dark:hover:bg-red-950"
-            >
-              Sign out
-            </button>
+        {user ? (
+          <div className="mt-4 flex border-t border-zinc-200 pt-2 dark:border-zinc-700">
+            <UserSettingsLink
+              user={user}
+              onNavigate={onClose}
+              active={pathname === "/settings"}
+            />
           </div>
         ) : null}
       </div>
