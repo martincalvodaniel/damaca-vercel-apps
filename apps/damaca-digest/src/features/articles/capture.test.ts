@@ -19,6 +19,27 @@ it("treats the bare utm parameter as tracking", () => {
   ).toBe("https://proton.me/blog/ai-manifesto")
 })
 
+it("removes sharing parameters only from recognized YouTube Shorts", () => {
+  const path = "/shorts/FcZpHKOXvWQ"
+  for (const host of ["youtube.com", "www.youtube.com", "m.youtube.com"]) {
+    const url = `https://${host}${path}`
+    expect(normalizeArticleUrl(`${url}?%69s=one&si=two&si=three`)).toBe(url)
+    expect(normalizeArticleUrl(`${url}?si=test&q=a%20b#chapter`)).toBe(
+      `${url}?q=a%20b#chapter`
+    )
+  }
+  for (const url of [
+    `https://not-youtube.com${path}`,
+    `https://www.youtube.com.example.org${path}`,
+    `https://www.youtube.com${path}/extra`,
+    "https://www.youtube.com/shorts/invalid",
+    "https://www.youtube.com/watch",
+  ]) {
+    const shared = `${url}?is=one&si=two`
+    expect(normalizeArticleUrl(shared)).toBe(shared)
+  }
+})
+
 it("validates access limitations, references, URLs and ownership", () => {
   const link = { url: "https://example.com" }
   const unavailable = { ...link, accessStatus: "unavailable" }

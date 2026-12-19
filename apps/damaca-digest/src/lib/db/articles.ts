@@ -9,7 +9,10 @@ import {
 } from "mongodb"
 import type { z } from "zod"
 import { normalizeSourceLinks } from "@/features/articles/mentioned-links"
-import { normalizeArticleUrl } from "@/features/articles/normalize-url"
+import {
+  isYoutubeShortUrl,
+  normalizeArticleUrl,
+} from "@/features/articles/normalize-url"
 import { withTopicTransaction } from "@/lib/db/client"
 import { COLLECTION_NAMES, getCollection } from "@/lib/db/collections"
 import {
@@ -78,6 +81,32 @@ async function articles() {
   return getCollection<ArticleDocument>(COLLECTION_NAMES.articles)
 }
 
+async function findCapture(
+  collection: Awaited<ReturnType<typeof articles>>,
+  identity: Pick<ArticleDocument, "ownerId" | "canonicalUrl">,
+  session?: ClientSession
+) {
+  const existing = await collection.findOne(identity, { session })
+  const url = new URL(identity.canonicalUrl)
+  if (existing || !isYoutubeShortUrl(url)) return existing
+
+  // Older Shorts used the same URL prefix but retained sharing parameters.
+  url.search = ""
+  url.hash = ""
+  const prefix = escapeRegex(url.href)
+  const candidates = collection
+    .find(
+      { ownerId: identity.ownerId, canonicalUrl: new RegExp(`^${prefix}\\?`) },
+      { session }
+    )
+    .sort({ canonicalUrl: 1 })
+  for await (const candidate of candidates) {
+    if (normalizeArticleUrl(candidate.canonicalUrl) === identity.canonicalUrl)
+      return candidate
+  }
+  return null
+}
+
 export async function saveArticle(ownerId: string, input: ArticleCapture) {
   return input.topics?.length
     ? withTopicTransaction((session) => persistArticle(ownerId, input, session))
@@ -115,28 +144,22 @@ async function persistArticle(
     sourceDomain: new URL(url).hostname,
   }
   const identity = { ownerId, canonicalUrl }
-  const existingWithTopics = session
-    ? await collection.findOne(identity, { session })
-    : null
+  let existing =
+    session || isYoutubeShortUrl(new URL(canonicalUrl))
+      ? await findCapture(collection, identity, session)
+      : null
   if (session && topics?.length) {
-    const existing = existingWithTopics
     if (
-      existing &&
-      accessRank[input.accessStatus] <= accessRank[existing.accessStatus]
+      (!existing ||
+        accessRank[input.accessStatus] > accessRank[existing.accessStatus]) &&
+      !existing?.editedFields?.includes("topicIds")
     ) {
-      return {
-        articleId: existing._id.toHexString(),
-        status: "already_exists" as const,
-        canonicalUrl,
-      }
-    }
-    if (!existing?.editedFields?.includes("topicIds")) {
       details.topicIds = await registerTopics(ownerId, topics, session)
     }
   }
 
   try {
-    if (!existingWithTopics) {
+    if (!existing) {
       const result = await collection.insertOne(
         {
           ...identity,
@@ -173,33 +196,58 @@ async function persistArticle(
   }
 
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const existing = await collection.findOne(identity, { session })
+    existing ??= await findCapture(collection, identity, session)
     if (!existing) throw new Error("Article changed during capture")
     const articleId = existing._id.toHexString()
-    if (accessRank[input.accessStatus] <= accessRank[existing.accessStatus]) {
+    const enrich =
+      accessRank[input.accessStatus] > accessRank[existing.accessStatus]
+    if (!enrich && existing.canonicalUrl === canonicalUrl) {
       return { articleId, status: "already_exists" as const, canonicalUrl }
     }
 
-    const enrichment = Object.fromEntries(
-      Object.entries(details).filter(
-        ([key]) => !existing.editedFields?.some((field) => field === key)
-      )
-    )
+    const editedFields = existing.editedFields
+    const enrichment = enrich
+      ? Object.fromEntries(
+          Object.entries(details).filter(
+            ([key]) => !editedFields?.some((field) => field === key)
+          )
+        )
+      : {}
     const clearAccessNote =
+      enrich &&
       input.accessStatus === "full" &&
       !input.accessNotes &&
       !existing.editedFields?.includes("accessNotes")
-    const result = await collection.updateOne(
-      { ...identity, _id: existing._id, revision: existing.revision },
-      {
-        $set: { ...enrichment, updatedAt: now, provenance },
-        ...(clearAccessNote && { $unset: { accessNotes: "" } }),
-        $inc: { revision: 1 },
-      },
-      { session }
-    )
-    if (result.modifiedCount)
-      return { articleId, status: "updated" as const, canonicalUrl }
+    const result = await collection
+      .updateOne(
+        { ownerId, _id: existing._id, revision: existing.revision },
+        {
+          $set: {
+            canonicalUrl,
+            ...(enrich && { ...enrichment, updatedAt: now, provenance }),
+          },
+          ...(clearAccessNote && { $unset: { accessNotes: "" } }),
+          $inc: { revision: 1 },
+        },
+        { session }
+      )
+      .catch((error: unknown) => {
+        if (
+          session ||
+          !(error instanceof MongoServerError) ||
+          error.code !== 11000
+        )
+          throw error
+        return null
+      })
+    if (result?.modifiedCount) {
+      return {
+        articleId,
+        status: enrich ? ("updated" as const) : ("already_exists" as const),
+        canonicalUrl,
+      }
+    }
+    existing = null
   }
   throw new Error("Article changed during capture")
 }
@@ -213,11 +261,12 @@ export async function findArticle(ownerId: string, id: string) {
 }
 
 export async function findArticleByUrl(ownerId: string, url: string) {
-  const document = await (await articles()).findOne({
+  const canonicalUrl = normalizeArticleUrl(url)
+  const document = await findCapture(await articles(), {
     ownerId,
-    canonicalUrl: normalizeArticleUrl(url),
+    canonicalUrl,
   })
-  return document ? serialize(document) : null
+  return document ? serialize({ ...document, canonicalUrl }) : null
 }
 
 export async function editArticle(
@@ -340,9 +389,12 @@ const librarySorts = {
   relevance: { score: { $meta: "textScore" }, _id: -1 },
 } as const satisfies Record<LibraryQuery["sort"], Sort>
 
+function escapeRegex(text: string) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
 function exactText(text: string) {
-  const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-  return new RegExp(`^${escaped}$`, "i")
+  return new RegExp(`^${escapeRegex(text)}$`, "i")
 }
 
 function dateRange(from?: string, to?: string) {

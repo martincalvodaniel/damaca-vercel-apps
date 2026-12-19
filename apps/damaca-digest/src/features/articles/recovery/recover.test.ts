@@ -2,6 +2,7 @@ import { expect, test as it } from "bun:test"
 import type { IncomingMessage } from "node:http"
 import { Readable } from "node:stream"
 import { gzipSync } from "node:zlib"
+import { externalFallbackUrl } from "./fallback-consent"
 import {
   decode,
   directRequest,
@@ -27,6 +28,67 @@ const config = {
   firecrawlDailyLimit: 10,
 }
 const signal = new AbortController().signal
+
+it("sends a clean YouTube Shorts URL to each provider and uses it for consent", async () => {
+  const clean = "https://www.youtube.com/shorts/FcZpHKOXvWQ"
+  const shared = `${clean}?is=one&si=two`
+  const youtube = { ...config, hosts: new Set(["www.youtube.com"]) }
+  expect(externalFallbackUrl(shared).href).toBe(clean)
+  for (const input of [
+    `${shared}&unknown=value`,
+    `${shared}#chapter`,
+    `${url}?is=one&si=two`,
+  ]) {
+    expect(() => externalFallbackUrl(input)).toThrow("policy")
+  }
+
+  const resolveHost = async () => "8.8.8.8"
+  const jina = await fetchCandidate(
+    "jina",
+    shared,
+    youtube,
+    signal,
+    async (input) => {
+      expect(String(input)).toBe(`https://r.jina.ai/${clean}`)
+      return Response.json({
+        code: 200,
+        data: { url: clean, content: excerpt },
+      })
+    },
+    resolveHost
+  )
+  const firecrawl = await fetchCandidate(
+    "firecrawl",
+    shared,
+    youtube,
+    signal,
+    async (_input, options) => {
+      expect(JSON.parse(String(options?.body)).url).toBe(clean)
+      return Response.json({
+        success: true,
+        data: { markdown: excerpt, metadata: { url: clean } },
+      })
+    },
+    resolveHost
+  )
+  expect(classify(jina).status).toBe("full")
+  expect(classify(firecrawl).status).toBe("full")
+
+  const blocked = await recoverArticle(
+    `${shared}&unknown=value`,
+    { ...youtube, enabled: { ...youtube.enabled, direct: false } },
+    signal,
+    async () => true,
+    async () => {
+      throw new Error("Provider must not be called for a remaining query")
+    }
+  )
+  expect(blocked.attempts.map(({ reason }) => reason)).toEqual([
+    "disabled",
+    "policy",
+    "policy",
+  ])
+})
 
 it("rejects private destinations, mixed DNS, signed queries and non-approved provider hosts", () => {
   for (const address of [
