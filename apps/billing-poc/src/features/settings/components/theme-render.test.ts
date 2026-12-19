@@ -9,7 +9,7 @@ import { UserThemeProvider } from "./UserThemeProvider"
 
 describe("user theme rendering", () => {
   it.each(["original", "olive"] as ThemeId[])(
-    "renders the persisted %s palette and selected option in the initial HTML",
+    "renders the persisted %s palette and selected sample card in the initial HTML",
     (theme) => {
       const html = renderToStaticMarkup(
         createElement(
@@ -26,25 +26,28 @@ describe("user theme rendering", () => {
         )
       )
       expect(html).toContain(`data-palette="${theme}"`)
-      expect(html).toContain(`value="${theme}" selected=""`)
-      expect(html).toContain("Configuración de usuario")
+      expect(html).toMatch(
+        new RegExp(`<input[^>]+checked=""[^>]+value="${theme}"`)
+      )
+      expect(html.match(/type="radio"/g)).toHaveLength(2)
+      expect(html).toContain('data-theme-sample="original"')
+      expect(html).toContain('data-theme-sample="olive"')
       expect(html).toContain("Original")
       expect(html).toContain("Oliva y terracota")
       expect(html).toContain("aria-describedby=")
     }
   )
 
-  it("links the user's visible name and email to settings", () => {
+  it("links an accessible fallback icon to settings", () => {
     const html = renderToStaticMarkup(
       createElement(UserSettingsLink, {
-        user: { name: "Alice", email: "alice@example.com" },
+        user: {},
         active: true,
       })
     )
     expect(html).toContain('href="/settings"')
     expect(html).toContain('aria-current="page"')
-    expect(html).toContain("Configuración de usuario: Alice")
-    expect(html).toContain("Alice")
-    expect(html).toContain("alice@example.com")
+    expect(html).toContain('aria-label="Configuración de usuario"')
+    expect(html).toContain("<svg")
   })
 })

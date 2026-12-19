@@ -8,25 +8,9 @@ Archivo reciente: [BILL-17](archive/2026-11-07/bill-17.md).
 
 Archivo adicional: [BILL-18](archive/2026-12-18/bill-18.md).
 
-## BILL-19 — Controles de cabecera en navegación de escritorio
+Archivo adicional: [BILL-19](archive/2026-12-19/bill-19.md).
 
-- Inicio: 2026-11-02, rama `int`, árbol limpio y sin commits pendientes. Capacidad: 78 % en 5 h y 51 % en 7 d; estimación suficiente para entrega completa con reservas.
-- Aceptación: [BILL-19](iterations.md#bill-19--controles-de-cabecera-en-navegación-de-escritorio).
-
-- Implementado: opción compartida de PageLayout para integrar la cabecera en el bloque fijo de escritorio. Activada en Ausencias, Eventos, Mes, Productos y Año. Navegación y controles comparten bordes continuos en escritorio; el bloque completo conserva franja opaca y posición fija.
-- Móvil: contenedores de agrupación con `display: contents`; solo la navegación continúa fija y los controles siguen en el flujo de la página, con separación equivalente. CSS determina el layout: sin listeners de tamaño, portales, duplicación de controles ni remontajes al redimensionar. Los otros layouts no activan la opción. Los dos + de Mes se conservan.
-- Revisión React/accesibilidad: solo composición y clases responsive; mismos hooks/callbacks, IDs, orden de controles y estado de formulario. Sin nuevas dependencias. Se archiva BILL-09 para mantener diez entregas recientes. Sin comprobación visual interactiva en navegador; revisión estática del árbol y clases.
-- Validación: `bun run type-check --filter=@damaca/billing-poc` correcto; `bun run test --filter=@damaca/billing-poc`: 992 pruebas correctas, 0 fallos y 1802 assertions; `bun run build --filter=@damaca/billing-poc -- --webpack` correcto (16,48 s). Biome sobre los siete TSX editados sin hallazgos tras corregir un aviso de ternario; caché remota de Turbo no disponible y comprobaciones locales completas. Enlaces y diff check verificados. Lint preparado, commit, push y SHA remoto se verifican al cierre.
-
-## BILL-20 — Una fila de controles en escritorio
-
-- Inicio: 2026-11-02, rama `int`, árbol limpio y sin commits locales pendientes. Capacidad: 75 % en 5 h y 51 % en 7 d; estimación suficiente para completar y publicar con reservas.
-- Aceptación: [BILL-20](iterations.md#bill-20--una-fila-de-controles-en-escritorio).
-
-- Implementado: NavigationBar oculta en escritorio la fila de altas separada cuando hay cabecera integrada. Eventos incorpora su + junto al selector mensual; Productos junto al buscador y acciones, con filtros en la misma banda horizontal. Mes reutiliza el + ya existente junto a plantillas y oculta el superior solo en escritorio.
-- Móvil: las altas superiores mantienen visibilidad y los botones adicionales de las cabeceras de Eventos/Productos se ocultan. Mes conserva sus dos +. Los controles con estado no se duplican; los botones de alta sin estado comparten exactamente sus callbacks. Sin cambios de datos, dependencias ni efectos.
-- Revisión estática de clases responsive, árbol, labels y callbacks; no se realizó verificación visual interactiva en navegador. Se archiva BILL-10 para mantener diez entregas recientes.
-- Validación: Biome sobre cinco TSX editados sin hallazgos; `bun run type-check --filter=@damaca/billing-poc` correcto; `bun run test --filter=@damaca/billing-poc`: 992 correctas, 0 fallos y 1802 assertions; `bun run build --filter=@damaca/billing-poc -- --webpack` correcto (10,676 s). Caché remota de Turbo no disponible; comprobaciones locales completas. Enlaces locales comprobados. Lint preparado, diff check, commit, push y SHA remoto se verifican al cerrar.
+Archivo adicional: [BILL-20](archive/2026-12-19/bill-20.md).
 
 ## BILL-21 — Ausencias localizadas y tabla de pagos del cliente
 
@@ -106,3 +90,18 @@ Archivo adicional: [BILL-18](archive/2026-12-18/bill-18.md).
 - El listado compartido consulta en lote las fechas de los pagos vinculados. Si falta la fecha, la tarjeta queda al final del desplegable. Los pendientes conservan el orden por fecha límite.
 - Biome de los cuatro archivos de código, tipos, diff y las 1025 pruebas de Billing correctos. La prueba del orden cubre fechas de pago distintas de las fechas límite y un pago sin fecha. Sin comprobación visual autenticada.
 - Build webpack de Billing correcto tras reintentos de descarga de fuentes. Lint preparado correcto.
+
+## BILL-29 — Cuenta en Configuración
+
+- Inicio: 2026-12-19, 11:10 UTC, rama `int` limpia y sin commits pendientes. Capacidad restante: 69 % en 5 h y 73 % en 7 d.
+- Aceptación: [BILL-29](iterations.md#bill-29--cuenta-en-configuración).
+- Cambios: acceso a Configuración solo con avatar o icono en ambas navegaciones. Cuenta agrupa nombre, correo y cierre de sesión. El menú móvil permite desplazarse en pantallas bajas.
+- Validación: Biome sobre los archivos editados, tipos, 1.025 pruebas y build de Billing con webpack correctos. Chrome a 320, 1280 y 1440 px, con los componentes y CSS reales y una sesión simulada. Verificados el acceso a Configuración, la fila de escritorio, el correo largo, la presencia del selector de tema y la redirección después del cierre simulado.
+- El ensayo en Chrome simuló la respuesta de cierre de sesión y usó una cuenta sin foto. El cierre contra el proveedor de autenticación queda sin verificar.
+
+## BILL-30 — Muestras de temas en Configuración
+
+- Inicio: 2026-12-19, 11:15 UTC, rama `int` limpia y sin commits pendientes. Capacidad restante: 65 % en 5 h y 72 % en 7 d.
+- Aceptación: [BILL-30](iterations.md#bill-30--muestras-de-temas-en-configuración).
+- Cambios: tarjetas con selección de radio y cuatro muestras basadas en los tokens de cada paleta. La selección solo cambia tras guardar la preferencia.
+- Validación: Biome, tipos, 1.025 pruebas y build con webpack correctos. Chrome a 320 y 1280 px en claro y 1440 px en oscuro. Verificados el ancho de las tarjetas, los colores independientes, la selección por teclado y la recuperación tras un fallo con la API de preferencias simulada.

@@ -193,7 +193,7 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Dependencias: slot de cabecera, acciones y breakpoint `xl` existentes; sin nuevas dependencias.
 - Aceptación: buscadores, selectores de periodo/gráficos/plantillas, filtros y acciones de cabecera integrados bajo el menú y fijos en escritorio; móvil conserva ubicación y scroll actuales; un único árbol de controles sin duplicar estado/IDs ni remontar al cambiar anchura; otras páginas conservadas.
 - Validación: Biome, tipos, suite y build de billing; revisión responsive y del árbol de componentes.
-- Evidencia: [BILL-19](iteration-log.md#bill-19--controles-de-cabecera-en-navegación-de-escritorio).
+- Evidencia: [BILL-19](archive/2026-12-19/bill-19.md#bill-19--controles-de-cabecera-en-navegación-de-escritorio).
 
 ## BILL-20 — Una fila de controles en escritorio
 
@@ -203,7 +203,7 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Dependencias: cabeceras de escritorio y AddButton existentes.
 - Aceptación: + de Eventos/Productos junto a periodo/búsqueda/acciones; Mes usa solo el + de su fila de controles en escritorio; móvil conserva + superior y controles actuales, incluidos los dos + de Mes; filtros de Productos en la misma banda; sin cambios de estado, datos ni acciones.
 - Validación: Biome, tipos, suite y build de billing; revisión de visibilidad responsive y callbacks.
-- Evidencia: [BILL-20](iteration-log.md#bill-20--una-fila-de-controles-en-escritorio).
+- Evidencia: [BILL-20](archive/2026-12-19/bill-20.md#bill-20--una-fila-de-controles-en-escritorio).
 
 ## BILL-21 — Ausencias localizadas y tabla de pagos del cliente
 
@@ -285,3 +285,23 @@ El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contra
 - Aceptación: ordenar los registros pagados por la fecha vigente de su pago; ubicar los pagos sin fecha al final y conservar el orden de los pendientes.
 - Validación: prueba de orden con fechas límite distintas de las de pago, Biome, tipos, suite y build.
 - Evidencia: [BILL-28](iteration-log.md#bill-28--orden-por-fecha-de-pago).
+
+## BILL-29 — Cuenta en Configuración
+
+- Estado: `validated`.
+- Objetivo: compactar la navegación y reunir la información y el cierre de sesión en Configuración.
+- Rutas: `src/components/shared` (navegación y acceso a Configuración), `src/app/(dashboard)/settings`, `src/features/settings` y planificación de Billing.
+- Dependencias: sesión y cierre de sesión existentes, selector de tema.
+- Aceptación: avatar o icono accesible en ambos menús; enlaces de escritorio en una fila; nombre, correo y cierre de sesión en Cuenta; retorno a inicio de sesión.
+- Validación: Biome, tipos, suite, build y comprobación en móvil estrecho y escritorio.
+- Evidencia: [BILL-29](iteration-log.md#bill-29--cuenta-en-configuración).
+
+## BILL-30 — Muestras de temas en Configuración
+
+- Estado: `validated`.
+- Objetivo: ver y elegir todos los temas directamente en Configuración.
+- Rutas: componente de temas, paletas CSS, prueba de renderizado y planificación de Billing.
+- Dependencias: preferencias y paletas actuales.
+- Aceptación: una tarjeta por tema con su paleta, selección visible, interacción por teclado y guardado por cuenta.
+- Validación: Biome, tipos, suite, build y navegadores en móvil estrecho y escritorio.
+- Evidencia: [BILL-30](iteration-log.md#bill-30--muestras-de-temas-en-configuración).
