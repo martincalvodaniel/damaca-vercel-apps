@@ -110,6 +110,104 @@ export const INDEX_SPECS: readonly IndexSpec[] = [
     keys: { identifier: 1 },
     options: { name: "verifications_identifier_idx" },
   },
+  {
+    collection: AUTH_MODEL_NAMES.oauthClient,
+    keys: { clientId: 1 },
+    options: { name: "oauthClient_clientId_uidx", unique: true },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthClient,
+    keys: { userId: 1 },
+    options: { name: "oauthClient_userId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthResource,
+    keys: { identifier: 1 },
+    options: { name: "oauthResource_identifier_uidx", unique: true },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthClientResource,
+    keys: { clientId: 1 },
+    options: { name: "oauthClientResource_clientId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthClientResource,
+    keys: { resourceId: 1 },
+    options: { name: "oauthClientResource_resourceId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthRefreshToken,
+    keys: { token: 1 },
+    options: { name: "oauthRefreshToken_token_uidx", unique: true },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthRefreshToken,
+    keys: { clientId: 1 },
+    options: { name: "oauthRefreshToken_clientId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthRefreshToken,
+    keys: { sessionId: 1 },
+    options: { name: "oauthRefreshToken_sessionId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthRefreshToken,
+    keys: { userId: 1 },
+    options: { name: "oauthRefreshToken_userId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthRefreshToken,
+    keys: { authorizationCodeId: 1 },
+    options: { name: "oauthRefreshToken_authorizationCodeId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { token: 1 },
+    options: { name: "oauthAccessToken_token_uidx", unique: true },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { clientId: 1 },
+    options: { name: "oauthAccessToken_clientId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { sessionId: 1 },
+    options: { name: "oauthAccessToken_sessionId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { userId: 1 },
+    options: { name: "oauthAccessToken_userId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { authorizationCodeId: 1 },
+    options: { name: "oauthAccessToken_authorizationCodeId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthAccessToken,
+    keys: { refreshId: 1 },
+    options: { name: "oauthAccessToken_refreshId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthConsent,
+    keys: { clientId: 1 },
+    options: { name: "oauthConsent_clientId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthConsent,
+    keys: { userId: 1 },
+    options: { name: "oauthConsent_userId_idx" },
+  },
+  {
+    collection: AUTH_MODEL_NAMES.oauthClientResource,
+    keys: { clientId: 1, resourceId: 1 },
+    options: {
+      name: "oauthClientResource_clientId_resourceId_uidx",
+      unique: true,
+    },
+  },
 ]
 
 export function validateIndexSpecs(specs: readonly IndexSpec[]): void {

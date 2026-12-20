@@ -34,4 +34,14 @@ Isolated MongoDB and compiled Next scenarios use the owned-resource runners desc
 
 MongoDB indexes belong in `src/lib/db/ensure-indexes.ts`. `getDatabase()` applies **all registered indexes** once per process, identically in development, Preview and Production. There is no branch or environment exclusion. Missing indexes are created idempotently; duplicates or incompatible definitions fail without deleting or repairing data. This bootstrap does not migrate old documents or resolve synchronization conflicts.
 
-Commits pushed to `int` trigger the configured preproduction deployment. Promotion to `main` and production verification are separate release actions; see the operating checklist above. Do not erase browser storage or a database as an upgrade procedure.
+Publish commits to `int` and deploy Preview manually when requested. Promotion to `main` and production verification are separate release actions; see the operating checklist above. Do not erase browser storage or a database as an upgrade procedure.
+
+## Private ChatGPT MCP
+
+The Preview connector uses the same Google account and access rules as the Tasks web app. Configure `CHATGPT_CLIENT_ID`, `CHATGPT_CLIENT_SECRET` and `CHATGPT_REDIRECT_URI` together for the `int` branch in Vercel. Use the exact redirect URI shown by the private ChatGPT connector. Point the connector at `/api/integrations/mcp` on the Preview origin configured in `BETTER_AUTH_URL`. Keep the credentials and data for this pilot separate from other apps and environments.
+
+The first authorization grants `tasks:read`. Creating a task requests a separate grant for `tasks:create`. The app checks the account and the active authorization on each MCP request. In **Ajustes → Conexiones de ChatGPT** you can disconnect one authorization while keeping the web session open.
+
+The connector reads server-synced tasks. It returns the account's synced time zone when available and uses UTC for the default agenda when there is no synced time zone. Creating a task uses the normal sync journal. Devices see it when they sync, and retries with the same request ID return the same task.
+
+From the monorepo root, run `bash apps/dalis-tasks-events/test/run-mcp-http.sh` with Docker and `mongo:8`. This builds Tasks and exercises the MCP with two fixture accounts in an isolated MongoDB replica set. The real ChatGPT and Google sign-in pilot uses the configured HTTPS Preview.

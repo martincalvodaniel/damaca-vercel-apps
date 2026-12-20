@@ -8,6 +8,7 @@ export function proxy(request: NextRequest) {
     pathname === "/" ||
     pathname === "/workspace" ||
     pathname === "/api/sync/identity" ||
+    pathname === "/api/integrations/mcp" ||
     pathname.startsWith("/auth") ||
     pathname.startsWith("/api/auth")
   ) {

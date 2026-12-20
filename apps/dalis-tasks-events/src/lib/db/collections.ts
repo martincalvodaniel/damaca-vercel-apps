@@ -20,6 +20,14 @@ export const COLLECTION_NAMES = {
   authAccount: AUTH_MODEL_NAMES.account,
   authSession: AUTH_MODEL_NAMES.session,
   authVerification: AUTH_MODEL_NAMES.verification,
+  oauthClient: AUTH_MODEL_NAMES.oauthClient,
+  oauthResource: AUTH_MODEL_NAMES.oauthResource,
+  oauthClientResource: AUTH_MODEL_NAMES.oauthClientResource,
+  oauthConsent: AUTH_MODEL_NAMES.oauthConsent,
+  oauthClientAssertion: AUTH_MODEL_NAMES.oauthClientAssertion,
+  oauthAccessToken: AUTH_MODEL_NAMES.oauthAccessToken,
+  oauthRefreshToken: AUTH_MODEL_NAMES.oauthRefreshToken,
+  revokedMcpConnections: "revoked_mcp_connections",
 } as const satisfies Record<string, string>
 
 export type CollectionName =

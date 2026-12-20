@@ -17,6 +17,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@better-auth/oauth-provider": "catalog:",
+    "@modelcontextprotocol/sdk": "catalog:",
     "better-auth": "catalog:",
     "mongodb": "catalog:",
     "next": "catalog:",

@@ -61,6 +61,32 @@ export function getAuthEnv() {
   }
 }
 
+export function getChatGptClient() {
+  const values = {
+    id: process.env.CHATGPT_CLIENT_ID?.trim(),
+    secret: process.env.CHATGPT_CLIENT_SECRET?.trim(),
+    redirectUri: process.env.CHATGPT_REDIRECT_URI?.trim(),
+  }
+  if (!values.id || !values.secret || !values.redirectUri) return null
+
+  try {
+    const callback = new URL(values.redirectUri)
+    const loopback =
+      callback.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(callback.hostname)
+    if (
+      (!loopback && callback.protocol !== "https:") ||
+      callback.username ||
+      callback.password ||
+      callback.hash
+    )
+      return null
+    return { id: values.id, secret: values.secret, redirectUri: callback.href }
+  } catch {
+    return null
+  }
+}
+
 export function getDatabaseEnv() {
   return {
     databaseName: process.env.MONGODB_DB?.trim() || "dalis-tasks-events",
