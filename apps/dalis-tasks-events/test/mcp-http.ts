@@ -292,7 +292,20 @@ async function taskAssertions(
 }
 
 try {
-  assert.equal((await fetch(metadata)).status, 200)
+  const resourceDiscovery = await fetch(metadata)
+  assert.equal(resourceDiscovery.status, 200)
+  assert.deepEqual((await resourceDiscovery.json()).scopes_supported, [
+    readScope,
+    createScope,
+    "offline_access",
+  ])
+  const serverDiscovery = await fetch(
+    `${baseUrl}/.well-known/oauth-authorization-server/api/auth`
+  )
+  assert.equal(serverDiscovery.status, 200)
+  assert.ok(
+    (await serverDiscovery.json()).scopes_supported.includes(createScope)
+  )
   const before = await initialize()
   assert.equal(before.status, 401)
   assert.match(before.headers.get("www-authenticate") ?? "", /tasks:read/)

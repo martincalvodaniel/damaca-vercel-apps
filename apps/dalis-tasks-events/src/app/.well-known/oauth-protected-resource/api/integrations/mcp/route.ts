@@ -1,5 +1,5 @@
 import { getChatGptClient } from "@/config/env"
-import { getMcpUrls, readScope } from "@/lib/auth/mcp-config"
+import { createScope, getMcpUrls, readScope } from "@/lib/auth/mcp-config"
 
 export function GET() {
   if (!getChatGptClient()) return new Response(null, { status: 404 })
@@ -7,7 +7,7 @@ export function GET() {
   return Response.json({
     resource,
     authorization_servers: [issuer],
-    scopes_supported: [readScope, "offline_access"],
+    scopes_supported: [readScope, createScope, "offline_access"],
     bearer_methods_supported: ["header"],
   })
 }

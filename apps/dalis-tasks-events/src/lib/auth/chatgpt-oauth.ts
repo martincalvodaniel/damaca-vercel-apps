@@ -23,7 +23,6 @@ export function createTasksOAuthProvider() {
     loginPage: "/auth/connect/sign-in",
     consentPage: "/auth/connect/consent",
     scopes,
-    advertisedMetadata: { scopes_supported: [readScope, "offline_access"] },
     // The resolver admits one client and this provider has one resource.
     enforcePerClientResources: false,
     resources: getChatGptClient()
