@@ -6,7 +6,7 @@ describe("Button", () => {
   it("renders a native button that does not submit forms by default", () => {
     const markup = renderToStaticMarkup(<Button>Save changes</Button>)
 
-    expect(markup).toContain('<button type="button"')
+    expect(markup).toMatch(/<button\b[^>]*\btype="button"/)
     expect(markup).toContain('data-variant="primary"')
     expect(markup).toContain('data-size="medium"')
     expect(markup).toContain(">Save changes</button>")

@@ -157,6 +157,7 @@ async function save(token: string, entry: Record<string, unknown>) {
   return payload.result.structuredContent as {
     status: string
     articleId: string
+    canonicalUrl: string
     detailUrl: string
   }
 }
@@ -1088,6 +1089,66 @@ try {
     detailHtml,
     /href="https:\/\/example\.com\/link-fixture#intro"/
   )
+
+  const short = "https://www.youtube.com/shorts/FcZpHKOXvWQ"
+  const sharedShort = `${short}?is=fixture`
+  const shortCapture = await save(token, {
+    url: sharedShort,
+    accessStatus: "partial",
+    accessNotes: "Fixture preview",
+  })
+  assert.equal(shortCapture.canonicalUrl, short)
+  const articleCollection = db.collection("articles")
+  const shortIdentity = { ownerId: first.ownerId, canonicalUrl: short }
+  await articleCollection.updateOne(shortIdentity, {
+    $set: {
+      canonicalUrl: sharedShort,
+      title: "Manually edited Shorts title",
+      editedFields: ["title"],
+      personalNotes: "Personal Shorts notes",
+      favorite: true,
+    },
+  })
+  const legacyShort = await invoke(reader, "get_article", { url: short })
+  assert.equal(legacyShort.structuredContent.article.id, shortCapture.articleId)
+  assert.equal(legacyShort.structuredContent.article.url, sharedShort)
+  const equalAccess = await save(token, {
+    url: `${short}?si=fixture`,
+    accessStatus: "partial",
+    accessNotes: "Another preview",
+  })
+  assert.equal(equalAccess.status, "already_exists")
+  assert.equal(equalAccess.articleId, shortCapture.articleId)
+  const upgradedShort = await save(token, {
+    url: short,
+    accessStatus: "full",
+    title: "Recapture title",
+  })
+  assert.equal(upgradedShort.status, "updated")
+  assert.equal(upgradedShort.articleId, shortCapture.articleId)
+  const originalVariant = await save(token, {
+    url: sharedShort,
+    accessStatus: "unavailable",
+  })
+  assert.equal(originalVariant.articleId, shortCapture.articleId)
+  const otherShort = await save(otherToken, {
+    url: short,
+    accessStatus: "unavailable",
+  })
+  assert.notEqual(otherShort.articleId, shortCapture.articleId)
+  assert.equal(
+    await articleCollection.countDocuments({
+      ownerId: first.ownerId,
+      sourceDomain: "www.youtube.com",
+    }),
+    1
+  )
+  const storedShort = await articleCollection.findOne(shortIdentity)
+  assert.equal(storedShort?.url, sharedShort)
+  assert.equal(storedShort?.title, "Manually edited Shorts title")
+  assert.equal(storedShort?.personalNotes, "Personal Shorts notes")
+  assert.equal(storedShort?.favorite, true)
+  console.info("Verified owner-scoped Shorts recapture and legacy identity.")
 
   await revokeUserAccess("reader@example.com")
   assert.equal((await call("tools/list", token)).status, 403)

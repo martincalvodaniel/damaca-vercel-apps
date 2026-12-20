@@ -1,6 +1,6 @@
 # Iteraciones
 
-El [workflow raíz](../../../plan/workflow.md) es el único protocolo. El contrato documental se estableció en [AGW-01](../../../plan/iteration-log.md#agw-01-centralizar-el-flujo-y-el-contrato-documental).
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery. The original documentation contract is recorded in [AGW-01](../../../plan/iteration-log.md#agw-01-centralizar-el-flujo-y-el-contrato-documental).
 
 ## BILL-01 — Commissions
 

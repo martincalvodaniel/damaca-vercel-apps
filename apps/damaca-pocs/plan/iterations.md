@@ -1,5 +1,7 @@
 # Iteraciones
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 ## POC-01 · Landing y autenticación
 
 - Estado `in_progress`

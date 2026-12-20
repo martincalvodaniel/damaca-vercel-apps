@@ -1,6 +1,6 @@
 # Damaca Secrets
 
-Aplicación privada para gestionar credenciales personales. Usa Google mediante Better Auth, MongoDB y el panel de aprobación del monorepo. Consulta el [plan de producto](plan/master.md), las [iteraciones](plan/iterations.md) y el [registro de validación](plan/iteration-log.md).
+Aplicación privada para gestionar credenciales personales. Usa Google mediante Better Auth, MongoDB y el panel de aprobación del monorepo. Consulta el [plan de producto](plan/master.md), las [iteraciones históricas](plan/iterations.md) y el [registro histórico de validación](plan/iteration-log.md).
 
 ## Seguridad y cifrado del vault
 

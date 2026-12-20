@@ -23,7 +23,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Agent Workflow
 
-Follow the [root agent workflow](../../plan/workflow.md) for branch, planning, capacity, validation, commits, and publication. Read this app's `plan/master.md`, the relevant `plan/iterations.md` entry, and recent `plan/iteration-log.md` entries for product-specific acceptance. Nested app instructions add their local constraints.
+Follow the [root agent workflow](../../plan/workflow.md). Nested app instructions add their local constraints. Consult the [product plan](plan/master.md) when the change affects its scope or decisions.
 
 ## Local Iteration Constraints
 
@@ -72,6 +72,7 @@ scripts/                        Static preview and service-worker generation
 ## Definition of Done
 
 For code/config/package changes:
+
 - Scope, directives and prerender boundaries correct; identity handled only by the shared Hub integration, with no external asset requests.
 - Shared components reused, inputs/records validated, storage/index/migration impact evaluated.
 - `bun run lint`, `bun run type-check`, relevant `bun run test`, `bun run build` and `git diff --check` pass.

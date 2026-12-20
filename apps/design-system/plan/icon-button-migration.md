@@ -33,8 +33,8 @@ En `design-system`, el selector de tema ya utiliza el componente compartido. En 
 
 ## card-wars
 
-- [ ] **03** · Sumar o restar vidas (con el valor del ajuste). [game-play.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/game-play.tsx#L85)
-- [ ] **06** · Cancelar partida nueva. [new-game-form.tsx:97](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/new-game-form.tsx#L97)
+- [x] **03** · Sumar o restar vidas (con el valor del ajuste). [game-play.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/game-play.tsx#L85)
+- [x] **06** · Cancelar partida nueva. [new-game-form.tsx:97](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/card-wars/src/features/game/components/new-game-form.tsx#L97)
 
 ## dalis-home-management
 
@@ -87,20 +87,20 @@ En `design-system`, el selector de tema ya utiliza el componente compartido. En 
 
 ## damaca-secrets
 
-- [ ] **02** · Añadir entrada. [vault-entries.tsx:159](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L159)
-- [ ] **05** · Guardar entrada. [vault-entries.tsx:102](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L102)
-- [ ] **06** · Cancelar edición o configuración. [vault-entries.tsx:110](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L110)
-- [ ] **10** · Editar entrada. [entry-detail.tsx:55](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L55)
-- [ ] **11** · Eliminar entrada. [entry-detail.tsx:65](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L65)
-- [ ] **13** · Copiar usuario, contraseña o código de recuperación. [entry-detail.tsx:81](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L81)
-- [ ] **15** · Desbloquear bóveda. [unlock-form.tsx:67](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/unlock-form.tsx#L67)
-- [ ] **16** · Volver a la bóveda. [entry-detail.tsx:45](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L45)
-- [ ] **31** · Recargar bóveda. [vault-screen.tsx:98](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-screen.tsx#L98)
-- [ ] **32** · Bloquear la bóveda en línea o sin conexión. [vault-screen.tsx:48](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-screen.tsx#L48)
-- [ ] **33** · Aprobar solicitud o conceder acceso desde administración. [request-review-form.tsx:25](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/admin/components/request-review-form.tsx#L25)
-- [ ] **34** · Rechazar solicitud o revocar acceso. [request-review-form.tsx:34](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/admin/components/request-review-form.tsx#L34)
-- [ ] **35** · Mostrar u ocultar contraseña. En el formulario también se puede ver brevemente. [entry-detail.tsx:99](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L99)
-- [ ] **36** · Generar contraseña de una entrada. [entry-form.tsx:84](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-form.tsx#L84)
+- [x] **02** · Añadir entrada. [vault-entries.tsx:159](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L159)
+- [x] **05** · Guardar entrada. [vault-entries.tsx:102](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L102)
+- [x] **06** · Cancelar edición o configuración. [vault-entries.tsx:110](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-entries.tsx#L110)
+- [x] **10** · Editar entrada. [entry-detail.tsx:55](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L55)
+- [x] **11** · Eliminar entrada. [entry-detail.tsx:65](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L65)
+- [x] **13** · Copiar usuario, contraseña o código de recuperación. [entry-detail.tsx:81](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L81)
+- [x] **15** · Desbloquear bóveda. [unlock-form.tsx:67](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/unlock-form.tsx#L67)
+- [x] **16** · Volver a la bóveda. [entry-detail.tsx:45](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L45)
+- [x] **31** · Recargar bóveda. [vault-screen.tsx:98](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-screen.tsx#L98)
+- [x] **32** · Bloquear la bóveda en línea o sin conexión. [vault-screen.tsx:48](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/vault-screen.tsx#L48)
+- [x] **33** · Aprobar solicitud o conceder acceso desde administración. [request-review-form.tsx:25](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/admin/components/request-review-form.tsx#L25)
+- [x] **34** · Rechazar solicitud o revocar acceso. [request-review-form.tsx:34](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/admin/components/request-review-form.tsx#L34)
+- [x] **35** · Mostrar u ocultar contraseña. En el formulario también se puede ver brevemente. [entry-detail.tsx:99](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-detail.tsx#L99)
+- [x] **36** · Generar contraseña de una entrada. [entry-form.tsx:84](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/damaca-secrets/src/features/vault/components/entry-form.tsx#L84)
 
 ## design-system
 
@@ -108,21 +108,21 @@ En `design-system`, el selector de tema ya utiliza el componente compartido. En 
 
 ## ebrias-patanes-del-jurado
 
-- [ ] **02** · Añadir asistente, coche, bloque de asistencia o bloque en la guía. [attendance-form.tsx:175](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L175)
-- [ ] **04** · Confirmar acción o guardar el nombre de la compra. [feedback.tsx:39](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L39)
-- [ ] **06** · Cancelar confirmación, selector, compra o edición de votación. [feedback.tsx:31](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L31)
-- [ ] **07** · Cerrar aviso o selector de asistentes. [feedback.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L85)
-- [ ] **08** · Limpiar búsqueda de disfraces. [costume-picker.tsx:116](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/costumes/costume-picker.tsx#L116)
-- [ ] **09** · Quitar asistente o bloque. Quitar miembro, bloque de guía o producto de la lista. [attendance-form.tsx:508](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L508)
-- [ ] **10** · Editar bloque de asistencia o tapa. [attendance-form.tsx:582](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L582)
-- [ ] **11** · Eliminar tapa. [controls.tsx:79](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/tapas/controls.tsx#L79)
-- [ ] **20** · Cambiar de vista de administrador a vista de miembro. [layout.tsx:38](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/layout.tsx#L38)
-- [ ] **48** · Arrastrar productos y cambiar su nivel. [shopping-list.tsx:177](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/shopping/shopping-list.tsx#L177)
-- [ ] **49** · Mover un bloque en la guía del evento. [guide-editor.tsx:334](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/guide-editor.tsx#L334)
-- [ ] **50** · Encender o silenciar la música del evento. [event-music.tsx:23](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/event-music.tsx#L23)
-- [ ] **51** · Decir «Lumos» al micrófono. [lumos-gate.tsx:91](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/lumos-gate.tsx#L91)
-- [ ] **52** · Puntuar las cuatro categorías de tapas a la vez. [controls.tsx:230](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/tapas/controls.tsx#L230)
+- [x] **02** · Añadir asistente, coche, bloque de asistencia o bloque en la guía. [attendance-form.tsx:175](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L175)
+- [x] **04** · Confirmar acción o guardar el nombre de la compra. [feedback.tsx:39](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L39)
+- [x] **06** · Cancelar confirmación, selector, compra o edición de votación. [feedback.tsx:31](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L31)
+- [x] **07** · Cerrar aviso o selector de asistentes. [feedback.tsx:85](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/feedback/feedback.tsx#L85)
+- [x] **08** · Limpiar búsqueda de disfraces. [costume-picker.tsx:116](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/costumes/costume-picker.tsx#L116)
+- [x] **09** · Quitar asistente o bloque. Quitar miembro, bloque de guía o producto de la lista. [attendance-form.tsx:508](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L508)
+- [x] **10** · Editar bloque de asistencia o tapa. [attendance-form.tsx:582](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/attendance-form.tsx#L582)
+- [x] **11** · Eliminar tapa. [controls.tsx:79](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/tapas/controls.tsx#L79)
+- [x] **20** · Cambiar de vista de administrador a vista de miembro. [layout.tsx:38](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/layout.tsx#L38)
+- [x] **48** · Arrastrar productos y cambiar su nivel. [shopping-list.tsx:177](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/features/shopping/shopping-list.tsx#L177)
+- [x] **49** · Mover un bloque en la guía del evento. [guide-editor.tsx:334](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/guide-editor.tsx#L334)
+- [x] **50** · Encender o silenciar la música del evento. [event-music.tsx:23](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/event-music.tsx#L23)
+- [x] **51** · Decir «Lumos» al micrófono. [lumos-gate.tsx:91](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/lumos-gate.tsx#L91)
+- [x] **52** · Puntuar las cuatro categorías de tapas a la vez. [controls.tsx:230](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/ebrias-patanes-del-jurado/src/app/eventos/26-12-30-nochevieja-letux/tapas/controls.tsx#L230)
 
 ## pocha-score
 
-- [ ] **03** · Ajustar el valor en el marcador. [number-stepper.tsx:41](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/pocha-score/src/features/home/components/number-stepper.tsx#L41)
+- [x] **03** · Ajustar el valor en el marcador. [number-stepper.tsx:41](https://github.com/martincalvodaniel/damaca-vercel-apps/blob/b47f45cc0ac890fc35d46c0a39f0e0e40720a322/apps/pocha-score/src/features/home/components/number-stepper.tsx#L41)

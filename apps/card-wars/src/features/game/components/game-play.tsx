@@ -2,6 +2,7 @@
 
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import { useState } from "react"
 import { formatLocalDate } from "@/features/game/lib/date"
 import type { CardWarsGame } from "@/schemas/game"
@@ -82,17 +83,14 @@ export function GamePlay({
             {active ? (
               <div className="grid grid-cols-4 gap-1">
                 {[-5, -1, 1, 5].map((delta) => (
-                  <button
+                  <IconButton
                     key={delta}
-                    type="button"
+                    icon={`${delta > 0 ? "+" : "−"}${Math.abs(delta)}`}
                     disabled={busy || game.lives[index] + delta < 0}
                     onClick={() => onLifeChange(player.id, delta)}
-                    aria-label={`${delta > 0 ? "Sumar" : "Restar"} ${Math.abs(delta)} vidas a ${player.name}`}
+                    label={`${delta > 0 ? "Sumar" : "Restar"} ${Math.abs(delta)} vidas a ${player.name}`}
                     className="min-h-11 rounded-lg border border-[#557b65] bg-white text-sm font-black disabled:opacity-40 focus-visible:outline-2"
-                  >
-                    {delta > 0 ? "+" : "−"}
-                    {Math.abs(delta)}
-                  </button>
+                  />
                 ))}
               </div>
             ) : null}

@@ -1,5 +1,7 @@
 # Registro de entregas
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Registra evidencia observada por iteración. No registres trabajo futuro como evidencia.
 
 ## 01 — Definir producto

@@ -1,5 +1,7 @@
 # Delivery log
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 The iteration state is maintained in [iterations.md](iterations.md); this file records observed evidence only.
 
 <a id="01--catalog-and-central-access-management"></a>
@@ -13,6 +15,7 @@ The Tasks identity rollback and unconditional database-refresh suspension are tr
 - Limits: no real Google OAuth credentials or configured callbacks were available, so the live sign-in flow was not exercised. Responsive layout and keyboardable native controls were source-reviewed; no authenticated browser session was available for an interactive visual review. Domains remain unset and the other five applications remain unintegrated, as scoped.
 
 <a id="02--match-hub-session-cookie-detection"></a>
+
 ## 02 — Match Hub session cookie detection
 
 - Changes: configured the Hub proxy's `getSessionCookie` check with Better Auth's `damaca-hub` cookie prefix and added regression coverage for authenticated and unauthenticated requests.
@@ -20,6 +23,7 @@ The Tasks identity rollback and unconditional database-refresh suspension are tr
 - Limits: Vercel reported remote build cache unavailable, so the deployment built without remote caching. No production or `main` changes were made.
 
 <a id="03--improve-site-administration-navigation"></a>
+
 ## 03 — Improve site administration navigation
 
 - Changes: removed the “Back to applications” control and the Settings-page administration link. Added a role-filtered Site administration item to the main navigation. Wrapped each application administration panel in a native `<details>` disclosure, collapsed by default with a keyboard-operable summary and visible disclosure indicator.
@@ -32,6 +36,7 @@ The Tasks identity rollback and unconditional database-refresh suspension are tr
 AGW-05 temporarily integrated Pocha Score and Card Wars. AGW-08 supersedes that product decision; see the current [root delivery](../../../plan/iterations.md#agw-08--public-games-and-hub-managed-oidc-clients).
 
 <a id="04--keep-administrator-application-grants-explicit"></a>
+
 ## 04 — Keep administrator application grants explicit
 
 - Changes: removed the restriction that blocked Hub administrators from receiving or revoking an explicit private-app grant. `ALLOWED_EMAILS` remains the source of Hub admin membership; OIDC authorization still depends on the per-app grant lookup. Updated the admin screen and access-request response to explain that an administrator must grant themselves access from Site administration.

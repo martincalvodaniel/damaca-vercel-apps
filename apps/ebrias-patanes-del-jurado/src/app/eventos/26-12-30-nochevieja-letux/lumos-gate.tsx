@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { EventMusicControl } from "./event-music"
 import { startEventMusic } from "./event-music-state"
@@ -88,15 +89,14 @@ export function LumosGate({ children }: { children: React.ReactNode }) {
             <p>
               Recuerda: <strong>Lumos</strong> para iluminar
             </p>
-            <button
+            <IconButton
               type="button"
               className={styles.mic}
               onClick={listen}
               disabled={listening}
-              aria-label="Decir Lumos al micrófono"
-            >
-              🎙
-            </button>
+              label="Decir Lumos al micrófono"
+              icon="🎙"
+            />
             <span>
               {listening ? "Escuchando…" : "Pulsa el micrófono y di Lumos"}
             </span>

@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type FormEvent,
   useCallback,
@@ -128,14 +129,13 @@ export function PersonSelect({
       >
         <header>
           <h2 id={`${id}-title`}>{label}</h2>
-          <button
+          <IconButton
             type="button"
             className="action-cancel"
-            aria-label="Cancelar"
             onClick={close}
-          >
-            ×
-          </button>
+            label="Cancelar"
+            icon="×"
+          />
         </header>
         <div className="person-select-options">
           {!required ? (

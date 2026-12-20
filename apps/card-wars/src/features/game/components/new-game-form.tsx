@@ -2,6 +2,7 @@
 
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import { useMemo, useState } from "react"
 import {
   createGame,
@@ -94,14 +95,12 @@ export function NewGameForm({
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-lg font-black">Nueva aventura</h2>
-        <button
-          type="button"
+        <IconButton
+          icon="×"
           onClick={onCancel}
-          aria-label="Cancelar"
+          label="Cancelar"
           className="min-h-11 min-w-11 rounded-lg text-xl font-bold focus-visible:outline-2"
-        >
-          ×
-        </button>
+        />
       </div>
       <div className="grid grid-cols-2 gap-2">
         {([0, 1] as const).map((index) => {

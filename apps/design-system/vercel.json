@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "TURBO_TELEMETRY_DISABLED=1 turbo run build --filter=@damaca/design-system",
   "bunVersion": "1.4.x",
   "installCommand": "bun install --frozen-lockfile",

@@ -1,5 +1,7 @@
 # Iteraciones de Damaca Digest
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Este archivo registra el estado de cada corte. Se aplica el [workflow común](../../../plan/workflow.md).
 
 ## 01 — Incorporar el workspace

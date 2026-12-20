@@ -1,6 +1,6 @@
 # Iteraciones transversales
 
-Este archivo es la única fuente de estado de cada iteración transversal. `validated` indica que se cumplieron los criterios documentados; publicación y SHA se verifican en Git y se evidencian en el registro.
+> Historical reference. Check the [current workflow](workflow.md) for tracking and delivery.
 
 ## AGW-16 — Investigación de La Bottega y su integración con billing
 
@@ -382,3 +382,33 @@ Este archivo es la única fuente de estado de cada iteración transversal. `vali
 - Dependencias: detalles nativos, IconButton y Clipboard API. Capacidad inicial: 13% de 5 h y 76% de 7 d restantes.
 - Aceptación: ejemplos existentes desplegables, copia por teclado y mensajes traducidos. Validación con Biome, tipos y Chromium.
 - [Evidencia](iteration-log.md#agw-40--desplegable-y-bloque-de-código).
+
+## AGW-41 — IconButton en Card Wars y Pocha Score
+
+- Estado: `validated`.
+- Objetivo: migrar los controles identificados en el inventario de IconButton de ambas apps.
+- Rutas: Card Wars, Pocha Score, lockfile, lista de migración y planificación raíz.
+- Dependencias: `@damaca/ui/icon-button` y los estilos propios de cada app. Capacidad inicial: 41% de 5 h y 69% de 7 d restantes.
+- Aceptación: ajustes de vidas y cancelación en Card Wars y marcador en Pocha Score usan IconButton con sus etiquetas, tamaños y comportamiento originales.
+- Validación: Biome, tipos, tests, builds estáticos y comprobaciones de interacción en Chromium.
+- [Evidencia](iteration-log.md#agw-41--iconbutton-en-card-wars-y-pocha-score).
+
+## AGW-42 — Storybook y UI SDK
+
+- Estado: `validated`.
+- Objetivo: ofrecer todos los componentes reutilizables de Damaca en una app Storybook y adoptar UI SDK.
+- Rutas: Storybook, `packages/ui`, catálogo existente, dependencias y planificación.
+- Dependencias: UI SDK React, Storybook React Vite y tokens Damaca. Capacidad inicial: 33% de 5 h y 67% de 7 d restantes.
+- Aceptación: ocho componentes públicos accesibles desde Storybook, estilos claros y oscuros y API existente compatible.
+- Validación: instalación, Biome, tipos, pruebas y revisión de Storybook compilado en Chromium.
+- [Evidencia](iteration-log.md#agw-42--storybook-y-ui-sdk).
+
+## AGW-43 — Simplificar el seguimiento de entregas
+
+- Estado: `validated`.
+- Objetivo: tramitar cambios acotados directamente y usar GitHub Issues para trabajo complejo que requiera seguimiento.
+- Rutas: instrucciones y workflow raíz, convenciones de agentes, referencias activas de las apps, planes históricos y ambos starters con sus pruebas.
+- Dependencias: convenciones existentes de GitHub Issues y generador raíz. Capacidad inicial restante: 69 % de 5 h y 57 % de 7 d.
+- Aceptación: retirar la obligación de los tres archivos y su generación, conservar documentos y enlaces históricos, y mantener las reglas de validación y publicación.
+- Validación: pruebas del generador en ambos modos, Biome incremental, enlaces modificados y revisión del diff.
+- Evidencia: [AGW-43](iteration-log.md#agw-43--simplificar-el-seguimiento-de-entregas).

@@ -27,11 +27,15 @@ Represent blockers with native issue dependencies when available, using numeric 
 
 ## Delivery policy
 
-Tickets describe requested work. Accepted scope, iteration status and observed evidence remain in the three planning documents required by `plan/workflow.md`, rooted at the affected app or at the repository for shared work. Link tickets to the relevant plan. A triage label does not authorize unattended work or delegation; follow the root workflow and the user's authorization.
+Use an issue for complex work that needs ongoing tracking across deliveries, dependencies, or sessions. Handle scoped requests directly unless they already have a ticket.
+
+Keep the objective and acceptance criteria in the issue. If work pauses, record the blocker or next step. At delivery, link the published commit and CI evidence when available and record relevant manual checks and limitations. Close the issue when its acceptance criteria are met. Preserve durable product rules in repository documentation.
+
+A triage label describes readiness. Execution and delegation follow the [root workflow](../../plan/workflow.md) and the user's authorization.
 
 ## Skill compatibility
 
-Use engineering skills as task-specific methods under the [root workflow](../../plan/workflow.md). Keep ticket specifications in GitHub; planning documents link to them and record their own scope, delivery status or evidence without copying ticket bodies.
+Use engineering skills as task-specific methods under the [root workflow](../../plan/workflow.md). For tracked work, keep its specification, status, and delivery evidence in the issue.
 
 `implement` follows the root workflow for validation and publication. Apply the same explicit delegation requirement to reviews and research performed through skills. When delegation is not authorized, perform the applicable checks sequentially in the current agent.
 

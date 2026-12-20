@@ -56,7 +56,7 @@ Run `bun run lint` to check the repository, `bun run lint --staged` for staged f
 
 ## Agent planning
 
-The [root workflow](plan/workflow.md) is the sole delivery protocol. Every current and future app under `apps/*`, regardless of stack or creation method, must include `plan/master.md`, `plan/iterations.md`, and `plan/iteration-log.md` before its first non-trivial implementation. The [root instructions](AGENTS.md) define each document's role and make the structure, links, and app-specific constraints part of app onboarding. `bun run generate:app` creates these files in either starter mode; CI tests the generator.
+The [root workflow](plan/workflow.md) covers delivery across the monorepo. Handle scoped requests directly and use [GitHub Issues](docs/agents/issue-tracker.md) for complex work that needs tracking. Existing plans are available for product context and historical evidence.
 
 To share the Turbo cache locally, authenticate with `bun run turbo login` and link this repository with `bun run turbo link`.
 

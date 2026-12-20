@@ -1,3 +1,4 @@
+import { IconButton } from "@damaca/ui/icon-button"
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { installName } from "@/config/install-name"
@@ -35,30 +36,31 @@ export default async function RootLayout({
           <Navigation image={user.image} isAdmin={user.role === "admin"}>
             {user.isAccountAdmin ? (
               <form action={toggleMemberView} className="member-view-form">
-                <button
+                <IconButton
                   type="submit"
                   className="member-view-toggle"
-                  aria-label="Vista de miembro"
                   aria-pressed={user.memberView}
                   title={
                     user.memberView
                       ? "Volver a la vista de administrador"
                       : "Ver como miembro"
                   }
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="22"
-                    height="22"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </button>
+                  label="Vista de miembro"
+                  icon={
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  }
+                />
               </form>
             ) : null}
           </Navigation>

@@ -1,5 +1,6 @@
 "use client"
 
+import { IconButton } from "@damaca/ui/icon-button"
 import {
   type KeyboardEvent,
   type PointerEvent,
@@ -174,11 +175,10 @@ export function ShoppingList({
               >
                 {canEdit ? (
                   <>
-                    <button
+                    <IconButton
                       type="button"
                       value={item.id}
                       className={styles.handle}
-                      aria-label={`Mover ${item.name} con arrastre o flechas; derecha para anidar, izquierda para sacar`}
                       disabled={pending}
                       onPointerDown={startDrag}
                       onPointerMove={previewDrag}
@@ -186,9 +186,9 @@ export function ShoppingList({
                       onLostPointerCapture={cancelDrag}
                       onPointerCancel={cancelDrag}
                       onKeyDown={handleArrow}
-                    >
-                      ⠿
-                    </button>
+                      label={`Mover ${item.name} con arrastre o flechas; derecha para anidar, izquierda para sacar`}
+                      icon="⠿"
+                    />
                     <ShoppingRow
                       item={item}
                       group={removalGroup(items, item)}
@@ -294,16 +294,13 @@ function ShoppingRow({
             required
             maxLength={100}
           />
-          <button type="submit" aria-label="Guardar nombre">
-            ✓
-          </button>
-          <button
+          <IconButton type="submit" label="Guardar nombre" icon="✓" />
+          <IconButton
             type="button"
-            aria-label="Cancelar edición"
             onClick={toggleEdit}
-          >
-            ×
-          </button>
+            label="Cancelar edición"
+            icon="×"
+          />
         </form>
       ) : (
         <button
@@ -330,13 +327,12 @@ function ShoppingRow({
           name="snapshot"
           value={removalSnapshot(confirmedGroup)}
         />
-        <button
+        <IconButton
           type="submit"
-          aria-label={`Borrar ${item.name}`}
           onClick={previewRemoval}
-        >
-          ×
-        </button>
+          label={`Borrar ${item.name}`}
+          icon="×"
+        />
       </form>
       <Confirmation controls={confirmation} title="Borrar producto">
         {confirmedGroup.length === 1 ? (

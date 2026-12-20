@@ -2,24 +2,26 @@
   "name": "@damaca/design-system",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "bun run --bun next build --webpack",
-    "dev": "bun run --bun next dev --webpack --port 3010",
-    "test:e2e": "playwright test",
-    "test:e2e:install": "playwright install chromium",
+    "dev": "storybook dev --port 6006 --no-open",
+    "build": "storybook build --output-dir out && bun run scripts/install-metadata.ts",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@damaca/ui": "workspace:*",
-    "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@playwright/test": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "typescript": "catalog:"
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   }
 }

@@ -1,5 +1,7 @@
 # Registro del catálogo
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 El [registro transversal de AGW-32](../../../plan/iteration-log.md#agw-32--esqueleto-del-sistema-de-diseño) reúne la evidencia del catálogo y del paquete compartido.
 
 [Plan](master.md) · [Iteraciones](iterations.md)
@@ -64,3 +66,8 @@ La [evidencia transversal de AGW-33](../../../plan/iteration-log.md#agw-33--text
 ## DS-08 — Fichas de Collapsible y CodeBlock
 
 - El menú lateral, el índice y el buscador enlazan ambas fichas. Se verificaron la navegación y los ejemplos a 320 px y 1440 px. Pasaron los tipos y las 28 pruebas de Chromium.
+
+## DS-09 — Storybook en la app Design System
+
+- Storybook reemplaza la implementación Next.js en el workspace existente. El proyecto Vercel conserva la ruta de la app, el directorio de salida y la identidad de instalación.
+- Pasaron Biome, tipos y el build estático para integración. Chromium comprobó las ocho fichas, ambos temas, el portapapeles, el formulario, el manifiesto y las redirecciones de Button e IconButton y de suscripción.

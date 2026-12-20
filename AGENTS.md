@@ -24,20 +24,17 @@
 
 ## Agent workflow
 
-- The root [agent workflow](plan/workflow.md) is authoritative for branch selection,
-  iteration planning, Codex capacity, validation, commit, and push across the monorepo.
-- Read the applicable app `AGENTS.md` and nested instructions; those add product and
-  technical constraints but do not override the root delivery policy.
-- Record cross-app or shared-tooling work in the root [plan](plan/master.md),
-  [iterations](plan/iterations.md), and [delivery log](plan/iteration-log.md).
-  App-specific work stays in that app's plan and log. Choose one primary log per
-  delivery and cross-link it when a change affects another app.
+- Follow the root [workflow](plan/workflow.md) for branch selection, validation,
+  commits, and publication. Read the applicable app and nested `AGENTS.md` files.
+- Handle scoped requests directly. Validate the affected behavior and summarize
+  the result in the conversation.
+- Use GitHub Issues for complex work that needs ongoing tracking, such as multiple
+  deliveries, unresolved dependencies, or a handoff between sessions. Reuse an
+  existing issue when available and follow the [issue conventions](docs/agents/issue-tracker.md).
+- Record durable product rules and decisions in the relevant app or shared
+  documentation. Consult historical plans when they are relevant to the task.
 - Work sequentially by default. Delegate only when the user explicitly authorizes
-  delegation for the work; define disjoint paths and one integration owner.
-- Every present and future application under `apps/*`, regardless of technology or creation mechanism, MUST adopt the three-document planning system (`plan/master.md`, `plan/iterations.md`, `plan/iteration-log.md`) before its first non-trivial implementation. The master owns current scope and decisions; iterations own status and acceptance; the log owns observed evidence. The root [workflow](plan/workflow.md) is the sole workflow policy. New-app acceptance includes checking these files, their links, and app-specific constraints. The root Turborepo app generator creates this structure for both starter modes.
-- Use the root lint configuration. `bun run lint` checks the repository; narrow it
-  explicitly with `--staged` or `--changed --since=<base>` as documented in the
-  root workflow. Fix all findings in each edited file.
+  it for the work, with disjoint paths and one integration owner.
 
 ## Agent skills
 

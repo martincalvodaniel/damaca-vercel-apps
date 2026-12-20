@@ -19,6 +19,17 @@ function readTextFiles(directory) {
     .join("\n")
 }
 
+function expectSharedWorkflow(appRoot) {
+  const agentInstructions = fs.readFileSync(
+    path.join(appRoot, "AGENTS.md"),
+    "utf8"
+  )
+  const workflowLink = "../../plan/workflow.md"
+  expect(agentInstructions).toContain(`](${workflowLink})`)
+  expect(fs.existsSync(path.resolve(appRoot, workflowLink))).toBe(true)
+  expect(fs.existsSync(path.join(appRoot, "plan"))).toBe(false)
+}
+
 function expectInstallableStarter(appRoot, identifier) {
   const manifestPath = path.join(appRoot, "src/app/manifest.ts")
   for (const branch of ["main", "int"]) {
@@ -157,7 +168,7 @@ describe("app generator", () => {
     ).toContain("The destination apps/existing already exists.")
   })
 
-  test("generates the MongoDB starter with app identity, auth URL, and planning", () => {
+  test("generates the MongoDB starter with app identity and auth URL", () => {
     const result = generateApplication(fixtureRoot, {
       mode: "mongo-google",
       identifier: "family-ledger",
@@ -172,24 +183,12 @@ describe("app generator", () => {
       path.join(appRoot, ".env.example"),
       "utf8"
     )
-    const instructions = fs.readFileSync(
-      path.join(appRoot, "AGENTS.md"),
-      "utf8"
-    )
-
     expectInstallableStarter(appRoot, "family-ledger")
     expect(packageJson.name).toBe("@damaca/family-ledger")
     expect(packageJson.scripts.dev).toContain("--port 3002")
     expect(environment).toContain("BETTER_AUTH_URL=http://localhost:3002")
     expect(environment).toContain("MONGODB_DB=family-ledger")
-    expect(instructions).toContain("plan/master.md")
-    expect(fs.existsSync(path.join(appRoot, "plan/iterations.md"))).toBe(true)
-    expect(fs.existsSync(path.resolve(appRoot, "../../plan/workflow.md"))).toBe(
-      true
-    )
-    expect(
-      fs.existsSync(path.resolve(appRoot, "plan/../../../plan/workflow.md"))
-    ).toBe(true)
+    expectSharedWorkflow(appRoot)
     expect(fs.existsSync(path.join(appRoot, "src/lib/auth/AGENTS.md"))).toBe(
       true
     )
@@ -222,6 +221,7 @@ describe("app generator", () => {
     const allText = readTextFiles(appRoot)
 
     expectInstallableStarter(appRoot, "personal-notes")
+    expectSharedWorkflow(appRoot)
     expect(packageJson.name).toBe("@damaca/personal-notes")
     expect(packageJson.scripts.dev).toContain("--port 3003")
     expect(packageJson.scripts.start).toContain("--port 3003")

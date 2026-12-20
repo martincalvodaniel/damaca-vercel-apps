@@ -9,6 +9,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@damaca/ui": "workspace:*",
     "@vercel/config": "catalog:",
     "better-auth": "catalog:",
     "mongodb": "catalog:",

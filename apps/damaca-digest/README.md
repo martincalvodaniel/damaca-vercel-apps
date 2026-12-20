@@ -1,6 +1,6 @@
 # Damaca Digest
 
-Biblioteca privada de lecturas con Next.js 16, React 19 y TypeScript. La aplicación incluye captura de artículos por MCP, búsqueda y filtros, edición de fichas y un vocabulario privado de topics. El estado de la captura MCP y la biblioteca se sigue en [las iteraciones](plan/iterations.md). Incluye acceso con Google mediante Better Auth, administradores definidos por entorno y usuarios autorizados en MongoDB, rutas protegidas, una capa MongoDB con conexión compartida y un flujo de desarrollo agéntico por iteraciones.
+Biblioteca privada de lecturas con Next.js 16, React 19 y TypeScript. La aplicación incluye captura de artículos por MCP, búsqueda y filtros, edición de fichas y un vocabulario privado de topics. La evolución de la captura MCP y la biblioteca está documentada en el [histórico de iteraciones](plan/iterations.md). Incluye acceso con Google mediante Better Auth, administradores definidos por entorno y usuarios autorizados en MongoDB, rutas protegidas, una capa MongoDB con conexión compartida y el workflow de desarrollo del monorepo.
 
 ## Qué incluye realmente
 
@@ -155,7 +155,7 @@ Tras publicar los cambios, instala Digest desde Chrome en Android y comparte una
 
 ## Trabajar con agentes
 
-Empieza por [AGENTS.md](AGENTS.md), el [plan maestro](plan/master.md), las [iteraciones](plan/iterations.md), el [registro](plan/iteration-log.md) y el [workflow común](../../plan/workflow.md). El flujo define alcance y aceptación antes de editar, entrega cambios pequeños, registra las pruebas y deja el siguiente paso listo para otra sesión. `CLAUDE.md` remite a las mismas reglas.
+Empieza por [AGENTS.md](AGENTS.md) y el [workflow común](../../plan/workflow.md). Consulta el [plan de producto](plan/master.md) cuando el cambio afecte a su alcance o decisiones. `CLAUDE.md` remite a las mismas reglas.
 
 Consulta el [flujo agéntico común](../../plan/workflow.md) para delegación, capacidad, cierre y publicación.
 
@@ -173,6 +173,7 @@ Si la lectura web de ChatGPT falla o es parcial, `fetch_article({ url })` puede 
 - `ARTICLE_FETCH_EXTERNAL_CONFIRMATION_ENABLED` viene desactivado. En Preview, limitar el valor `true` a la rama `int` y redesplegar. Si falta el host en la lista y se cumplen las demás comprobaciones, `fetch_article` ofrece la URL y los proveedores habilitados. ChatGPT pide confirmación explícita en el chat y repite la llamada con `externalFallbackToken` solo tras un sí. El permiso dura diez minutos, sirve para esa URL y se consume una vez. Digest depende del cliente para comprobar la respuesta del usuario. Validar una aceptación y un rechazo tras refrescar el conector; para desactivar el piloto, revertir el flag y redesplegar.
 - Jina acepta una clave opcional en `JINA_API_KEY`. Firecrawl requiere flag y `FIRECRAWL_API_KEY`; reserva hasta diez peticiones por día UTC y base del entorno, incluso cuando el proveedor agota el tiempo. `ARTICLE_FETCH_FIRECRAWL_DAILY_LIMIT` admite un límite entre 1 y 10. La separación de cuotas depende de que `int` y producción utilicen bases distintas.
 - Los proveedores externos reciben una URL HTTPS aprobada sin query ni fragmento. Cada proveedor realiza la petición y puede resolver y seguir redirecciones por su cuenta. Digest comprueba la URL reportada antes de aceptar el cuerpo. Revisar los términos y la retención antes de ampliar el piloto. `storeInCache: false` controla la caché de extracción de Firecrawl. [Jina y Elastic](https://jina.ai/legal/) · [API de Firecrawl](https://docs.firecrawl.dev/api-reference/endpoint/scrape).
+- En enlaces de YouTube Shorts, Digest quita los parámetros de compartición `is` y `si` de la URL canónica y de la URL que puede enviar a Jina o Firecrawl. La ficha conserva el enlace original. Al recapturar una ficha antigua, se actualiza su URL canónica en la misma ficha y se conservan sus ediciones. Una consulta que siga presente tras normalizar impide el envío externo.
 - Los límites de tiempo son 30 s por recuperación y 5, 10 y 15 s por intento. Se pueden reducir con los valores de `.env.example`. La ruta pide 45 s en Vercel. Si ChatGPT corta antes, reducir los presupuestos en el entorno de prueba. Para desactivar un proveedor, cambiar su flag y redesplegar ese entorno. [Duración de funciones de Vercel](https://vercel.com/docs/functions/configuring-functions/duration).
 - Refrescar primero `damaca-digest-int` en ChatGPT para descubrir la herramienta. Probar una consulta sin guardar y después una recaptura explícita. Comparar XDA, Substack público, una fuente breve y una página dinámica. Registrar estado, proveedor, latencia y consumo sin almacenar cuerpos o URLs. Una respuesta de bloqueo puede devolver el extracto editorial visible y detiene los intentos siguientes.
 

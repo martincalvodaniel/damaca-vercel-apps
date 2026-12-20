@@ -21,6 +21,10 @@
     "type-check": "tsc --noEmit",
     "test": "bun test"
   },
+  "dependencies": {
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:"
+  },
   "peerDependencies": {
     "react": "catalog:"
   },

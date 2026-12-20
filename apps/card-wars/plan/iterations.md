@@ -1,5 +1,7 @@
 # Iteraciones de producto
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Este archivo es la fuente única del estado de las iteraciones. Sigue el [workflow raíz](../../../plan/workflow.md).
 
 ## 01 — MVP de partidas y marcador
@@ -35,3 +37,5 @@ Este archivo es la fuente única del estado de las iteraciones. Sigue el [workfl
 ## Integración transversal de identidad
 
 La retirada del login y el retorno a la PWA pública offline se siguen en [AGW-08 raíz](../../../plan/iterations.md#agw-08--public-games-and-hub-managed-oidc-clients); AGW-05 queda como historial sustituido.
+
+La adopción de IconButton se recoge en [AGW-41](../../../plan/iterations.md#agw-41--iconbutton-en-card-wars-y-pocha-score).

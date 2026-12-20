@@ -1,5 +1,7 @@
 # Registro de entregas
 
+> Historical reference. Check the [current workflow](../../../plan/workflow.md) for tracking and delivery.
+
 Evidencia observada por entrega. El estado de cada iteración se consulta en `iterations.md`.
 
 ## Archivo

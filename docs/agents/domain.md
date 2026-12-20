@@ -21,4 +21,4 @@ Use glossary terms in issues, proposals, hypotheses and tests. If a needed conce
 
 Surface conflicts with an existing ADR explicitly, identifying the ADR and why its decision should be reopened.
 
-Follow the applicable app constraints and the [root workflow](../../plan/workflow.md). Keep accepted current scope in `plan/master.md`, iteration status in `plan/iterations.md` and observed evidence in `plan/iteration-log.md`. Reference ADRs from the master when a decision requires a separate rationale; each fact has one authoritative location.
+Follow the applicable app constraints and the [root workflow](../../plan/workflow.md). Keep durable domain rules and decisions in the relevant product documentation or ADR. Link to them from the issue when the work needs tracking.
