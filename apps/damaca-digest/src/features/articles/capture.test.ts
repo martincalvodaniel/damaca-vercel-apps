@@ -42,7 +42,11 @@ it("removes sharing parameters only from recognized YouTube Shorts", () => {
 
 it("validates access limitations, references, URLs and ownership", () => {
   const link = { url: "https://example.com" }
-  const unavailable = { ...link, accessStatus: "unavailable" }
+  const unavailable = {
+    ...link,
+    accessStatus: "unavailable",
+    topics: ["Engineering"],
+  }
   expect(captureArticle.safeParse(unavailable).success).toBe(true)
   expect(
     captureArticle.safeParse({ ...unavailable, summary: "Made up" }).success
@@ -94,20 +98,30 @@ it("registers the capture schema and returns structured results over MCP", async
     status: "created" as const,
     canonicalUrl: "https://example.com/",
     detailUrl: "https://digest.example.com/articles/0123456789abcdef01234567",
+    topics: [{ label: "Engineering", status: "reused" as const }],
     warnings: [],
   }
+  let saves = 0
   const server = createArticleServer(
-    async () => result,
+    async () => {
+      saves += 1
+      return result
+    },
     async () => [{ id: "fixture", label: "Engineering", aliases: [] }],
     { canCapture: true, canRead: false }
   )
   await server.connect(serverTransport)
   await client.connect(clientTransport)
   try {
-    expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual([
+    const tools = (await client.listTools()).tools
+    expect(tools.map((tool) => tool.name)).toEqual([
       "save_article",
       "list_topics",
     ])
+    expect(tools[0].inputSchema.required).toContain("topics")
+    expect(tools[0].description).toContain(
+      "ask the user and wait before saving"
+    )
     const topics = await client.callTool({
       name: "list_topics",
       arguments: { query: "engine" },
@@ -118,14 +132,30 @@ it("registers the capture schema and returns structured results over MCP", async
     })
     const save = (args: Record<string, unknown>) =>
       client.callTool({ name: "save_article", arguments: args })
+    const entry = { url: result.canonicalUrl, accessStatus: "full" }
+    for (const invalid of [
+      entry,
+      { ...entry, topics: [] },
+      { ...entry, topics: [" "] },
+    ]) {
+      const response = await save(invalid)
+      expect(response.isError).toBe(true)
+      expect(JSON.stringify(response.content)).toContain("Search list_topics")
+    }
+    expect(saves).toBe(0)
     expect(
-      (await save({ url: result.canonicalUrl, accessStatus: "full" }))
-        .structuredContent
+      (await save({ ...entry, topics: ["Engineering"] })).structuredContent
     ).toEqual(result)
     expect(
-      (await save({ url: result.canonicalUrl, accessStatus: "partial" }))
-        .isError
+      (
+        await save({
+          ...entry,
+          accessStatus: "partial",
+          topics: ["Engineering"],
+        })
+      ).isError
     ).toBe(true)
+    expect(saves).toBe(1)
   } finally {
     await client.close()
     await server.close()

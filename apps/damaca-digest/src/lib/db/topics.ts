@@ -115,22 +115,30 @@ export async function registerTopics(
   session: ClientSession
 ) {
   if (!labels.length) return []
-  const ids = await updateVocabulary(
+  const registered = await updateVocabulary(
     ownerId,
     (entries) => {
+      const existingIds = new Set(entries.map(({ id }) => id))
       const catalog = topicCatalog(ownerId, entries, labels)
-      const ids = labels.flatMap((label) => {
+      const topics = new Map<string, TopicEntry>()
+      for (const label of labels) {
         const entry = catalog.find(label)
-        return entry ? [entry.id] : []
-      })
+        if (entry) topics.set(entry.id, entry)
+      }
       return {
         entries: catalog.entries,
-        result: [...new Set(ids)].map((id) => new ObjectId(id)),
+        result: [...topics.values()].map(({ id, label }) => ({
+          id: new ObjectId(id),
+          label,
+          status: existingIds.has(id)
+            ? ("reused" as const)
+            : ("created" as const),
+        })),
       }
     },
     session
   )
-  return ids ?? []
+  return registered ?? []
 }
 
 export async function manageTopic(ownerId: string, input: TopicChange) {

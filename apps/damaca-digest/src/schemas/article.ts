@@ -16,6 +16,8 @@ export function nextReadingStatus(status: z.infer<typeof readingStatus>) {
 }
 export const contentType = z.enum(["article", "news", "blog", "documentation"])
 const text = (limit: number) => z.string().trim().min(1).max(limit)
+const requiredTopics =
+  "Provide at least one topic. Search list_topics for existing labels and aliases. If the available evidence does not support a topic, ask the user to choose one before saving."
 export const webUrl = text(4096).refine((value) => {
   const url = URL.parse(value)
   return (
@@ -40,7 +42,18 @@ export const captureArticle = z
     contentType: contentType.optional(),
     summary: text(12_000).optional(),
     keyTakeaways: z.array(text(1500)).max(20).optional(),
-    topics: z.array(text(100)).max(15).optional(),
+    topics: z
+      .array(z.string().trim().min(1, requiredTopics).max(100), {
+        error: requiredTopics,
+      })
+      .min(1, requiredTopics)
+      .max(15),
+    restoreTopics: z
+      .boolean()
+      .optional()
+      .describe(
+        "Set to true only after the user explicitly agrees to restore topics they manually cleared."
+      ),
     relatedLinks: z
       .array(
         z.strictObject({

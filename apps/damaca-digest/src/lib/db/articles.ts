@@ -1,12 +1,6 @@
 import "server-only"
 
-import {
-  type ClientSession,
-  type Filter,
-  MongoServerError,
-  ObjectId,
-  type Sort,
-} from "mongodb"
+import { type ClientSession, type Filter, ObjectId, type Sort } from "mongodb"
 import type { z } from "zod"
 import { normalizeSourceLinks } from "@/features/articles/mentioned-links"
 import {
@@ -30,7 +24,12 @@ import type { LibraryQuery, McpLibraryQuery } from "@/schemas/library"
 
 type ArticleDetails = Omit<
   ArticleCapture,
-  "url" | "canonicalUrl" | "publishedAt" | "topics" | "fetchDiagnostics"
+  | "url"
+  | "canonicalUrl"
+  | "publishedAt"
+  | "topics"
+  | "restoreTopics"
+  | "fetchDiagnostics"
 > & {
   publishedAt?: Date
   suggestedCanonicalUrl?: string
@@ -108,21 +107,22 @@ async function findCapture(
 }
 
 export async function saveArticle(ownerId: string, input: ArticleCapture) {
-  return input.topics?.length
-    ? withTopicTransaction((session) => persistArticle(ownerId, input, session))
-    : persistArticle(ownerId, input)
+  return withTopicTransaction((session) =>
+    persistArticle(ownerId, input, session)
+  )
 }
 
 async function persistArticle(
   ownerId: string,
   input: ArticleCapture,
-  session?: ClientSession
+  session: ClientSession
 ) {
   const {
     url,
     canonicalUrl: suggested,
     publishedAt,
     topics,
+    restoreTopics,
     fetchDiagnostics,
     relatedLinks,
     ...content
@@ -144,72 +144,80 @@ async function persistArticle(
     sourceDomain: new URL(url).hostname,
   }
   const identity = { ownerId, canonicalUrl }
-  let existing =
-    session || isYoutubeShortUrl(new URL(canonicalUrl))
-      ? await findCapture(collection, identity, session)
-      : null
-  if (session && topics?.length) {
-    if (
-      (!existing ||
-        accessRank[input.accessStatus] > accessRank[existing.accessStatus]) &&
-      !existing?.editedFields?.includes("topicIds")
-    ) {
-      details.topicIds = await registerTopics(ownerId, topics, session)
-    }
-  }
-
-  try {
-    if (!existing) {
-      const result = await collection.insertOne(
-        {
-          ...identity,
-          ...details,
-          ...(relatedLinks && {
-            relatedLinks: [
-              ...normalizeSourceLinks(
-                relatedLinks,
-                url,
-                ...(suggested ? [suggested] : [])
-              ),
-              ...relatedLinks.filter((link) => link.origin === "ai_suggested"),
-            ],
-          }),
-          url,
-          capturedAt: now,
-          updatedAt: now,
-          provenance,
-          readingStatus: "unread",
-          favorite: false,
-          revision: 0,
-        },
-        { session }
+  const existing = await findCapture(collection, identity, session)
+  const existingTopics = existing
+    ? await articleTopicLabels(
+        ownerId,
+        existing.topicIds?.map((id) => id.toHexString()) ?? [],
+        existing.proposedTopics ?? [],
+        session
       )
-      return {
-        articleId: result.insertedId.toHexString(),
-        status: "created" as const,
-        canonicalUrl,
-      }
+    : []
+  if (
+    existing &&
+    !existingTopics.length &&
+    existing.editedFields?.includes("topicIds") &&
+    !restoreTopics
+  ) {
+    return {
+      articleId: existing._id.toHexString(),
+      status: "topics_cleared" as const,
+      canonicalUrl,
     }
-  } catch (error) {
-    if (session || !(error instanceof MongoServerError) || error.code !== 11000)
-      throw error
   }
 
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    existing ??= await findCapture(collection, identity, session)
-    if (!existing) throw new Error("Article changed during capture")
-    const articleId = existing._id.toHexString()
-    const enrich =
-      accessRank[input.accessStatus] > accessRank[existing.accessStatus]
-    if (!enrich && existing.canonicalUrl === canonicalUrl) {
-      return { articleId, status: "already_exists" as const, canonicalUrl }
-    }
+  const registered = existingTopics.length
+    ? []
+    : await registerTopics(ownerId, topics, session)
+  const topicReport = existingTopics.length
+    ? existingTopics.map((label) => ({ label, status: "preserved" as const }))
+    : registered.map(({ label, status }) => ({ label, status }))
+  if (!topicReport.length) throw new Error("Article capture requires a topic")
+  const topicIds = registered.map(({ id }) => id)
 
-    const editedFields = existing.editedFields
+  if (!existing) {
+    const result = await collection.insertOne(
+      {
+        ...identity,
+        ...details,
+        topicIds,
+        ...(relatedLinks && {
+          relatedLinks: [
+            ...normalizeSourceLinks(
+              relatedLinks,
+              url,
+              ...(suggested ? [suggested] : [])
+            ),
+            ...relatedLinks.filter((link) => link.origin === "ai_suggested"),
+          ],
+        }),
+        url,
+        capturedAt: now,
+        updatedAt: now,
+        provenance,
+        readingStatus: "unread",
+        favorite: false,
+        revision: 0,
+      },
+      { session }
+    )
+    return {
+      articleId: result.insertedId.toHexString(),
+      status: "created" as const,
+      canonicalUrl,
+      topics: topicReport,
+    }
+  }
+
+  const enrich =
+    accessRank[input.accessStatus] > accessRank[existing.accessStatus]
+  const assignTopics = topicIds.length > 0
+  const updated = enrich || assignTopics
+  if (updated || existing.canonicalUrl !== canonicalUrl) {
     const enrichment = enrich
       ? Object.fromEntries(
           Object.entries(details).filter(
-            ([key]) => !editedFields?.some((field) => field === key)
+            ([key]) => !existing.editedFields?.some((field) => field === key)
           )
         )
       : {}
@@ -218,38 +226,31 @@ async function persistArticle(
       input.accessStatus === "full" &&
       !input.accessNotes &&
       !existing.editedFields?.includes("accessNotes")
-    const result = await collection
-      .updateOne(
-        { ownerId, _id: existing._id, revision: existing.revision },
-        {
-          $set: {
-            canonicalUrl,
-            ...(enrich && { ...enrichment, updatedAt: now, provenance }),
-          },
-          ...(clearAccessNote && { $unset: { accessNotes: "" } }),
-          $inc: { revision: 1 },
+    const result = await collection.updateOne(
+      { ownerId, _id: existing._id, revision: existing.revision },
+      {
+        $set: {
+          canonicalUrl,
+          ...(updated && { updatedAt: now }),
+          ...(enrich && { ...enrichment, provenance }),
+          ...(assignTopics && { topicIds }),
         },
-        { session }
-      )
-      .catch((error: unknown) => {
-        if (
-          session ||
-          !(error instanceof MongoServerError) ||
-          error.code !== 11000
-        )
-          throw error
-        return null
-      })
-    if (result?.modifiedCount) {
-      return {
-        articleId,
-        status: enrich ? ("updated" as const) : ("already_exists" as const),
-        canonicalUrl,
-      }
-    }
-    existing = null
+        $unset: {
+          ...(clearAccessNote && { accessNotes: "" }),
+          ...(assignTopics && { proposedTopics: "" }),
+        },
+        $inc: { revision: 1 },
+      },
+      { session }
+    )
+    if (!result.matchedCount) throw new Error("Article changed during capture")
   }
-  throw new Error("Article changed during capture")
+  return {
+    articleId: existing._id.toHexString(),
+    status: updated ? ("updated" as const) : ("already_exists" as const),
+    canonicalUrl,
+    topics: topicReport,
+  }
 }
 
 export async function findArticle(ownerId: string, id: string) {
@@ -338,7 +339,9 @@ async function persistArticleEdit(
       session
     )
     if (JSON.stringify(topics) !== JSON.stringify(previousLabels)) {
-      set.topicIds = await registerTopics(ownerId, topics, session)
+      set.topicIds = (await registerTopics(ownerId, topics, session)).map(
+        ({ id }) => id
+      )
       unset.proposedTopics = ""
       edited.push("topicIds")
     }
