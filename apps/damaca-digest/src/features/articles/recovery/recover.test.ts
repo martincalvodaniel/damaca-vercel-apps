@@ -29,6 +29,62 @@ const config = {
 }
 const signal = new AbortController().signal
 
+it("reports a rejected provider response and tries the next consented provider", async () => {
+  const short = "https://youtube.com/shorts/FcZpHKOXvWQ"
+  const received: string[] = []
+  let uses = 0
+  const result = await recoverArticle(
+    `${short}?is=fixture`,
+    { ...config, enabled: { ...config.enabled, direct: false } },
+    signal,
+    async () => true,
+    (provider, input, providerConfig, attemptSignal) =>
+      fetchCandidate(
+        provider,
+        input,
+        providerConfig,
+        attemptSignal,
+        async (endpoint) => {
+          received.push(String(endpoint))
+          if (provider === "jina") {
+            return Response.json({
+              code: 200,
+              data: {
+                url: "https://www.youtube.com/shorts/FcZpHKOXvWQ",
+                content: excerpt,
+              },
+            })
+          }
+          return Response.json({
+            success: true,
+            data: { markdown: "", metadata: { url: short, statusCode: 200 } },
+          })
+        },
+        async () => "8.8.8.8"
+      ),
+    {
+      host: "youtube.com",
+      providers: ["jina", "firecrawl"],
+      consume: async () => {
+        uses += 1
+        return true
+      },
+    }
+  )
+
+  expect(result.accessStatus).toBe("unavailable")
+  expect(result.attempts).toMatchObject([
+    { provider: "direct", status: "skipped" },
+    { provider: "jina", status: "failed", reason: "invalid_response" },
+    { provider: "firecrawl", status: "failed", reason: "no_content" },
+  ])
+  expect(received).toEqual([
+    `https://r.jina.ai/${short}`,
+    "https://api.firecrawl.dev/v2/scrape",
+  ])
+  expect(uses).toBe(1)
+})
+
 it("sends a clean YouTube Shorts URL to each provider and uses it for consent", async () => {
   const clean = "https://www.youtube.com/shorts/FcZpHKOXvWQ"
   const shared = `${clean}?is=one&si=two`
@@ -311,7 +367,7 @@ it("adapts provider JSON and handles malformed, redirected and exhausted respons
       ),
       dns
     )
-  ).rejects.toThrow("policy")
+  ).rejects.toThrow("invalid_response")
   for (const [status, reason] of [
     [402, "credits"],
     [429, "rate_limited"],

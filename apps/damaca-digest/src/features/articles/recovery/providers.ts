@@ -216,8 +216,15 @@ function matchingUrl(
   requested: URL,
   hosts: Config["hosts"]
 ) {
-  if (!raw) throw new RecoveryError("invalid_response")
-  const url = providerUrl(raw, hosts)
+  if (!raw || !URL.canParse(raw)) throw new RecoveryError("invalid_response")
+  let url: URL
+  try {
+    url = providerUrl(raw, hosts)
+  } catch (error) {
+    if (error instanceof RecoveryError && error.reason === "policy")
+      throw new RecoveryError("invalid_response")
+    throw error
+  }
   if (
     url.hostname !== requested.hostname ||
     url.pathname.replace(/\/$/, "") !== requested.pathname.replace(/\/$/, "")
