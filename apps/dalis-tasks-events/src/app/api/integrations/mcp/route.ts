@@ -1,6 +1,9 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
-import { registerTaskTools } from "@/features/mcp/task-tools"
+import {
+  registerTaskTools,
+  taskLinkInstructions,
+} from "@/features/mcp/task-tools"
 import { getMcpUrls, readScope } from "@/lib/auth/mcp-config"
 import { getMcpOwner } from "@/lib/auth/mcp-owner"
 
@@ -22,7 +25,7 @@ export async function POST(request: Request) {
 
     const server = new McpServer(
       { name: "dalis-tasks-events", version: "0.1.0" },
-      { capabilities: { tools: {} } }
+      { capabilities: { tools: {} }, instructions: taskLinkInstructions }
     )
     registerTaskTools(server, owner.ownerId, owner.canCreate)
     const transport = new WebStandardStreamableHTTPServerTransport({

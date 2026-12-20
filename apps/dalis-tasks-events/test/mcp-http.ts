@@ -195,12 +195,15 @@ async function taskAssertions(
   const rejected = await call(read, "create_task", draft)
   assert.equal(rejected.status, "insufficient_scope")
   assert.match(rejected.challenge?.[0] ?? "", /tasks:create/)
-  assert.equal((await call(read, "list_tasks")).status, "empty")
+  const empty = await call(read, "list_tasks")
+  assert.equal(empty.status, "empty")
+  assert.equal(empty.appUrl, `${baseUrl}/workspace`)
   const [created, retried] = await Promise.all([
     call(create, "create_task", draft),
     call(create, "create_task", draft),
   ])
   assert.equal(created.status, "created")
+  assert.equal(created.appUrl, `${baseUrl}/workspace`)
   assert.equal(retried.status, "created")
   assert.deepEqual(created.task, retried.task)
   assert.equal(created.task.date, null)
@@ -213,6 +216,7 @@ async function taskAssertions(
 
   const preview = await call(read, "list_tasks", { limit: 1, title: "pilas" })
   assert.equal(preview.status, "partial")
+  assert.equal(preview.appUrl, `${baseUrl}/workspace`)
   assert.equal(preview.tasks.length, 1)
   assert.equal("description" in preview.tasks[0], false)
   const more = await call(read, "list_tasks", {
@@ -225,6 +229,7 @@ async function taskAssertions(
   assert.notEqual(preview.tasks[0].id, more.tasks[0].id)
   const detail = await call(read, "get_task", { id: created.task.id })
   assert.equal(detail.task.description, "Recargables")
+  assert.equal(detail.appUrl, `${baseUrl}/workspace`)
   assert.equal(
     (await call(other, "get_task", { id: created.task.id })).status,
     "not_found"
@@ -330,7 +335,12 @@ try {
       resource
     )
   )
-  assert.equal((await initialize(firstRead.access)).status, 200)
+  const initialized = await initialize(firstRead.access)
+  assert.equal(initialized.status, 200)
+  assert.match(
+    (await initialized.json()).result.instructions,
+    /use appUrl exactly/
+  )
   assert.equal((await initialize(firstCreate.access)).status, 200)
   assert.equal((await initialize(secondRead.access)).status, 200)
 

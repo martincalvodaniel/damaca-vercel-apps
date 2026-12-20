@@ -12,6 +12,7 @@ export function getMcpUrls() {
   return {
     issuer: `${base}${authPath}`,
     resource: `${base}${mcpPath}`,
+    workspace: new URL("/workspace", base).href,
     metadata: `${base}/.well-known/oauth-protected-resource${mcpPath}`,
   }
 }
