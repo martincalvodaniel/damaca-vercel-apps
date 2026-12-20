@@ -13,6 +13,7 @@ import {
   readAccountControl,
 } from "@/lib/local-db/account-control"
 import { localDatabaseName, openLocalDatabase } from "@/lib/local-db/client"
+import { prepareLocalCommonPlanRelease } from "@/lib/local-db/common-plan-local-release"
 import { LocalOutbox } from "@/lib/local-db/outbox"
 import { notifyLocalOutboxChange } from "@/lib/local-db/sync-notifications"
 import { commitLocalTaskMoveCommand } from "@/lib/local-db/task-move-outbox"
@@ -66,6 +67,9 @@ async function prepare() {
   database ??= await openLocalDatabase(userId)
   sessionStorage.setItem(marker, "owned")
   const now = new Date().toISOString()
+  const planRelease = await prepareLocalCommonPlanRelease(database, userId, now)
+  if (planRelease.status !== "ready")
+    throw new Error("The isolated plan fixture has unprepared data")
   await runLocalTransaction(database, ["settings"], "readwrite", (context) => {
     const store = context.transaction.objectStore("settings")
     const request = store.get(userId)
