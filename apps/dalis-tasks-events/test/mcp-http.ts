@@ -47,11 +47,18 @@ async function fixture(email: string) {
   }
 }
 
-async function token(body: URLSearchParams) {
+async function token(
+  body: URLSearchParams,
+  method: "basic" | "post" = "basic"
+) {
+  if (method === "post") {
+    body.set("client_id", fixtureClient.id)
+    body.set("client_secret", fixtureClient.secret)
+  }
   const response = await fetch(`${issuer}/oauth2/token`, {
     method: "POST",
     headers: {
-      authorization: basic,
+      ...(method === "basic" && { authorization: basic }),
       "content-type": "application/x-www-form-urlencoded",
     },
     body,
@@ -77,7 +84,8 @@ async function token(body: URLSearchParams) {
 async function authorize(
   cookie: string,
   requested: string,
-  granted = requested
+  granted = requested,
+  method: "basic" | "post" = "basic"
 ) {
   const state = randomUUID()
   const verifier = randomUUID() + randomUUID()
@@ -116,7 +124,9 @@ async function authorize(
   assert.equal(decision.status, 200, JSON.stringify(decisionBody))
   assert.equal(typeof decisionBody.url, "string")
   const callback = new URL(decisionBody.url)
+  assert.equal(callback.origin + callback.pathname, fixtureClient.redirectUri)
   assert.equal(callback.searchParams.get("state"), state)
+  assert.equal(callback.searchParams.get("iss"), issuer)
   const code = callback.searchParams.get("code")
   assert.ok(code)
   return token(
@@ -126,7 +136,8 @@ async function authorize(
       redirect_uri: fixtureClient.redirectUri,
       code_verifier: verifier,
       resource,
-    })
+    }),
+    method
   )
 }
 
@@ -318,7 +329,7 @@ try {
   assert.equal(firstRead.scope, read)
   const firstCreate = await authorize(first.cookie, create)
   assert.equal(firstCreate.scope, create)
-  const secondRead = await authorize(second.cookie, read)
+  const secondRead = await authorize(second.cookie, read, read, "post")
   const introspection = await fetch(`${issuer}/oauth2/introspect`, {
     method: "POST",
     headers: { authorization: basic },
