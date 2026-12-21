@@ -12,3 +12,10 @@ export const accessTokenClaimsSchema = z.object({
 })
 
 export const mcpConnectionIdSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
+
+export const mcpConnectionsAccountSchema = z.string().min(1)
+
+export const disconnectChatGptSchema = z.object({
+  userId: mcpConnectionsAccountSchema,
+  connectionId: mcpConnectionIdSchema,
+})

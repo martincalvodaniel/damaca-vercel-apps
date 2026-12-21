@@ -1,23 +1,46 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
 import { getChatGptClient } from "@/config/env"
-import { getMcpUrls } from "@/lib/auth/mcp-config"
+import { createScope, getMcpUrls } from "@/lib/auth/mcp-config"
 import { getAuthorizedSession } from "@/lib/auth/session"
-import { revokeMcpConnection } from "@/lib/db/mcp-connections"
-import { mcpConnectionIdSchema } from "@/schemas/mcp-auth"
+import {
+  listMcpConnections,
+  revokeMcpConnection,
+} from "@/lib/db/mcp-connections"
+import {
+  disconnectChatGptSchema,
+  mcpConnectionsAccountSchema,
+} from "@/schemas/mcp-auth"
 
-export async function disconnectChatGpt(form: FormData) {
-  const connection = mcpConnectionIdSchema.safeParse(form.get("connection"))
+async function getConnectionsContext(expectedUserId: string) {
   const session = await getAuthorizedSession()
   const client = getChatGptClient()
-  if (!connection.success || !session || !client) return
+  if (!session || session.user.id !== expectedUserId || !client) {
+    throw new Error("ChatGPT connections are unavailable for this account")
+  }
+  return {
+    userId: session.user.id,
+    clientId: client.id,
+    resource: getMcpUrls().resource,
+  }
+}
 
-  await revokeMcpConnection(
-    session.user.id,
-    client.id,
-    getMcpUrls().resource,
-    connection.data
+export async function readChatGptConnections(expectedUserId: string) {
+  const { userId, clientId, resource } = await getConnectionsContext(
+    mcpConnectionsAccountSchema.parse(expectedUserId)
   )
-  revalidatePath("/auth/connections")
+  const connections = await listMcpConnections(userId, clientId, resource)
+  return connections.map(({ id, createdAt, scopes }) => ({
+    id,
+    createdAt: createdAt.toISOString(),
+    canCreate: scopes.includes(createScope),
+  }))
+}
+
+export async function disconnectChatGpt(input: unknown) {
+  const { userId: expectedUserId, connectionId } =
+    disconnectChatGptSchema.parse(input)
+  const { userId, clientId, resource } =
+    await getConnectionsContext(expectedUserId)
+  await revokeMcpConnection(userId, clientId, resource, connectionId)
 }

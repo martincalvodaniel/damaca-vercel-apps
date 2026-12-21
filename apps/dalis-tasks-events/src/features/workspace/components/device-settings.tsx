@@ -5,6 +5,7 @@ import { canPrepareOfflineShell } from "@/config/pwa"
 import { DeviceSyncSettings } from "@/features/sync/components/device-sync-settings"
 import { AccountIdentity } from "@/features/workspace/components/account-identity"
 import { BackupSettings } from "@/features/workspace/components/backup-settings"
+import { ChatGptConnectionsSettings } from "@/features/workspace/components/chatgpt-connections-settings"
 import { PersonalTimeZoneSettings } from "@/features/workspace/components/personal-time-zone-settings"
 import { ThemeSettings } from "@/features/workspace/components/theme-settings"
 import { useLocalAccount } from "@/features/workspace/hooks/use-local-account"
@@ -93,14 +94,6 @@ export function DeviceSettings({
         <AccountIdentity profile={profile} />
       ) : null}
       <ThemeSettings />
-      {mcpEnabled && account && profile?.userId === account.userId ? (
-        <a
-          href="/auth/connections"
-          className="inline-flex min-h-11 items-center rounded-xl border border-zinc-200 bg-white px-3 text-sm font-medium dark:border-zinc-800 dark:bg-zinc-900"
-        >
-          Conexiones de ChatGPT
-        </a>
-      ) : null}
       <section
         className="rounded-xl border border-zinc-200 bg-white p-3 text-sm shadow-sm sm:p-4 dark:border-zinc-800 dark:bg-zinc-900"
         aria-labelledby={statusHeadingId}
@@ -210,6 +203,13 @@ export function DeviceSettings({
           />
           <DeviceSyncSettings key={account.epoch} account={account} />
           <BackupSettings key={`backup:${account.epoch}`} account={account} />
+          {mcpEnabled && profile?.userId === account.userId ? (
+            <ChatGptConnectionsSettings
+              key={account.epoch}
+              userId={account.userId}
+              epoch={account.epoch}
+            />
+          ) : null}
         </>
       ) : null}
     </div>

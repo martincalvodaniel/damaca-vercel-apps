@@ -2,12 +2,13 @@
 
 import { useCallback, useRef, useState } from "react"
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog"
-import { disconnectChatGpt } from "@/features/auth/mcp-connection-actions"
 
 export function DisconnectChatGptButton({
   connectionId,
+  onDisconnect,
 }: {
   connectionId: string
+  onDisconnect: (connectionId: string) => Promise<void>
 }) {
   const trigger = useRef<HTMLButtonElement>(null)
   const [confirming, setConfirming] = useState(false)
@@ -19,16 +20,13 @@ export function DisconnectChatGptButton({
     trigger.current?.focus()
   }, [])
   const confirm = useCallback(async () => {
-    const form = new FormData()
-    form.set("connection", connectionId)
     setBusy(true)
     try {
-      await disconnectChatGpt(form)
-      close()
+      await onDisconnect(connectionId)
     } finally {
       setBusy(false)
     }
-  }, [close, connectionId])
+  }, [connectionId, onDisconnect])
 
   return (
     <>
@@ -36,7 +34,7 @@ export function DisconnectChatGptButton({
         ref={trigger}
         type="button"
         onClick={open}
-        className="min-h-11 rounded-xl border border-zinc-300 px-3 text-sm font-medium dark:border-zinc-700"
+        className="min-h-11 rounded-lg border border-zinc-300 px-3 font-medium dark:border-zinc-700"
       >
         Desconectar
       </button>
