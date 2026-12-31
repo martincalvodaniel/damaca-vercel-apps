@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useCallback, useEffect, useId, useState } from "react"
 import { CreateItemButton } from "@/components/shared/create-item-button"
 import { WorkspaceNavigation } from "@/components/shared/workspace-navigation"
 import { DelayedStatus } from "@/components/ui/delayed-status"
@@ -22,7 +22,7 @@ import { useLocalAccount } from "@/features/workspace/hooks/use-local-account"
 import { useWorkspaceView } from "@/features/workspace/hooks/use-workspace-view"
 import { handleWorkspaceNavigation } from "@/features/workspace/navigation"
 
-export function Workspace() {
+export function Workspace({ mcpEnabled = false }: { mcpEnabled?: boolean }) {
   const Composer = commonPlanReleaseEnabled ? PlanComposer : CreateItemDialog
   const contentId = useId()
   const view = useWorkspaceView()
@@ -38,12 +38,18 @@ export function Workspace() {
     return () =>
       document.removeEventListener("click", handleWorkspaceNavigation)
   }, [])
+  const openComposer = useCallback(() => {
+    if (account) setComposerEpoch(account.epoch)
+  }, [account])
+  const closeComposer = useCallback(() => setComposerEpoch(null), [])
+  const refreshAfterSave = useCallback(() => void refresh(), [refresh])
   if (!account && isLoading)
     return (
       <div data-offline-shell="dalis" className="min-h-dvh">
         <DelayedStatus>Abriendo tu espacio…</DelayedStatus>
       </div>
     )
+
   return (
     <WorkspaceSyncProvider account={account}>
       <div data-offline-shell="dalis" className="min-h-dvh">
@@ -57,11 +63,7 @@ export function Workspace() {
           profile={profile}
           activeView={view}
           createAction={
-            account ? (
-              <CreateItemButton
-                onClick={() => setComposerEpoch(account.epoch)}
-              />
-            ) : undefined
+            account ? <CreateItemButton onClick={openComposer} /> : undefined
           }
         />
         {account && composerEpoch === account.epoch ? (
@@ -71,10 +73,8 @@ export function Workspace() {
             initialDate={
               view === "calendar" ? (calendarDate ?? undefined) : undefined
             }
-            onClose={() => setComposerEpoch(null)}
-            onSaved={() => {
-              void refresh()
-            }}
+            onClose={closeComposer}
+            onSaved={refreshAfterSave}
           />
         ) : null}
         <main
@@ -87,7 +87,7 @@ export function Workspace() {
             {destination.description}
           </p>
           {view === "settings" ? (
-            <DeviceSettings profile={profile} />
+            <DeviceSettings profile={profile} mcpEnabled={mcpEnabled} />
           ) : view === "tags" ? (
             <TagsScreen />
           ) : view === "calendar" ? (

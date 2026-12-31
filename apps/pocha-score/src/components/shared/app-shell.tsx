@@ -5,9 +5,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
       <AppNavigation />
-      <div className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
-        {children}
-      </div>
+      <div className="pb-[var(--navigation-height)] md:pb-0">{children}</div>
     </>
   )
 }

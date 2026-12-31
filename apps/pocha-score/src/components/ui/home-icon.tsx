@@ -8,7 +8,7 @@ export function HomeIcon() {
       strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-8 shrink-0"
+      className="size-5 shrink-0"
     >
       <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
     </svg>

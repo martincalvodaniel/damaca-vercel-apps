@@ -27,14 +27,14 @@ export function InstallSettings() {
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-xl border border-zinc-200 bg-white p-1.5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-1.5"
+      className="rounded-xl border border-zinc-200 bg-white p-1.5 dark:border-zinc-800 dark:bg-zinc-900"
     >
-      <h2 id={headingId} className="text-lg font-semibold">
+      <h2 id={headingId} className="font-semibold">
         Instalación y uso sin conexión
       </h2>
       <p
         role="status"
-        className="mt-0.5 text-sm leading-5 text-zinc-600 dark:text-zinc-400"
+        className="text-sm leading-5 text-zinc-600 dark:text-zinc-400"
       >
         {offlineMessages[pwa.status]}
       </p>
@@ -44,7 +44,7 @@ export function InstallSettings() {
         </p>
       ) : (
         <>
-          <p className="mt-0.5 text-sm leading-5">
+          <p className="text-sm leading-5">
             Usa la opción de instalación del navegador. En iPhone o iPad, abre
             Safari, pulsa Compartir y luego Añadir a pantalla de inicio. En
             ordenador, busca Instalar app en la barra de direcciones o el menú.
@@ -53,7 +53,7 @@ export function InstallSettings() {
             <button
               type="button"
               onClick={handleInstall}
-              className="mt-0.5 min-h-10 rounded-lg bg-emerald-700 px-1.5 py-1 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="mt-0.5 min-h-9 rounded-lg bg-emerald-700 px-1.5 py-1 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               Instalar app
             </button>
@@ -74,7 +74,7 @@ export function InstallSettings() {
           <button
             type="button"
             onClick={pwa.update}
-            className="mt-0.5 min-h-10 rounded-lg border border-zinc-400 px-1.5 py-1 font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="mt-0.5 min-h-9 rounded-lg border border-zinc-400 px-1.5 py-1 font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             Actualizar y recargar
           </button>

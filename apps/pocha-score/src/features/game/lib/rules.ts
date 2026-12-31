@@ -46,7 +46,7 @@ export function createRound(
     dealerIndex,
     bids: Array(playerCount).fill(0),
     tricks: Array(playerCount).fill(0),
-    status: "bidding",
+    status: "playing",
   }
 }
 
@@ -61,24 +61,48 @@ export function scoreRound(bid: number, tricks: number) {
   return bid === tricks ? 10 + 5 * tricks : -5 * Math.abs(bid - tricks)
 }
 
+export function possibleScore(round: PochaRound, playerIndex: number) {
+  const bid = round.bids[playerIndex]
+  const tricks = round.tricks[playerIndex]
+  if (bid === null || tricks === null) return null
+  return scoreRound(bid, tricks)
+}
+
 export function roundScores(round: PochaRound, playerCount: number) {
   return Array.from({ length: playerCount }, (_, index) => {
-    const bid = round.bids[index]
-    const tricks = round.tricks[index]
-    return round.status === "complete" && bid !== null && tricks !== null
-      ? scoreRound(bid, tricks)
-      : 0
+    return round.status === "complete" ? (possibleScore(round, index) ?? 0) : 0
   })
 }
 
+export function scoreProgress(game: PochaGame) {
+  const progress = [game.players.map(() => 0)]
+  for (const round of game.rounds) {
+    if (round.status !== "complete") continue
+    const previous = progress[progress.length - 1]
+    const scores = roundScores(round, game.players.length)
+    progress.push(scores.map((score, index) => previous[index] + score))
+  }
+  return progress
+}
+
+export function currentStreak(progress: number[][], playerIndex: number) {
+  const last = progress.length - 1
+  let rounds = 0
+  let points = 0
+  for (let index = last; index > 0; index--) {
+    const change =
+      progress[index][playerIndex] - progress[index - 1][playerIndex]
+    if (change === 0 || (rounds > 0 && Math.sign(change) !== Math.sign(points)))
+      break
+    points += change
+    rounds++
+  }
+  return { rounds, points }
+}
+
 export function gameTotals(game: PochaGame) {
-  return Array.from({ length: game.players.length }, (_, playerIndex) =>
-    game.rounds.reduce(
-      (total, round) =>
-        total + roundScores(round, game.players.length)[playerIndex],
-      0
-    )
-  )
+  const progress = scoreProgress(game)
+  return progress[progress.length - 1]
 }
 
 export function leaders(game: PochaGame) {
@@ -114,6 +138,12 @@ export function validateTricks(round: PochaRound, playerCount: number) {
     return `Tricks must add up to ${round.cards}.`
   }
   return undefined
+}
+
+export function canCompleteRound(round: PochaRound, playerCount: number) {
+  return (
+    !validateBids(round, playerCount) && !validateTricks(round, playerCount)
+  )
 }
 
 export function isGameComplete(game: PochaGame) {

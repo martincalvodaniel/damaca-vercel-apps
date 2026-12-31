@@ -5,6 +5,7 @@ import { canPrepareOfflineShell } from "@/config/pwa"
 import { DeviceSyncSettings } from "@/features/sync/components/device-sync-settings"
 import { AccountIdentity } from "@/features/workspace/components/account-identity"
 import { BackupSettings } from "@/features/workspace/components/backup-settings"
+import { ChatGptConnectionsSettings } from "@/features/workspace/components/chatgpt-connections-settings"
 import { PersonalTimeZoneSettings } from "@/features/workspace/components/personal-time-zone-settings"
 import { ThemeSettings } from "@/features/workspace/components/theme-settings"
 import { useLocalAccount } from "@/features/workspace/hooks/use-local-account"
@@ -16,8 +17,10 @@ import type { AccountProfile } from "@/types/account-profile"
 
 export function DeviceSettings({
   profile,
+  mcpEnabled = false,
 }: {
   profile?: AccountProfile | null
+  mcpEnabled?: boolean
 }) {
   const statusHeadingId = useId()
   const {
@@ -200,6 +203,13 @@ export function DeviceSettings({
           />
           <DeviceSyncSettings key={account.epoch} account={account} />
           <BackupSettings key={`backup:${account.epoch}`} account={account} />
+          {mcpEnabled && profile?.userId === account.userId ? (
+            <ChatGptConnectionsSettings
+              key={account.epoch}
+              userId={account.userId}
+              epoch={account.epoch}
+            />
+          ) : null}
         </>
       ) : null}
     </div>

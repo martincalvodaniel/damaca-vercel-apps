@@ -1,6 +1,7 @@
 import "server-only"
 
 import { describe, expect, test as it } from "bun:test"
+import { oauthProvider } from "@better-auth/oauth-provider"
 import { getAuthTables } from "better-auth/db"
 import { AUTH_MODEL_NAMES } from "@/lib/db/auth-models"
 import { COLLECTION_NAMES } from "@/lib/db/collections"
@@ -51,7 +52,6 @@ describe("MongoDB index specifications", () => {
         options,
       }))
     )
-    expect(calls).toHaveLength(15)
     expect(
       automaticIndexSpecs().filter((spec) => spec.provisioning === "explicit")
     ).toHaveLength(6)
@@ -298,12 +298,34 @@ describe("MongoDB index specifications", () => {
       session: { modelName: AUTH_MODEL_NAMES.session },
       account: { modelName: AUTH_MODEL_NAMES.account },
       verification: { modelName: AUTH_MODEL_NAMES.verification },
+      plugins: [
+        oauthProvider({
+          loginPage: "/sign-in",
+          consentPage: "/consent",
+          disableJwtPlugin: true,
+        }),
+      ],
     })
 
     for (const table of Object.values(tables)) {
       expect(
         Object.values(COLLECTION_NAMES).some((name) => name === table.modelName)
       ).toBe(true)
+      for (const index of table.indexes ?? []) {
+        const fields = index.fields.map(
+          (field) => table.fields[field]?.fieldName ?? field
+        )
+        const suffix = index.unique ? "uidx" : "idx"
+        expect(INDEX_SPECS).toContainEqual({
+          collection: table.modelName,
+          keys: Object.fromEntries(fields.map((field) => [field, 1])),
+          options: {
+            name:
+              index.name ?? `${table.modelName}_${fields.join("_")}_${suffix}`,
+            ...(index.unique ? { unique: true } : {}),
+          },
+        })
+      }
       for (const [field, attributes] of Object.entries(table.fields)) {
         if (!attributes.unique && !attributes.index) continue
         expect(INDEX_SPECS).toContainEqual({

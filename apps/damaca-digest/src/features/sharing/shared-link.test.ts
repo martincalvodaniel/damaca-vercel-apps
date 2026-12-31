@@ -8,6 +8,10 @@ it("uses the explicit link from Chrome and preserves its query and fragment", ()
   for (const connector of ["damaca-digest", "damaca-digest-int"]) {
     const prompt = capturePrompt(url, connector)
     expect(prompt).toStartWith(`Use @${connector} to read`)
+    expect(prompt).toContain(
+      "search list_topics for existing labels and aliases"
+    )
+    expect(prompt).toContain("ask me for one, wait for my answer")
     expect(prompt).toEndWith(`\n\n${url}`)
   }
 })

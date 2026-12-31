@@ -1,20 +1,22 @@
 // biome-ignore-all lint/performance/noJsxPropsBind: These handlers update this screen directly and are not passed to memoized children.
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { RoundTable } from "@/features/game/components/round-table"
+import { scorePanel } from "@/features/game/components/score-style"
+import { Standings } from "@/features/game/components/standings"
 import {
-  biddingOrder,
+  canCompleteRound,
   createRound,
   createSchedule,
   defaultMaximumByPlayers,
-  gameTotals,
   isGameComplete,
   leaders,
-  roundScores,
-  validateBids,
-  validateTricks,
+  scoreProgress,
 } from "@/features/game/lib/rules"
+import { GameRow } from "@/features/home/components/game-row"
 import { NumberStepper } from "@/features/home/components/number-stepper"
+import { RoundEditor } from "@/features/home/components/round-editor"
 import {
   createGame,
   deleteGame,
@@ -29,12 +31,14 @@ import {
 import type { PochaGame, PochaRound } from "@/schemas/game"
 
 type Screen = "home" | "create" | "history"
-const panel =
-  "rounded-xl border border-zinc-200 bg-white p-1.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-1.5"
+const panel = `${scorePanel} p-1.5 sm:p-2`
 const primary =
-  "inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-700 px-1.5 py-1 font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-emerald-600 disabled:opacity-50"
+  "inline-flex min-h-9 items-center justify-center rounded-lg bg-emerald-300 px-3 py-1 font-semibold text-emerald-950 hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-45"
 const secondary =
-  "inline-flex min-h-10 items-center justify-center rounded-lg border border-zinc-300 px-1.5 py-1.5 font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-3 dark:border-zinc-700 dark:hover:bg-zinc-800"
+  "inline-flex min-h-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+const field =
+  "min-h-9 min-w-0 rounded-lg border border-white/15 bg-black/20 px-2 text-base text-white [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-emerald-300"
+const dialogStyle = `${scorePanel} m-auto max-h-[90dvh] w-[min(96vw,28rem)] p-2 shadow-xl backdrop:bg-zinc-950/60`
 const dateLabel = (date: string) =>
   new Intl.DateTimeFormat("es-ES", { dateStyle: "medium" }).format(
     new Date(date)
@@ -54,8 +58,15 @@ export function HomeScreen() {
   const queueRef = useRef(Promise.resolve())
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
+  const deleteDialog = useRef<HTMLDialogElement>(null)
+  const deleteTitle = useId()
+  const [deleteTarget, setDeleteTarget] = useState<PochaGame | null>(null)
+  const [deleting, setDeleting] = useState(false)
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
+  const correctionDialog = useRef<HTMLDialogElement>(null)
+  const correctionTitle = useId()
+  const [savingCorrection, setSavingCorrection] = useState(false)
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
   const [draft, setDraft] = useState<PochaRound | null>(null)
   const [names, setNames] = useState([
@@ -98,7 +109,9 @@ export function HomeScreen() {
       setGame(null)
       gameRef.current = null
       setScreen("home")
+      setMessage("")
       setError("")
+      window.scrollTo(0, 0)
     }
     window.addEventListener("pocha:home", returnToHome)
     return () => window.removeEventListener("pocha:home", returnToHome)
@@ -111,6 +124,7 @@ export function HomeScreen() {
       gameRef.current = result
       revisionsRef.current[result.id] = result.revision
       setGame(result)
+      window.scrollTo(0, 0)
       setScreen("home")
       setMessage("")
       setError("")
@@ -120,9 +134,15 @@ export function HomeScreen() {
   }, [])
 
   const persist = useCallback(
-    (candidate: PochaGame, successMessage = "Guardado") => {
-      gameRef.current = candidate
-      setGame(candidate)
+    (
+      candidate: PochaGame,
+      successMessage = "Guardado",
+      onSaved?: () => void
+    ) => {
+      if (!onSaved) {
+        gameRef.current = candidate
+        setGame(candidate)
+      }
       setMessage("Guardando…")
       setError("")
       queueRef.current = queueRef.current
@@ -133,7 +153,7 @@ export function HomeScreen() {
           revisionsRef.current[saved.id] = saved.revision
           if (gameRef.current?.id === saved.id) {
             const current = {
-              ...gameRef.current,
+              ...(onSaved ? saved : gameRef.current),
               revision: saved.revision,
               updatedAt: saved.updatedAt,
             }
@@ -144,6 +164,7 @@ export function HomeScreen() {
             items.map((item) => (item.id === saved.id ? saved : item))
           )
           setMessage(successMessage)
+          onSaved?.()
         })
         .catch((reason: unknown) => {
           setMessage("")
@@ -162,33 +183,23 @@ export function HomeScreen() {
     game?.rounds.findIndex((round) => round.status !== "complete") ?? -1
   const currentRound =
     game && currentRoundIndex >= 0 ? game.rounds[currentRoundIndex] : null
-  const bidTotalBeforeDealer =
-    currentRound?.bids.reduce<number>(
-      (sum, bid, index) =>
-        sum + (index === currentRound.dealerIndex ? 0 : (bid ?? 0)),
-      0
-    ) ?? 0
-  const dealerForbiddenBid = currentRound
-    ? currentRound.cards - bidTotalBeforeDealer
-    : null
-  const totals = game ? gameTotals(game) : []
+  const playerCount = game?.players.length ?? 0
+  const canAdvance =
+    currentRound !== null && canCompleteRound(currentRound, playerCount)
+  const canSaveCorrection =
+    !savingCorrection && draft !== null && canCompleteRound(draft, playerCount)
+  const progress = game ? scoreProgress(game) : []
+  const totals = progress[progress.length - 1] ?? []
   const leadersList = game ? leaders(game) : []
   const activeGames = games.filter((item) => item.status === "active")
   const finishedGames = games.filter((item) => item.status === "finished")
 
-  function updateRound(
-    index: number,
-    change: (round: PochaRound) => PochaRound
-  ) {
+  function updateRound(round: PochaRound) {
     const current = gameRef.current
-    if (!current) return
-    const next = {
-      ...current,
-      rounds: current.rounds.map((round, itemIndex) =>
-        itemIndex === index ? change(round) : round
-      ),
-    }
-    persist(next)
+    if (!current || current.rounds[currentRoundIndex]?.id !== round.id) return
+    const rounds = [...current.rounds]
+    rounds[currentRoundIndex] = { ...round, status: "playing" }
+    persist({ ...current, rounds })
   }
 
   async function submitConfiguration(event: React.FormEvent<HTMLFormElement>) {
@@ -233,6 +244,7 @@ export function HomeScreen() {
       gameRef.current = created
       revisionsRef.current[created.id] = 0
       setGame(created)
+      window.scrollTo(0, 0)
       setScreen("home")
       setPreview(null)
       setMessage("Partida creada")
@@ -246,27 +258,8 @@ export function HomeScreen() {
   }
 
   async function advanceRound() {
-    if (!game || !currentRound) return
-    const issue =
-      currentRound.status === "bidding"
-        ? validateBids(currentRound, game.players.length)
-        : validateTricks(currentRound, game.players.length)
-    if (issue) {
-      setError(
-        issue.includes("bids") || issue.includes("bid")
-          ? "Completa las pedidas. No pueden sumar las bazas disponibles."
-          : `Las bazas conseguidas deben sumar ${currentRound.cards}.`
-      )
-      return
-    }
+    if (!game || !currentRound || !canAdvance) return
     setError("")
-    if (currentRound.status === "bidding") {
-      updateRound(currentRoundIndex, (round) => ({
-        ...round,
-        status: "playing",
-      }))
-      return
-    }
     const next: PochaGame = {
       ...game,
       rounds: game.rounds.map((round, index) =>
@@ -314,36 +307,18 @@ export function HomeScreen() {
     )
   }
 
-  function changeEntry(
-    playerIndex: number,
-    field: "bids" | "tricks",
-    raw: string
-  ) {
-    if (!currentRound) return
-    const value = raw === "" ? null : Number(raw)
-    if (
-      value !== null &&
-      (!Number.isInteger(value) || value < 0 || value > currentRound.cards)
-    )
-      return
-    updateRound(currentRoundIndex, (round) => {
-      const values = [...round[field]]
-      values[playerIndex] = value
-      return { ...round, [field]: values }
-    })
+  function editRound(index: number) {
+    if (!game) return
+    const round = game.rounds[index]
+    if (round.status !== "complete") return
+    setEditingIndex(index)
+    setDraft(round)
+    setError("")
+    correctionDialog.current?.showModal()
   }
 
   async function saveCorrection() {
-    if (!game || editingIndex === null || !draft) return
-    const issue =
-      validateBids(draft, game.players.length) ??
-      validateTricks(draft, game.players.length)
-    if (issue)
-      return setError(
-        "Revisa las pedidas y las conseguidas; estas últimas deben sumar " +
-          draft.cards +
-          "."
-      )
+    if (!game || editingIndex === null || !draft || !canSaveCorrection) return
     const next: PochaGame = {
       ...game,
       rounds: game.rounds.map((round, index) =>
@@ -354,38 +329,43 @@ export function HomeScreen() {
     }
     if (isGameComplete(next) && leaders(next).length === 1)
       next.status = "finished"
-    await persist(next, "Corrección guardada")
-    setEditingIndex(null)
-    setDraft(null)
+    setSavingCorrection(true)
+    await persist(next, "Corrección guardada", () =>
+      correctionDialog.current?.close()
+    )
+    setSavingCorrection(false)
   }
 
-  async function removeGame(target: PochaGame) {
-    if (
-      window.confirm(
-        "¿Exportar una copia de todas las partidas antes de eliminar?"
-      )
-    ) {
-      await exportBackup()
-    }
-    if (
-      !window.confirm(
-        "¿Eliminar esta partida? Esta acción no se puede deshacer."
-      )
-    )
-      return
+  function requestDeletion(target: PochaGame) {
+    setError("")
+    setMessage("")
+    setDeleteTarget(target)
+    deleteDialog.current?.showModal()
+  }
+
+  async function removeGame() {
+    if (!deleteTarget || deleting) return
+    setDeleting(true)
+    setError("")
     try {
-      await deleteGame(target.id, target.revision)
-      setGames((items) => items.filter((item) => item.id !== target.id))
-      if (game?.id === target.id) {
-        setGame(null)
-        gameRef.current = null
-      }
-    } catch {
-      setError("No se pudo eliminar: la partida pudo cambiar en otra pestaña.")
+      await queueRef.current
+      await deleteGame(deleteTarget.id, deleteTarget.revision)
+      setGames((items) => items.filter((item) => item.id !== deleteTarget.id))
+      setMessage("Partida eliminada")
+      deleteDialog.current?.close()
+    } catch (reason) {
+      setError(
+        reason instanceof GameConflictError
+          ? "La partida cambió en otra pestaña. Cierra el diálogo y recarga la lista."
+          : "No se pudo eliminar la partida. Inténtalo de nuevo."
+      )
+    } finally {
+      setDeleting(false)
     }
   }
 
   async function exportBackup() {
+    setError("")
     try {
       const content = exportGames(await listGames())
       const url = URL.createObjectURL(
@@ -432,29 +412,8 @@ export function HomeScreen() {
   else if (game) title = "Marcador"
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-1.5 p-1.5 py-1 sm:gap-1.5 sm:p-1.5">
-      <header className="flex flex-wrap items-center justify-between gap-1.5">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
-            Pocha Score
-          </p>
-          <h1 className="mt-0.5 text-3xl font-bold tracking-tight">{title}</h1>
-        </div>
-        {screen !== "home" || game ? (
-          <button
-            type="button"
-            className={secondary}
-            onClick={() => {
-              setGame(null)
-              gameRef.current = null
-              setScreen("home")
-              setError("")
-            }}
-          >
-            Volver
-          </button>
-        ) : null}
-      </header>
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-1 p-1 sm:p-1.5">
+      <h1 className="sr-only">{title}</h1>
       {error ? (
         <div
           role="alert"
@@ -474,27 +433,86 @@ export function HomeScreen() {
           </button>
         </div>
       ) : null}
-      {message ? (
+      {message && !game && !deleteTarget ? (
         <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
           {message}
         </p>
       ) : null}
 
+      <dialog
+        ref={deleteDialog}
+        className={dialogStyle}
+        aria-labelledby={deleteTitle}
+        onClose={() => setDeleteTarget(null)}
+        onCancel={(event) => {
+          if (deleting) event.preventDefault()
+        }}
+      >
+        <h2 id={deleteTitle} className="font-semibold">
+          ¿Eliminar partida?
+        </h2>
+        {deleteTarget !== null && (
+          <p className="my-1 break-words text-sm text-emerald-100">
+            {deleteTarget.players.map((player) => player.name).join(" · ")}
+            <span className="block text-xs">
+              Inicio {dateTimeLabel(deleteTarget.startedAt)}
+            </span>
+          </p>
+        )}
+        <p className="text-sm">Esta acción no se puede deshacer.</p>
+        <div className="mt-2 flex flex-wrap items-center gap-1">
+          <button
+            type="button"
+            className={`${secondary} px-1 text-xs sm:text-sm`}
+            disabled={deleting}
+            onClick={() => deleteDialog.current?.close()}
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            className={`${secondary} px-1 text-xs sm:text-sm`}
+            disabled={deleting}
+            onClick={() => void exportBackup()}
+          >
+            Exportar copia
+          </button>
+          <button
+            type="button"
+            className="min-h-9 rounded-lg bg-red-300 px-2 text-sm font-semibold text-red-950 hover:bg-red-200 focus-visible:outline-2 focus-visible:outline-red-300 disabled:opacity-50"
+            disabled={deleting}
+            onClick={() => void removeGame()}
+          >
+            Eliminar
+          </button>
+        </div>
+        {deleteTarget && error ? (
+          <p role="alert" className="mt-1 text-sm text-red-300">
+            {error}
+          </p>
+        ) : null}
+        {deleteTarget && message ? (
+          <p role="status" className="mt-1 text-sm text-emerald-300">
+            {message}
+          </p>
+        ) : null}
+      </dialog>
+
       {screen === "create" ? (
-        <form onSubmit={submitConfiguration} className="flex flex-col gap-1.5">
+        <form onSubmit={submitConfiguration} className="flex flex-col gap-1">
           <section className={panel}>
-            <h2 className="text-lg font-semibold">Jugadores y turnos</h2>
-            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-              Ordénalos alrededor de la mesa. El repartidor se elige abajo.
-            </p>
-            <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
+            <h2 className="text-sm font-semibold">
+              Jugadores en orden de juego
+            </h2>
+            <div className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-3">
               {names.map((name, index) => (
                 <label
                   key={playerKeys[index]}
-                  className="flex flex-col gap-0.5 text-sm font-medium"
+                  className="flex min-w-0 flex-col gap-0.5 text-sm font-medium"
                 >
-                  Jugador {index + 1}
+                  <span className="sr-only">Jugador {index + 1}</span>
                   <input
+                    placeholder={`Jugador ${index + 1}`}
                     required
                     maxLength={32}
                     value={name}
@@ -505,12 +523,12 @@ export function HomeScreen() {
                         )
                       )
                     }
-                    className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                    className={field}
                   />
                 </label>
               ))}
             </div>
-            <div className="mt-0.5 flex flex-wrap items-end gap-1.5">
+            <div className="mt-1 flex flex-wrap items-center gap-1">
               {names.length < 6 ? (
                 <button
                   type="button"
@@ -545,14 +563,14 @@ export function HomeScreen() {
                   Quitar último
                 </button>
               ) : null}
-              <label className="flex flex-col gap-0.5 text-sm font-medium">
-                Primer repartidor
+              <label className="flex min-w-0 flex-1 basis-56 items-center gap-1 text-sm font-medium">
+                <span className="shrink-0">Primer repartidor</span>
                 <select
                   value={dealerIndex}
                   onChange={(event) =>
                     setDealerIndex(Number(event.target.value))
                   }
-                  className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                  className={`${field} flex-1`}
                 >
                   {names.map((name, index) => (
                     <option key={playerKeys[index]} value={index}>
@@ -564,19 +582,19 @@ export function HomeScreen() {
             </div>
           </section>
           <section className={panel}>
-            <h2 className="text-lg font-semibold">Secuencia de rondas</h2>
-            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-              Baraja española de 40 cartas
-              {names.length === 3 ? ", sin doses" : ""}. Puedes reducir el
-              máximo según vuestra mesa.
-            </p>
-            <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-              <label className="flex flex-col gap-0.5 text-sm font-medium">
+            <div className="flex items-center justify-between gap-1 text-sm">
+              <h2 className="font-semibold">Secuencia de rondas</h2>
+              <span className="text-xs text-emerald-100/85">
+                40 cartas{names.length === 3 ? ", sin doses" : ""}
+              </span>
+            </div>
+            <div className="mt-1 grid gap-1 sm:grid-cols-2 sm:gap-x-4">
+              <label className="flex min-w-0 items-center justify-between gap-1 text-sm font-medium">
                 Máximo de cartas
                 <select
                   value={maximum}
                   onChange={(event) => setMaximum(Number(event.target.value))}
-                  className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                  className={`${field} w-28`}
                 >
                   {Array.from(
                     { length: defaultMaximumByPlayers[names.length] },
@@ -589,21 +607,13 @@ export function HomeScreen() {
                 </select>
               </label>
               {[
-                [
-                  "Repeticiones de una carta al inicio",
-                  openingRepeats,
-                  setOpeningRepeats,
-                ],
-                ["Repeticiones del máximo", maximumRepeats, setMaximumRepeats],
-                [
-                  "Repeticiones de una carta al final",
-                  closingRepeats,
-                  setClosingRepeats,
-                ],
+                ["Inicio · 1 carta", openingRepeats, setOpeningRepeats],
+                ["Máximo · repeticiones", maximumRepeats, setMaximumRepeats],
+                ["Final · 1 carta", closingRepeats, setClosingRepeats],
               ].map(([label, value, setter]) => (
                 <div
                   key={String(label)}
-                  className="flex flex-col gap-0.5 text-sm font-medium"
+                  className="flex min-w-0 items-center justify-between gap-1 text-sm font-medium"
                 >
                   <span>{String(label)}</span>
                   <NumberStepper
@@ -621,7 +631,7 @@ export function HomeScreen() {
             </div>
             <button
               type="button"
-              className={`${secondary} mt-0.5`}
+              className={`${secondary} mt-1`}
               onClick={() => {
                 try {
                   setPreview(
@@ -642,7 +652,7 @@ export function HomeScreen() {
               Previsualizar secuencia
             </button>
             {preview ? (
-              <p className="mt-0.5 rounded-xl bg-emerald-50 p-1.5 text-sm leading-5 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+              <p className="mt-1 rounded-lg bg-white/5 p-2 text-sm leading-5 text-emerald-100">
                 {preview.length} rondas · {preview.join(" · ")} bazas
               </p>
             ) : null}
@@ -655,82 +665,74 @@ export function HomeScreen() {
 
       {screen === "home" && !game ? (
         <>
-          <section
-            className={
-              panel +
-              " bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950 dark:to-zinc-900"
-            }
-          >
-            <p className="text-sm leading-5 text-zinc-700 dark:text-zinc-300">
-              Anota las bazas de cada ronda y deja que Pocha Score lleve la
-              cuenta. Tus partidas se guardan en este dispositivo.
-            </p>
-            <button
-              type="button"
-              className={`${primary} mt-0.5`}
-              onClick={() => {
-                setNames(["Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4"])
-                setPlayerKeys(
-                  Array.from({ length: 4 }, () => crypto.randomUUID())
-                )
-                setDealerIndex(0)
-                setMaximum(10)
-                setOpeningRepeats(4)
-                setMaximumRepeats(4)
-                setClosingRepeats(4)
-                setPreview(null)
-                setScreen("create")
-              }}
-            >
-              Crear partida
-            </button>
-          </section>
-          {loading ? <p role="status">Cargando partidas…</p> : null}
-          <section>
-            <h2 className="mb-0.5 text-xl font-semibold">En curso</h2>
+          <section className={panel}>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-semibold">
+                <span className="size-2 rounded-full bg-emerald-300" />
+                En curso
+              </h2>
+              <button
+                type="button"
+                className={`${primary} text-sm`}
+                onClick={() => {
+                  setNames(["Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4"])
+                  setPlayerKeys(
+                    Array.from({ length: 4 }, () => crypto.randomUUID())
+                  )
+                  setDealerIndex(0)
+                  setMaximum(10)
+                  setOpeningRepeats(4)
+                  setMaximumRepeats(4)
+                  setClosingRepeats(4)
+                  setPreview(null)
+                  setScreen("create")
+                }}
+              >
+                Crear partida
+              </button>
+            </div>
+            {loading ? (
+              <p role="status" className="mt-2 text-sm">
+                Cargando partidas…
+              </p>
+            ) : null}
             {activeGames.length === 0 && !loading ? (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-2 text-sm text-emerald-100/85">
                 Todavía no hay partidas en curso.
               </p>
             ) : (
-              <div className="grid gap-1.5 sm:grid-cols-2">
+              <div className="mt-1 grid gap-1 sm:grid-cols-2">
                 {activeGames.map((item) => (
-                  <button
-                    type="button"
+                  <GameRow
                     key={item.id}
-                    onClick={() => void openGame(item.id)}
-                    className={`${panel} text-left transition hover:border-emerald-500`}
-                  >
-                    <span className="font-semibold">
-                      {item.players.map((player) => player.name).join(" · ")}
-                    </span>
-                    <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
-                      Ronda {item.rounds.length} de {item.schedule.length} ·{" "}
-                      Inicio {dateTimeLabel(item.startedAt)}
-                    </span>
-                  </button>
+                    game={item}
+                    started={dateTimeLabel(item.startedAt)}
+                    finished={dateLabel(item.updatedAt)}
+                    onOpen={openGame}
+                    onDelete={requestDeletion}
+                  />
                 ))}
               </div>
             )}
           </section>
-          <div className="flex flex-wrap gap-1.5">
+          <div className={`${panel} grid grid-cols-3 gap-1`}>
             <button
               type="button"
-              className={secondary}
+              className={`${secondary} px-1 text-xs sm:text-sm`}
               onClick={() => setScreen("history")}
             >
-              Ver historial ({finishedGames.length})
+              Historial ({finishedGames.length})
             </button>
             <button
               type="button"
-              className={secondary}
+              className={`${secondary} px-1 text-xs sm:text-sm`}
               onClick={() => void exportBackup()}
             >
               Exportar copia
             </button>
             <button
               type="button"
-              className={secondary}
+              className={`${secondary} px-1 text-xs sm:text-sm`}
               onClick={() => fileRef.current?.click()}
             >
               Importar copia
@@ -744,335 +746,143 @@ export function HomeScreen() {
               aria-label="Seleccionar copia de seguridad"
             />
           </div>
-          <p className="text-xs leading-5 text-zinc-500">
-            Las partidas pertenecen a este navegador y pueden perderse si borras
-            los datos del sitio. Exporta una copia para guardarla fuera del
-            dispositivo.
+          <p className="px-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+            Las partidas se guardan en este navegador. Exporta una copia antes
+            de borrar los datos del sitio.
           </p>
         </>
       ) : null}
 
       {screen === "history" ? (
-        <section className="flex flex-col gap-1.5">
+        <section className="flex flex-col gap-1">
           {finishedGames.length === 0 ? (
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
               Las partidas terminadas aparecerán aquí.
             </p>
           ) : (
-            finishedGames.map((item) => {
-              const scores = gameTotals(item)
-              const high = Math.max(...scores)
-              return (
-                <article key={item.id} className={panel}>
-                  <button
-                    type="button"
-                    className="w-full text-left"
-                    onClick={() => void openGame(item.id)}
-                  >
-                    <span className="font-semibold">
-                      {item.players.map((player) => player.name).join(" · ")}
-                    </span>
-                    <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
-                      Inicio {dateTimeLabel(item.startedAt)} · Fin{" "}
-                      {dateLabel(item.updatedAt)} · Ganador
-                      {scores.filter((score) => score === high).length > 1
-                        ? "es"
-                        : ""}
-                      :{" "}
-                      {item.players
-                        .filter((_, index) => scores[index] === high)
-                        .map((player) => player.name)
-                        .join(", ")}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`${secondary} mt-0.5`}
-                    onClick={() => void removeGame(item)}
-                  >
-                    Eliminar partida
-                  </button>
-                </article>
-              )
-            })
+            <div className={`${panel} grid gap-1 sm:grid-cols-2`}>
+              {finishedGames.map((item) => (
+                <GameRow
+                  key={item.id}
+                  game={item}
+                  started={dateTimeLabel(item.startedAt)}
+                  finished={dateLabel(item.updatedAt)}
+                  onOpen={openGame}
+                  onDelete={requestDeletion}
+                />
+              ))}
+            </div>
           )}
         </section>
       ) : null}
 
       {screen === "home" && game ? (
         <>
-          {currentRound ? (
-            <>
+          <div
+            className={`grid gap-1 ${currentRound ? "lg:grid-cols-2 lg:items-start" : ""}`}
+          >
+            {currentRound ? (
               <section className={panel}>
-                <div className="flex flex-wrap items-baseline justify-between gap-1.5">
-                  <h2 className="text-xl font-bold">
-                    Ronda {currentRoundIndex + 1}{" "}
-                    <span className="text-sm font-medium text-zinc-500">
-                      de {game.schedule.length}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+                    <span className="size-2 rounded-full bg-emerald-300" />
+                    Ronda {currentRoundIndex + 1}/{game.schedule.length}
+                    <span className="text-emerald-300">
+                      {currentRound.cards}{" "}
+                      {currentRound.cards === 1 ? "baza" : "bazas"}
                     </span>
                   </h2>
-                  <p className="font-semibold text-emerald-800 dark:text-emerald-300">
-                    {currentRound.cards}{" "}
-                    {currentRound.cards === 1 ? "baza" : "bazas"}
-                  </p>
-                </div>
-                <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                  Reparte {game.players[currentRound.dealerIndex].name}. Pide
-                  primero{" "}
-                  {
-                    game.players[
-                      (currentRound.dealerIndex + 1) % game.players.length
-                    ].name
-                  }
-                  ; el repartidor pide último.
-                </p>
-              </section>
-              <section className={panel}>
-                <div className="flex items-start justify-between gap-1.5">
-                  <div>
-                    <h2 className="text-lg font-semibold">
-                      {currentRound.status === "bidding"
-                        ? "Bazas pedidas"
-                        : "Bazas conseguidas"}
-                    </h2>
-                    <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                      {currentRound.status === "bidding"
-                        ? `La suma de las pedidas no puede coincidir con las bazas de la ronda.${dealerForbiddenBid !== null && dealerForbiddenBid >= 0 && dealerForbiddenBid <= currentRound.cards ? ` El repartidor no puede pedir ${dealerForbiddenBid}.` : ""}`
-                        : `Las conseguidas deben sumar ${currentRound.cards}.`}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-zinc-100 px-1.5 py-1 text-sm font-semibold dark:bg-zinc-800">
-                    {(currentRound.status === "bidding"
-                      ? currentRound.bids
-                      : currentRound.tricks
-                    ).reduce<number>(
-                      (sum, value) => sum + (value ?? 0),
-                      0
-                    )}{" "}
-                    / {currentRound.cards}
+                  <span className="min-w-0 break-words text-sm text-emerald-100/85">
+                    Reparte {game.players[currentRound.dealerIndex].name}
                   </span>
                 </div>
-                <div className="mt-0.5 flex flex-col gap-1.5">
-                  {biddingOrder(
-                    currentRound.dealerIndex,
-                    game.players.length
-                  ).map((playerIndex) => {
-                    const player = game.players[playerIndex]
-                    const values =
-                      currentRound.status === "bidding"
-                        ? currentRound.bids
-                        : currentRound.tricks
-                    return (
-                      <div
-                        key={player.id}
-                        className="grid grid-cols-[1fr_auto] items-center gap-1.5 rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-800"
-                      >
-                        <span className="font-medium">
-                          {player.name}
-                          {playerIndex === currentRound.dealerIndex &&
-                          currentRound.status === "bidding" ? (
-                            <span className="ml-1 text-xs text-zinc-500">
-                              reparte · último
-                            </span>
-                          ) : null}
-                        </span>
-                        <NumberStepper
-                          label={`${player.name}: ${currentRound.status === "bidding" ? "bazas pedidas" : "bazas conseguidas"}`}
-                          value={values[playerIndex]}
-                          min={0}
-                          max={currentRound.cards}
-                          onChange={(value) =>
-                            changeEntry(
-                              playerIndex,
-                              currentRound.status === "bidding"
-                                ? "bids"
-                                : "tricks",
-                              value === null ? "" : String(value)
-                            )
-                          }
-                        />
-                      </div>
-                    )
-                  })}
-                </div>
+                <RoundEditor
+                  round={currentRound}
+                  players={game.players}
+                  onChange={updateRound}
+                />
                 <button
                   type="button"
-                  className={`${primary} mt-0.5 w-full sm:w-auto`}
+                  className={`${primary} mt-1 w-full`}
+                  disabled={!canAdvance}
                   onClick={() => void advanceRound()}
                 >
-                  {currentRound.status === "bidding"
-                    ? "Guardar pedidas"
-                    : "Cerrar ronda"}
+                  Cerrar ronda
                 </button>
               </section>
-            </>
-          ) : null}
-          <section className={panel}>
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <h2 className="text-lg font-semibold">Clasificación</h2>
-              <span className="text-sm text-zinc-500">
-                {message || "Acumulado"}
-              </span>
+            ) : null}
+            <div className="grid min-w-0 gap-1">
+              <Standings
+                key={game.id}
+                players={game.players}
+                progress={progress}
+                message={message}
+              />
+              <RoundTable key={game.id} game={game} onEdit={editRound} />
             </div>
-            <ol className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-              {game.players
-                .map((player, index) => ({ player, score: totals[index] }))
-                .sort((a, b) => b.score - a.score)
-                .map(({ player, score }, index) => (
-                  <li
-                    key={player.id}
-                    className="flex items-center justify-between rounded-lg bg-zinc-50 px-1.5 py-1 dark:bg-zinc-800"
-                  >
-                    <span>
-                      {index + 1}. {player.name}
-                    </span>
-                    <strong className="tabular-nums">{score}</strong>
-                  </li>
-                ))}
-            </ol>
-          </section>
-          <section className={panel}>
-            <h2 className="text-lg font-semibold">Rondas anotadas</h2>
-            <div className="mt-0.5 overflow-x-auto">
-              <table className="w-full min-w-[36rem] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                    <th className="py-1 pr-1">#</th>
-                    {game.players.map((player) => (
-                      <th key={player.id} className="px-1.5 py-1">
-                        {player.name}
-                      </th>
-                    ))}
-                    <th className="py-1 pl-1">Editar</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {game.rounds.map((round, index) => (
-                    <tr
-                      key={round.id}
-                      className="border-b border-zinc-100 dark:border-zinc-800"
-                    >
-                      <th className="py-1 pr-1 font-medium">
-                        {index + 1} · {round.cards}
-                      </th>
-                      {game.players.map((player, playerIndex) => {
-                        const score = roundScores(round, game.players.length)[
-                          playerIndex
-                        ]
-                        return (
-                          <td
-                            key={player.id}
-                            className="px-1.5 py-1 tabular-nums"
-                          >
-                            {round.status === "complete"
-                              ? round.bids[playerIndex] +
-                                " / " +
-                                round.tricks[playerIndex] +
-                                " · " +
-                                (score > 0 ? "+" : "") +
-                                score
-                              : "En curso"}
-                          </td>
-                        )
-                      })}
-                      <td className="py-1 pl-1">
-                        {round.status === "complete" ? (
-                          <button
-                            type="button"
-                            className="underline"
-                            onClick={() => {
-                              setEditingIndex(index)
-                              setDraft(structuredClone(round))
-                              setError("")
-                            }}
-                          >
-                            Editar
-                          </button>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-          {editingIndex !== null && draft ? (
-            <section className={`${panel} border-amber-400`}>
-              <h2 className="text-lg font-semibold">
-                Corregir ronda {editingIndex + 1}
-              </h2>
-              <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-                {game.players.map((player, index) => (
-                  <div
-                    key={player.id}
-                    className="grid grid-cols-[minmax(3.5rem,1fr)_auto_auto] items-center gap-0.5"
-                  >
-                    <span className="text-sm font-medium">{player.name}</span>
-                    {(["bids", "tricks"] as const).map((field) => (
-                      <NumberStepper
-                        key={field}
-                        label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
-                        value={draft[field][index]}
-                        min={0}
-                        max={draft.cards}
-                        onChange={(value) => {
-                          setDraft({
-                            ...draft,
-                            [field]: draft[field].map((item, i) =>
-                              i === index ? value : item
-                            ),
-                          })
-                        }}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <p className="mt-0.5 text-xs text-zinc-500">
-                Los campos aparecen como pedidas / conseguidas.
-              </p>
-              <div className="mt-0.5 flex gap-1.5">
-                <button
-                  type="button"
-                  className={primary}
-                  onClick={() => void saveCorrection()}
-                >
-                  Guardar corrección
-                </button>
-                <button
-                  type="button"
-                  className={secondary}
-                  onClick={() => {
-                    setEditingIndex(null)
-                    setDraft(null)
-                    setError("")
-                  }}
-                >
-                  Cancelar
-                </button>
-              </div>
-            </section>
-          ) : null}
-          <button
-            type="button"
-            className={`${secondary} self-start`}
-            onClick={() => void removeGame(game)}
+          </div>
+          <dialog
+            ref={correctionDialog}
+            aria-labelledby={correctionTitle}
+            className={dialogStyle}
+            onCancel={(event) => {
+              if (savingCorrection) event.preventDefault()
+            }}
+            onClose={() => {
+              setEditingIndex(null)
+              setDraft(null)
+            }}
           >
-            Eliminar partida
-          </button>
+            {editingIndex !== null && draft ? (
+              <fieldset disabled={savingCorrection} className="grid gap-1">
+                <h2 id={correctionTitle} className="font-semibold">
+                  Corregir ronda {editingIndex + 1} · {draft.cards}{" "}
+                  {draft.cards === 1 ? "baza" : "bazas"}
+                </h2>
+                <RoundEditor
+                  round={draft}
+                  players={game.players}
+                  onChange={setDraft}
+                />
+                {error ? (
+                  <p role="alert" className="text-sm text-red-300">
+                    {error}
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    className={primary}
+                    disabled={!canSaveCorrection}
+                    onClick={() => void saveCorrection()}
+                  >
+                    Guardar corrección
+                  </button>
+                  <button
+                    type="button"
+                    className={secondary}
+                    onClick={() => {
+                      correctionDialog.current?.close()
+                      setError("")
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </fieldset>
+            ) : null}
+          </dialog>
           {isGameComplete(game) &&
           leadersList.length > 1 &&
           game.status === "active" ? (
             <section className={`${panel} border-amber-400`}>
-              <h2 className="text-lg font-semibold">
+              <h2 className="font-semibold">
                 Empate entre{" "}
                 {leadersList
                   .map((index) => game.players[index].name)
                   .join(", ")}
               </h2>
-              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-0.5 text-sm text-emerald-100/85">
                 Comparte la victoria o juega una ronda de desempate con una
                 carta.
               </p>
@@ -1096,8 +906,8 @@ export function HomeScreen() {
           ) : null}
           {game.status === "finished" ? (
             <section className={`${panel} border-emerald-500`}>
-              <h2 className="text-xl font-bold">Partida terminada</h2>
-              <p className="mt-0.5">
+              <p className="text-sm">
+                <strong>Partida terminada · </strong>
                 {leadersList
                   .map((index) => game.players[index].name)
                   .join(", ")}{" "}

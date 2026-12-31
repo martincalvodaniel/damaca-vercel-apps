@@ -150,7 +150,10 @@ async function call(
 }
 
 async function save(token: string, entry: Record<string, unknown>) {
-  const response = await call("tools/call", token, entry)
+  const response = await call("tools/call", token, {
+    topics: ["Capture fixture"],
+    ...entry,
+  })
   assert.equal(response.status, 200)
   const payload = await response.json()
   assert.ok(payload.result?.structuredContent, JSON.stringify(payload))
@@ -159,6 +162,7 @@ async function save(token: string, entry: Record<string, unknown>) {
     articleId: string
     canonicalUrl: string
     detailUrl: string
+    topics: { label: string; status: string }[]
   }
 }
 
@@ -265,6 +269,10 @@ try {
   )
   assert.equal(captures.filter((item) => item.status === "created").length, 1)
   assert.equal(new Set(captures.map((item) => item.articleId)).size, 1)
+  assert.equal(
+    captures.filter(({ topics }) => topics[0]?.status === "created").length,
+    1
+  )
   const [article] = captures
   const partial = await save(token, {
     url,
@@ -331,7 +339,11 @@ try {
     headers: { cookie: second.cookie },
   })
   assert.equal(notOwned.status, 404)
-  const other = await save(otherToken, { url, accessStatus: "unavailable" })
+  const other = await save(otherToken, {
+    url,
+    accessStatus: "unavailable",
+    topics: ["Personal topic"],
+  })
   assert.notEqual(other.articleId, article.articleId)
   for (let index = 0; index < 21; index += 1) {
     await saveArticle(first.ownerId, {
@@ -341,6 +353,7 @@ try {
       source: "Fixture source",
       publishedAt: "2026-11-15T15:00:00.000Z",
       accessStatus: "full",
+      topics: ["Pagination"],
     })
   }
   const otherOwnerFixture = await saveArticle(second.ownerId, {
@@ -350,6 +363,7 @@ try {
     source: "Fixture source",
     publishedAt: "2026-11-15T15:00:00.000Z",
     accessStatus: "full",
+    topics: ["Personal topic"],
   })
   const libraryUrl = `${origin}/?q=Pagination&author=A.+Writer&source=Fixture+source&access=full&publishedTo=2026-11-15&sort=title`
   const firstPage = await fetch(libraryUrl, {
@@ -510,7 +524,7 @@ try {
     .collection("articles")
     .updateOne(
       { ownerId: first.ownerId, canonicalUrl: url },
-      { $set: { proposedTopics: ["Engineering"] } }
+      { $set: { proposedTopics: ["Engineering"] }, $unset: { topicIds: "" } }
     )
   const withTopics = await save(token, {
     url: "https://example.com/topic-fixture",
@@ -759,6 +773,7 @@ try {
   const readerWrite = await invoke(reader, "save_article", {
     url: "https://example.com/readonly-attempt",
     accessStatus: "unavailable",
+    topics: ["Capture fixture"],
   })
   assert.equal(readerWrite.isError, true)
   assert.match(readerWrite._meta["mcp/www_authenticate"][0], /articles:write/)
@@ -986,6 +1001,7 @@ try {
       language,
       accessStatus: "full",
       summary: "Filter fixture",
+      topics: ["Filter fixture"],
     })
     assert.equal(
       await updateArticleReading(first.ownerId, saved.articleId, 0, {
@@ -1108,6 +1124,7 @@ try {
       personalNotes: "Personal Shorts notes",
       favorite: true,
     },
+    $unset: { topicIds: "" },
   })
   const legacyShort = await invoke(reader, "get_article", { url: short })
   assert.equal(legacyShort.structuredContent.article.id, shortCapture.articleId)
@@ -1116,16 +1133,27 @@ try {
     url: `${short}?si=fixture`,
     accessStatus: "partial",
     accessNotes: "Another preview",
+    topics: ["Artificial intelligence", "ENGINEERING", "Shorts fixture"],
   })
-  assert.equal(equalAccess.status, "already_exists")
+  assert.equal(equalAccess.status, "updated")
   assert.equal(equalAccess.articleId, shortCapture.articleId)
+  assert.deepEqual(equalAccess.topics, [
+    { label: "Engineering", status: "reused" },
+    { label: "Shorts fixture", status: "created" },
+  ])
   const upgradedShort = await save(token, {
     url: short,
     accessStatus: "full",
     title: "Recapture title",
+    topics: ["Unused recapture topic"],
   })
   assert.equal(upgradedShort.status, "updated")
   assert.equal(upgradedShort.articleId, shortCapture.articleId)
+  assert.deepEqual(upgradedShort.topics, [
+    { label: "Engineering", status: "preserved" },
+    { label: "Shorts fixture", status: "preserved" },
+  ])
+  assert.deepEqual(await vocabularyFor(token, "Unused recapture topic"), [])
   const originalVariant = await save(token, {
     url: sharedShort,
     accessStatus: "unavailable",
@@ -1134,8 +1162,12 @@ try {
   const otherShort = await save(otherToken, {
     url: short,
     accessStatus: "unavailable",
+    topics: ["Shorts fixture"],
   })
   assert.notEqual(otherShort.articleId, shortCapture.articleId)
+  assert.deepEqual(otherShort.topics, [
+    { label: "Shorts fixture", status: "created" },
+  ])
   assert.equal(
     await articleCollection.countDocuments({
       ownerId: first.ownerId,
@@ -1148,6 +1180,77 @@ try {
   assert.equal(storedShort?.title, "Manually edited Shorts title")
   assert.equal(storedShort?.personalNotes, "Personal Shorts notes")
   assert.equal(storedShort?.favorite, true)
+  assert.deepEqual(
+    (await invoke(reader, "get_article", { id: shortCapture.articleId }))
+      .structuredContent.article.topics,
+    ["Engineering", "Shorts fixture"]
+  )
+
+  const missingTopicsUrl = "https://example.com/source-needs-a-topic"
+  const missingTopics = await invoke(token, "save_article", {
+    url: missingTopicsUrl,
+    accessStatus: "unavailable",
+  })
+  assert.equal(missingTopics.isError, true)
+  assert.match(missingTopics.content[0].text, /ask the user to choose one/)
+  assert.equal(
+    await articleCollection.countDocuments({ canonicalUrl: missingTopicsUrl }),
+    0
+  )
+  const chosenTopics = await vocabularyFor(token, "artificial intelligence")
+  assert.equal(chosenTopics[0]?.label, "Engineering")
+  const classified = await save(token, {
+    url: missingTopicsUrl,
+    accessStatus: "unavailable",
+    topics: ["Artificial intelligence"],
+  })
+  assert.deepEqual(classified.topics, [
+    { label: "Engineering", status: "reused" },
+  ])
+
+  await articleCollection.updateOne(shortIdentity, {
+    $set: { topicIds: [], editedFields: ["title", "topicIds"] },
+  })
+  const restore = {
+    url: short,
+    accessStatus: "full",
+    topics: ["Restore fixture"],
+  }
+  const needsApproval = await invoke(token, "save_article", restore)
+  assert.equal(needsApproval.isError, true)
+  assert.match(needsApproval.content[0].text, /explicit approval/)
+  assert.deepEqual(await vocabularyFor(token, "Restore fixture"), [])
+  const restored = await save(token, { ...restore, restoreTopics: true })
+  assert.equal(restored.articleId, shortCapture.articleId)
+  assert.deepEqual(restored.topics, [
+    { label: "Restore fixture", status: "created" },
+  ])
+
+  const rejectedCaptureUrl = "https://example.com/rejected-article-write"
+  await db.command({
+    collMod: "articles",
+    validator: { canonicalUrl: { $ne: rejectedCaptureUrl } },
+  })
+  try {
+    const rejected = await invoke(token, "save_article", {
+      url: rejectedCaptureUrl,
+      accessStatus: "full",
+      topics: ["Rolled back fixture"],
+    })
+    assert.equal(rejected.isError, true)
+    assert.equal(
+      await articleCollection.countDocuments({
+        canonicalUrl: rejectedCaptureUrl,
+      }),
+      0
+    )
+    assert.deepEqual(await vocabularyFor(token, "Rolled back fixture"), [])
+  } finally {
+    await db.command({ collMod: "articles", validator: {} })
+  }
+  console.info(
+    "Verified required topics, catalog reuse, confirmed restoration and atomic rollback."
+  )
   console.info("Verified owner-scoped Shorts recapture and legacy identity.")
 
   await revokeUserAccess("reader@example.com")
