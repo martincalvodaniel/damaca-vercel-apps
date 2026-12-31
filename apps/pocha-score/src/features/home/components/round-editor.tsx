@@ -31,7 +31,7 @@ export function RoundEditor({ round, players, onChange }: RoundEditorProps) {
   const order = biddingOrder(round.dealerIndex, playerCount)
 
   return (
-    <div className="grid gap-1 text-sm tabular-nums">
+    <div className="grid gap-1 text-sm tabular-nums [&_input]:[appearance:textfield] [&_input::-webkit-inner-spin-button]:appearance-none [&_input::-webkit-outer-spin-button]:appearance-none">
       <div
         role="status"
         className="flex flex-wrap items-center gap-1 font-semibold"
