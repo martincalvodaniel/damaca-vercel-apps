@@ -21,7 +21,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
   useEffect(() => {
     if (!panel.current) return
     const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width - 24)
+      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width - 16)
     })
     observer.observe(panel.current)
     return () => observer.disconnect()
@@ -88,7 +88,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
 
   return (
     <details ref={panel} className={`group ${scorePanel}`}>
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 px-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <span className="size-2 rounded-full bg-emerald-300" />
         Progreso por rondas
         <span className="ml-auto text-sm font-normal text-emerald-100">
@@ -100,11 +100,11 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
         />
       </summary>
       {last === 0 ? (
-        <p className="px-3 pb-3 text-sm text-emerald-100">
+        <p className="px-2 pb-2 text-sm text-emerald-100">
           Cierra la primera ronda para ver el progreso.
         </p>
       ) : (
-        <div className="px-3 pb-3">
+        <div className="px-2 pb-2">
           <div className="flex items-center gap-2">
             <strong className="mr-auto text-sm">
               {round ? `Ronda ${round} de ${last}` : "Inicio"}
@@ -212,14 +212,14 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
             value={round}
             onChange={selectRound}
           />
-          <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-0.5 sm:grid-cols-2">
             {players.map((player, index) => {
               const total = progress[round][index]
               const delta = total - (progress[round - 1]?.[index] ?? 0)
               return (
                 <li
                   key={player.id}
-                  className="flex items-center gap-2 rounded-lg bg-white/5 px-2 py-1 text-sm tabular-nums"
+                  className="flex items-center gap-1.5 rounded-lg bg-white/5 px-1.5 py-0.5 text-sm tabular-nums"
                 >
                   <span
                     className="size-2.5 shrink-0 rounded-full"

@@ -12,7 +12,7 @@ export function ThemeSettings() {
     [save]
   )
   return (
-    <section className="mb-0.5 rounded-xl border border-zinc-200 bg-white p-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <section className="rounded-xl border border-zinc-200 bg-white p-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex items-center justify-between gap-1.5">
         <label htmlFor={id} className="font-medium">
           Tema
@@ -22,7 +22,7 @@ export function ThemeSettings() {
           value={theme}
           disabled={loading}
           onChange={handleThemeChange}
-          className="min-h-10 rounded-lg border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+          className="min-h-9 rounded-lg border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
         >
           <option value="system">Sistema</option>
           <option value="light">Claro</option>

@@ -9,7 +9,7 @@ type StandingsProps = {
 }
 
 const columns =
-  "grid grid-cols-[minmax(0,1fr)_6.5rem_2.5rem] items-center gap-2 px-2 sm:grid-cols-[minmax(0,1fr)_6.5rem_3.25rem]"
+  "grid grid-cols-[minmax(0,1fr)_6.5rem_2.5rem] items-center gap-1 px-1.5 sm:grid-cols-[minmax(0,1fr)_6.5rem_3.25rem]"
 
 export function Standings({ players, progress, message }: StandingsProps) {
   const totals = progress[progress.length - 1]
@@ -23,23 +23,21 @@ export function Standings({ players, progress, message }: StandingsProps) {
     .sort((a, b) => b.score - a.score)
 
   return (
-    <section className={`${scorePanel} p-3`}>
-      <div className="flex flex-wrap items-center justify-between gap-1">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <span className="size-2 rounded-full bg-emerald-300" />
-          Clasificación
-        </h2>
-        <span role="status" className="text-sm text-emerald-100">
-          {message}
-        </span>
+    <section className={`${scorePanel} p-1.5`}>
+      <div className={`${columns} mb-1 text-xs text-emerald-100`}>
+        <div className="flex items-center gap-2">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-white">
+            <span className="size-2 rounded-full bg-emerald-300" />
+            Clasificación
+          </h2>
+          <span role="status" className="sr-only sm:not-sr-only">
+            {message}
+          </span>
+        </div>
+        <span className="text-center">Racha</span>
+        <span className="text-right">Total</span>
       </div>
-      <div
-        className={`${columns} mt-2 mb-1 text-right text-xs text-emerald-100`}
-      >
-        <span className="col-start-2 text-center">Racha</span>
-        <span>Total</span>
-      </div>
-      <ol className="grid gap-1 tabular-nums">
+      <ol className="grid gap-0.5 tabular-nums">
         {ranking.map(({ player, score, color, streak }, index) => {
           const positive = streak.points > 0
           const signedPoints = positive
@@ -48,12 +46,12 @@ export function Standings({ players, progress, message }: StandingsProps) {
           return (
             <li
               key={player.id}
-              className={`${columns} min-h-10 rounded-lg bg-white/5 py-1`}
+              className={`${columns} min-h-8 rounded-lg bg-white/5 py-0.5`}
             >
-              <div className="flex min-w-0 items-center gap-2">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <span className="text-sm text-zinc-300">{index + 1}.</span>
                 <span
-                  className="size-2.5 shrink-0 rounded-full"
+                  className="size-2 shrink-0 rounded-full"
                   style={{ backgroundColor: color }}
                 />
                 <span className="min-w-0 break-words text-sm font-medium">
@@ -62,7 +60,7 @@ export function Standings({ players, progress, message }: StandingsProps) {
               </div>
               {streak.rounds > 0 ? (
                 <span
-                  className={`justify-self-center whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold ${positive ? "bg-emerald-400/10 text-emerald-300" : "bg-red-400/10 text-red-300"}`}
+                  className={`justify-self-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-sm font-semibold ${positive ? "bg-emerald-400/10 text-emerald-300" : "bg-red-400/10 text-red-300"}`}
                 >
                   <span className="sr-only">
                     Racha de {streak.rounds}{" "}
@@ -76,7 +74,7 @@ export function Standings({ players, progress, message }: StandingsProps) {
               ) : (
                 <span className="text-center text-zinc-400">—</span>
               )}
-              <strong className="text-right text-lg" style={{ color }}>
+              <strong className="text-right text-base" style={{ color }}>
                 {score}
               </strong>
             </li>
