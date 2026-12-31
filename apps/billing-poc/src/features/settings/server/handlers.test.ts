@@ -63,14 +63,14 @@ describe("user preferences API", () => {
 
   it("persists per authenticated email across new sessions and isolates users", async () => {
     const { handlers, stored, setEmail } = setup()
-    const saved = await handlers.PUT(request({ theme: "olive" }))
+    const saved = await handlers.PUT(request({ theme: "orange" }))
     expect(saved.status).toBe(200)
-    expect(await saved.json()).toEqual({ theme: "olive" })
+    expect(await saved.json()).toEqual({ theme: "orange" })
     setEmail("bob@example.com")
     expect(await (await handlers.GET()).json()).toEqual({ theme: "original" })
     await handlers.PUT(request({ theme: "original" }))
     setEmail(" alice@example.COM ")
-    expect(await (await handlers.GET()).json()).toEqual({ theme: "olive" })
+    expect(await (await handlers.GET()).json()).toEqual({ theme: "orange" })
     expect(stored.size).toBe(2)
     expect(stored.get("bob@example.com")).toEqual({ theme: "original" })
   })

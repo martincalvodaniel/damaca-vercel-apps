@@ -3,7 +3,8 @@
 /* The original palette is pinned to the Tailwind values used by main at 11a5f3e.
    Components keep their utility names; palettes define semantic roles only. */
 :root,
-[data-theme-sample="original"] {
+[data-theme-sample="original"],
+[data-theme-sample="orange"] {
   --background: #ffffff;
   --foreground: #171717;
   --palette-surface: #ffffff;
@@ -354,6 +355,34 @@
   --palette-attention-950: #241610;
 }
 
+:root:has([data-palette="orange"]),
+[data-theme-sample="orange"] {
+  --background: #fff8f1;
+  --foreground: #2d211b;
+  --palette-neutral-50: #fff8f1;
+  --palette-neutral-100: #f9efe5;
+  --palette-neutral-200: #ecded2;
+  --palette-neutral-300: #d9c8ba;
+  --palette-neutral-400: #ac998b;
+  --palette-neutral-500: #796658;
+  --palette-neutral-600: #655246;
+  --palette-neutral-700: #503f34;
+  --palette-neutral-800: #392c24;
+  --palette-neutral-900: #2d211b;
+  --palette-neutral-950: #1c1511;
+  --palette-primary-50: #fff4e8;
+  --palette-primary-100: #ffe6cc;
+  --palette-primary-200: #ffce99;
+  --palette-primary-300: #ffae60;
+  --palette-primary-400: #ff9038;
+  --palette-primary-500: #d95f00;
+  --palette-primary-600: #c45100;
+  --palette-primary-700: #a53e00;
+  --palette-primary-800: #843400;
+  --palette-primary-900: #652b08;
+  --palette-primary-950: #3e1a05;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -364,6 +393,12 @@
     --background: #171614;
     --foreground: #f3f1ed;
     --palette-neutral-500: #a5a097;
+  }
+
+  :root:has([data-palette="orange"]) {
+    --background: #1c1511;
+    --foreground: #f9efe5;
+    --palette-neutral-500: #ac998b;
   }
 }
 

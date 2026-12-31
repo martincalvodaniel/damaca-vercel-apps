@@ -1,4 +1,4 @@
-export const THEME_IDS = ["original", "olive"] as const
+export const THEME_IDS = ["original", "olive", "orange"] as const
 
 export type ThemeId = (typeof THEME_IDS)[number]
 

@@ -8,7 +8,7 @@ import ThemeSettings from "./ThemeSettings"
 import { UserThemeProvider } from "./UserThemeProvider"
 
 describe("user theme rendering", () => {
-  it.each(["original", "olive"] as ThemeId[])(
+  it.each(["original", "olive", "orange"] as ThemeId[])(
     "renders the persisted %s palette and selected sample card in the initial HTML",
     (theme) => {
       const html = renderToStaticMarkup(
@@ -29,11 +29,13 @@ describe("user theme rendering", () => {
       expect(html).toMatch(
         new RegExp(`<input[^>]+checked=""[^>]+value="${theme}"`)
       )
-      expect(html.match(/type="radio"/g)).toHaveLength(2)
+      expect(html.match(/type="radio"/g)).toHaveLength(3)
       expect(html).toContain('data-theme-sample="original"')
       expect(html).toContain('data-theme-sample="olive"')
+      expect(html).toContain('data-theme-sample="orange"')
       expect(html).toContain("Original")
       expect(html).toContain("Oliva y terracota")
+      expect(html).toContain("Naranja")
       expect(html).toContain("aria-describedby=")
     }
   )

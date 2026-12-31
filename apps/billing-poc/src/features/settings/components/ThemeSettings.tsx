@@ -9,6 +9,7 @@ import { useUserTheme } from "./UserThemeProvider"
 const THEME_LABELS: Record<ThemeId, string> = {
   original: "Original",
   olive: "Oliva y terracota",
+  orange: "Naranja",
 }
 
 export default function ThemeSettings() {
@@ -44,11 +45,11 @@ export default function ThemeSettings() {
         <legend className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
           Tema
         </legend>
-        <div className="mt-3 grid max-w-xl grid-cols-2 gap-2 sm:gap-3">
+        <div className="mt-3 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {THEME_IDS.map((option) => (
             <label
               key={option}
-              className="flex min-w-0 cursor-pointer flex-col gap-2 rounded-lg border border-zinc-300 p-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 has-checked:border-blue-600 has-checked:bg-blue-50 has-focus-visible:ring-2 has-focus-visible:ring-blue-500 has-focus-visible:ring-offset-2 has-disabled:cursor-wait sm:p-3 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:has-checked:border-blue-400 dark:has-checked:bg-blue-950"
+              className="flex min-w-0 cursor-pointer flex-col gap-2 rounded-lg border border-zinc-300 p-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 has-checked:border-blue-600 has-checked:bg-blue-50 has-focus-visible:ring-2 has-focus-visible:ring-blue-500 has-focus-visible:ring-offset-2 has-disabled:cursor-wait last:odd:col-span-2 sm:p-3 sm:last:odd:col-span-1 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:has-checked:border-blue-400 dark:has-checked:bg-blue-950"
             >
               <span
                 aria-hidden="true"
