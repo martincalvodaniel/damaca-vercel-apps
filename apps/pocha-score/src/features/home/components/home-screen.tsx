@@ -2,8 +2,8 @@
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { RoundPreview } from "@/features/game/components/round-preview"
 import { RoundTable } from "@/features/game/components/round-table"
-import { ScoreChart } from "@/features/game/components/score-chart"
 import {
   playerColors,
   scorePanel,
@@ -1063,14 +1063,10 @@ export function HomeScreen() {
             ) : null}
             <div className="grid min-w-0 gap-1">
               <Standings
-                players={game.players}
-                progress={progress}
-                message={message}
-              />
-              <ScoreChart
                 key={game.id}
                 players={game.players}
                 progress={progress}
+                message={message}
               />
               <RoundTable key={game.id} game={game} onEdit={editRound} />
             </div>
@@ -1093,41 +1089,49 @@ export function HomeScreen() {
                   Corregir ronda {editingIndex + 1} · {draft.cards}{" "}
                   {draft.cards === 1 ? "baza" : "bazas"}
                 </h2>
+                <RoundPreview round={draft} playerCount={playerCount} />
                 <div className="grid gap-1">
-                  {game.players.map((player, index) => (
-                    <div
-                      key={player.id}
-                      className="grid grid-cols-[auto_auto] items-center justify-between gap-1 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
-                    >
-                      <span className="col-span-2 break-words text-sm font-medium sm:col-span-1">
-                        {player.name}
-                      </span>
-                      {(["bids", "tricks"] as const).map((field) => (
-                        <NumberStepper
-                          key={field}
-                          label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
-                          value={draft[field][index]}
-                          min={0}
-                          max={draft.cards}
-                          onChange={(value) => {
-                            setDraft({
-                              ...draft,
-                              [field]: draft[field].map((item, i) =>
-                                i === index ? value : item
-                              ),
-                            })
-                          }}
-                        />
-                      ))}
-                    </div>
-                  ))}
+                  {game.players.map((player, index) => {
+                    const score = possibleScore(draft, index)
+                    const hit = score !== null && score > 0
+                    return (
+                      <div
+                        key={player.id}
+                        className="grid grid-cols-[auto_auto] items-center justify-between gap-1 rounded-lg bg-white/5 px-1.5 py-1 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+                      >
+                        <div className="col-span-2 flex min-w-0 items-center justify-between gap-1 sm:col-span-1 sm:flex-col sm:items-start sm:gap-0">
+                          <span className="min-w-0 break-words text-sm font-medium">
+                            {player.name}
+                          </span>
+                          <span
+                            className={`shrink-0 text-xs font-semibold tabular-nums ${score === null ? "text-zinc-300" : hit ? "text-emerald-300" : "text-red-300"}`}
+                          >
+                            {score === null
+                              ? "Pendiente"
+                              : `${hit ? "Acierto +" : "Fallo "}${score} pts`}
+                          </span>
+                        </div>
+                        {(["bids", "tricks"] as const).map((field) => (
+                          <NumberStepper
+                            key={field}
+                            label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
+                            value={draft[field][index]}
+                            min={0}
+                            max={draft.cards}
+                            onChange={(value) => {
+                              setDraft({
+                                ...draft,
+                                [field]: draft[field].map((item, i) =>
+                                  i === index ? value : item
+                                ),
+                              })
+                            }}
+                          />
+                        ))}
+                      </div>
+                    )
+                  })}
                 </div>
-                <p className="mt-0.5 text-xs text-emerald-100/85">
-                  Pedidas / conseguidas.{" "}
-                  {draft.bids.includes(null) || draft.tricks.includes(null)
-                    ? "Completa todos los campos."
-                    : `Las pedidas deben sumar una cantidad distinta de ${draft.cards} y las conseguidas deben sumar ${draft.cards}.`}
-                </p>
                 {error ? (
                   <p role="alert" className="text-sm text-red-300">
                     {error}

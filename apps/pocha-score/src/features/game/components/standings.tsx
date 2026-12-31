@@ -1,5 +1,6 @@
 import { currentStreak } from "@/features/game/lib/rules"
 import type { Player } from "@/schemas/game"
+import { ScoreChart } from "./score-chart"
 import { playerColors, scorePanel } from "./score-style"
 
 type StandingsProps = {
@@ -23,7 +24,7 @@ export function Standings({ players, progress, message }: StandingsProps) {
     .sort((a, b) => b.score - a.score)
 
   return (
-    <section className={`${scorePanel} p-1.5`}>
+    <section className={`${scorePanel} px-1.5 pt-1.5`}>
       <div className={`${columns} mb-1 text-xs text-emerald-100`}>
         <div className="flex items-center gap-2">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-white">
@@ -81,6 +82,7 @@ export function Standings({ players, progress, message }: StandingsProps) {
           )
         })}
       </ol>
+      <ScoreChart players={players} progress={progress} />
     </section>
   )
 }

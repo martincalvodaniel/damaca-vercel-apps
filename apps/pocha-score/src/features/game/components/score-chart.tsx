@@ -2,7 +2,7 @@ import { IconButton } from "@damaca/ui/icon-button"
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { Player } from "@/schemas/game"
 
-import { playerColors, scorePanel } from "./score-style"
+import { playerColors } from "./score-style"
 
 const control =
   "grid size-9 place-items-center rounded-lg border border-white/20 text-xl hover:bg-white/10 disabled:opacity-40"
@@ -87,9 +87,8 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
   }, [])
 
   return (
-    <details ref={panel} className={`group ${scorePanel}`}>
-      <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 px-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-        <span className="size-2 rounded-full bg-emerald-300" />
+    <details ref={panel} className="group mt-1 border-t border-white/10">
+      <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 px-1.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         Progreso por rondas
         <span className="ml-auto text-sm font-normal text-emerald-100">
           Puntos
@@ -100,11 +99,11 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
         />
       </summary>
       {last === 0 ? (
-        <p className="px-2 pb-2 text-sm text-emerald-100">
+        <p className="px-2 pb-1 text-sm text-emerald-100">
           Cierra la primera ronda para ver el progreso.
         </p>
       ) : (
-        <div className="px-2 pb-2">
+        <div className="px-2 pb-1">
           <div className="flex items-center gap-2">
             <strong className="mr-auto text-sm">
               {round ? `Ronda ${round} de ${last}` : "Inicio"}
