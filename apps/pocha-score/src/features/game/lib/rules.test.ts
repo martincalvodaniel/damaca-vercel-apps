@@ -3,6 +3,7 @@ import {
   biddingOrder,
   createRound,
   createSchedule,
+  currentStreak,
   gameTotals,
   leaders,
   scoreProgress,
@@ -63,6 +64,26 @@ it("rejects bids that sum to the tricks and tricks with an incorrect total", () 
   expect(validateTricks(round, 3)).toContain("must add up")
 })
 
+it("counts only the latest consecutive gains or losses, even across zero", () => {
+  const progress = [
+    [0, 0],
+    [-5, 10],
+    [-10, 5],
+    [5, -5],
+    [15, -10],
+  ]
+  expect(currentStreak(progress.slice(0, 1), 0)).toEqual({
+    rounds: 0,
+    points: 0,
+  })
+  expect(currentStreak(progress, 0)).toEqual({ rounds: 2, points: 25 })
+  expect(currentStreak(progress, 1)).toEqual({ rounds: 3, points: -20 })
+  expect(currentStreak(progress.slice(0, 3), 0)).toEqual({
+    rounds: 2,
+    points: -10,
+  })
+})
+
 it("recalculates cumulative scores and reports every tied leader", () => {
   const round = createRound(1, 0, 3)
   round.bids = [0, 0, 0]
@@ -101,4 +122,8 @@ it("recalculates cumulative scores and reports every tied leader", () => {
   ])
   second.bids = [1, 1, 0]
   expect(gameTotals(ongoing)).toEqual([-10, 25, 20])
+  expect(currentStreak(scoreProgress(ongoing), 0)).toEqual({
+    rounds: 2,
+    points: -10,
+  })
 })

@@ -2,14 +2,8 @@ import { IconButton } from "@damaca/ui/icon-button"
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { Player } from "@/schemas/game"
 
-const colors = [
-  "#5ee8bd",
-  "#ffba62",
-  "#81bfff",
-  "#ff8db6",
-  "#c5a5ff",
-  "#e2ed7b",
-]
+import { playerColors, scorePanel } from "./score-style"
+
 const control =
   "grid size-9 place-items-center rounded-lg border border-white/20 text-xl hover:bg-white/10 disabled:opacity-40"
 
@@ -93,10 +87,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
   }, [])
 
   return (
-    <details
-      ref={panel}
-      className="group rounded-xl border border-emerald-900/30 bg-linear-to-br from-[#0c302c] to-[#101e2c] text-white shadow-sm"
-    >
+    <details ref={panel} className={`group ${scorePanel}`}>
       <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 font-semibold [&::-webkit-details-marker]:hidden">
         <span className="size-2 rounded-full bg-emerald-300" />
         Progreso por rondas
@@ -193,7 +184,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
                   .map((row, i) => `${x(start + i)},${y(row[index])}`)
                   .join(" ")}
                 fill="none"
-                stroke={colors[index]}
+                stroke={playerColors[index]}
                 strokeWidth={2.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -205,7 +196,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
                 cx={x(round)}
                 cy={y(progress[round][index])}
                 r={5}
-                fill={colors[index]}
+                fill={playerColors[index]}
                 stroke="#102829"
                 strokeWidth={2}
               />
@@ -232,7 +223,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
                 >
                   <span
                     className="size-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: colors[index] }}
+                    style={{ backgroundColor: playerColors[index] }}
                   />
                   <span className="mr-auto min-w-0 break-words">
                     {player.name}
@@ -245,7 +236,7 @@ export function ScoreChart({ players, progress }: ScoreChartProps) {
                   )}
                   <strong
                     className="text-base"
-                    style={{ color: colors[index] }}
+                    style={{ color: playerColors[index] }}
                   >
                     {total}
                   </strong>

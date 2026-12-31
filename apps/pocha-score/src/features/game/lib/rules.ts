@@ -82,6 +82,21 @@ export function scoreProgress(game: PochaGame) {
   return progress
 }
 
+export function currentStreak(progress: number[][], playerIndex: number) {
+  const last = progress.length - 1
+  let rounds = 0
+  let points = 0
+  for (let index = last; index > 0; index--) {
+    const change =
+      progress[index][playerIndex] - progress[index - 1][playerIndex]
+    if (change === 0 || (rounds > 0 && Math.sign(change) !== Math.sign(points)))
+      break
+    points += change
+    rounds++
+  }
+  return { rounds, points }
+}
+
 export function gameTotals(game: PochaGame) {
   const progress = scoreProgress(game)
   return progress[progress.length - 1]

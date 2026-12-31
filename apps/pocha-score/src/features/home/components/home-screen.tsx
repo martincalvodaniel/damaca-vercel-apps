@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { ScoreChart } from "@/features/game/components/score-chart"
+import { Standings } from "@/features/game/components/standings"
 import {
   biddingOrder,
   createRound,
@@ -1029,30 +1030,11 @@ export function HomeScreen() {
               </section>
             </>
           ) : null}
-          <section className={panel}>
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <h2 className="text-lg font-semibold">Clasificación</h2>
-              <span role="status" className="text-sm text-zinc-500">
-                {message || "Acumulado"}
-              </span>
-            </div>
-            <ol className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-              {game.players
-                .map((player, index) => ({ player, score: totals[index] }))
-                .sort((a, b) => b.score - a.score)
-                .map(({ player, score }, index) => (
-                  <li
-                    key={player.id}
-                    className="flex items-center justify-between rounded-lg bg-zinc-50 px-1.5 py-1 dark:bg-zinc-800"
-                  >
-                    <span>
-                      {index + 1}. {player.name}
-                    </span>
-                    <strong className="tabular-nums">{score}</strong>
-                  </li>
-                ))}
-            </ol>
-          </section>
+          <Standings
+            players={game.players}
+            progress={progress}
+            message={message}
+          />
           <ScoreChart
             key={game.id}
             players={game.players}
