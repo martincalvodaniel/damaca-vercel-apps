@@ -4,6 +4,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { RoundTable } from "@/features/game/components/round-table"
 import { ScoreChart } from "@/features/game/components/score-chart"
+import {
+  playerColors,
+  scorePanel,
+} from "@/features/game/components/score-style"
 import { Standings } from "@/features/game/components/standings"
 import {
   biddingOrder,
@@ -33,12 +37,14 @@ import {
 import type { PochaGame, PochaRound } from "@/schemas/game"
 
 type Screen = "home" | "create" | "history"
-const panel =
-  "rounded-xl border border-zinc-200 bg-white p-1.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-1.5"
+const panel = `${scorePanel} p-2.5`
 const primary =
-  "inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-700 px-1.5 py-1 font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-emerald-600 disabled:opacity-50"
+  "inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-300 px-3 py-1 font-semibold text-emerald-950 hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-45"
 const secondary =
-  "inline-flex min-h-10 items-center justify-center rounded-lg border border-zinc-300 px-1.5 py-1.5 font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-3 dark:border-zinc-700 dark:hover:bg-zinc-800"
+  "inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+const field =
+  "min-h-10 min-w-0 rounded-lg border border-white/15 bg-black/20 px-2 text-base text-white [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-emerald-300"
+const dialogStyle = `${scorePanel} m-auto max-h-[90dvh] w-[min(96vw,28rem)] p-3 shadow-xl backdrop:bg-zinc-950/60`
 const dateLabel = (date: string) =>
   new Intl.DateTimeFormat("es-ES", { dateStyle: "medium" }).format(
     new Date(date)
@@ -60,8 +66,8 @@ function roundHint(round: PochaRound, playerCount: number) {
     )
     const forbidden = round.cards - otherBids
     const dealerHint =
-      forbidden >= 0 ? ` El repartidor no puede pedir ${forbidden}.` : ""
-    return `Las pedidas deben sumar una cantidad distinta de ${round.cards}.${dealerHint}`
+      forbidden >= 0 ? ` Repartidor, evita el ${forbidden}.` : ""
+    return `Las pedidas no pueden sumar ${round.cards}.${dealerHint}`
   }
   if (validateBids(round, playerCount))
     return "Revisa las pedidas antes de cerrar la ronda."
@@ -131,7 +137,9 @@ export function HomeScreen() {
       setGame(null)
       gameRef.current = null
       setScreen("home")
+      setMessage("")
       setError("")
+      window.scrollTo(0, 0)
     }
     window.addEventListener("pocha:home", returnToHome)
     return () => window.removeEventListener("pocha:home", returnToHome)
@@ -144,6 +152,7 @@ export function HomeScreen() {
       gameRef.current = result
       revisionsRef.current[result.id] = result.revision
       setGame(result)
+      window.scrollTo(0, 0)
       setScreen("home")
       setMessage("")
       setError("")
@@ -293,6 +302,7 @@ export function HomeScreen() {
       gameRef.current = created
       revisionsRef.current[created.id] = 0
       setGame(created)
+      window.scrollTo(0, 0)
       setScreen("home")
       setPreview(null)
       setMessage("Partida creada")
@@ -487,28 +497,7 @@ export function HomeScreen() {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-1.5 p-1.5 py-1 sm:gap-1.5 sm:p-1.5">
-      <header className="flex flex-wrap items-center justify-between gap-1.5">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
-            Pocha Score
-          </p>
-          <h1 className="mt-0.5 text-3xl font-bold tracking-tight">{title}</h1>
-        </div>
-        {screen !== "home" || game ? (
-          <button
-            type="button"
-            className={secondary}
-            onClick={() => {
-              setGame(null)
-              gameRef.current = null
-              setScreen("home")
-              setError("")
-            }}
-          >
-            Volver
-          </button>
-        ) : null}
-      </header>
+      <h1 className="sr-only">{title}</h1>
       {error ? (
         <div
           role="alert"
@@ -537,15 +526,15 @@ export function HomeScreen() {
       {screen === "create" ? (
         <form onSubmit={submitConfiguration} className="flex flex-col gap-1.5">
           <section className={panel}>
-            <h2 className="text-lg font-semibold">Jugadores y turnos</h2>
-            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-              Ordénalos alrededor de la mesa. El repartidor se elige abajo.
+            <h2 className="font-semibold">Jugadores y turnos</h2>
+            <p className="mt-0.5 text-sm text-emerald-100/85">
+              En orden de juego alrededor de la mesa.
             </p>
-            <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
+            <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {names.map((name, index) => (
                 <label
                   key={playerKeys[index]}
-                  className="flex flex-col gap-0.5 text-sm font-medium"
+                  className="flex min-w-0 flex-col gap-0.5 text-sm font-medium"
                 >
                   Jugador {index + 1}
                   <input
@@ -559,12 +548,12 @@ export function HomeScreen() {
                         )
                       )
                     }
-                    className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                    className={field}
                   />
                 </label>
               ))}
             </div>
-            <div className="mt-0.5 flex flex-wrap items-end gap-1.5">
+            <div className="mt-2 flex flex-wrap items-end gap-1.5">
               {names.length < 6 ? (
                 <button
                   type="button"
@@ -599,14 +588,14 @@ export function HomeScreen() {
                   Quitar último
                 </button>
               ) : null}
-              <label className="flex flex-col gap-0.5 text-sm font-medium">
+              <label className="flex min-w-0 flex-1 basis-36 flex-col gap-0.5 text-sm font-medium">
                 Primer repartidor
                 <select
                   value={dealerIndex}
                   onChange={(event) =>
                     setDealerIndex(Number(event.target.value))
                   }
-                  className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                  className={field}
                 >
                   {names.map((name, index) => (
                     <option key={playerKeys[index]} value={index}>
@@ -618,19 +607,19 @@ export function HomeScreen() {
             </div>
           </section>
           <section className={panel}>
-            <h2 className="text-lg font-semibold">Secuencia de rondas</h2>
-            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+            <h2 className="font-semibold">Secuencia de rondas</h2>
+            <p className="mt-0.5 text-sm text-emerald-100/85">
               Baraja española de 40 cartas
               {names.length === 3 ? ", sin doses" : ""}. Puedes reducir el
               máximo según vuestra mesa.
             </p>
             <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-              <label className="flex flex-col gap-0.5 text-sm font-medium">
+              <label className="flex min-w-0 flex-col gap-0.5 text-sm font-medium">
                 Máximo de cartas
                 <select
                   value={maximum}
                   onChange={(event) => setMaximum(Number(event.target.value))}
-                  className="min-h-10 rounded-xl border border-zinc-300 bg-transparent px-1.5 dark:border-zinc-700"
+                  className={field}
                 >
                   {Array.from(
                     { length: defaultMaximumByPlayers[names.length] },
@@ -657,7 +646,7 @@ export function HomeScreen() {
               ].map(([label, value, setter]) => (
                 <div
                   key={String(label)}
-                  className="flex flex-col gap-0.5 text-sm font-medium"
+                  className="flex min-w-0 flex-col gap-0.5 text-sm font-medium"
                 >
                   <span>{String(label)}</span>
                   <NumberStepper
@@ -696,7 +685,7 @@ export function HomeScreen() {
               Previsualizar secuencia
             </button>
             {preview ? (
-              <p className="mt-0.5 rounded-xl bg-emerald-50 p-1.5 text-sm leading-5 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+              <p className="mt-1 rounded-lg bg-white/5 p-2 text-sm leading-5 text-emerald-100">
                 {preview.length} rondas · {preview.join(" · ")} bazas
               </p>
             ) : null}
@@ -709,56 +698,62 @@ export function HomeScreen() {
 
       {screen === "home" && !game ? (
         <>
-          <section
-            className={
-              panel +
-              " bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950 dark:to-zinc-900"
-            }
-          >
-            <p className="text-sm leading-5 text-zinc-700 dark:text-zinc-300">
-              Anota las bazas de cada ronda y deja que Pocha Score lleve la
-              cuenta. Tus partidas se guardan en este dispositivo.
-            </p>
-            <button
-              type="button"
-              className={`${primary} mt-0.5`}
-              onClick={() => {
-                setNames(["Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4"])
-                setPlayerKeys(
-                  Array.from({ length: 4 }, () => crypto.randomUUID())
-                )
-                setDealerIndex(0)
-                setMaximum(10)
-                setOpeningRepeats(4)
-                setMaximumRepeats(4)
-                setClosingRepeats(4)
-                setPreview(null)
-                setScreen("create")
-              }}
-            >
-              Crear partida
-            </button>
-          </section>
-          {loading ? <p role="status">Cargando partidas…</p> : null}
-          <section>
-            <h2 className="mb-0.5 text-xl font-semibold">En curso</h2>
+          <section className={panel}>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-semibold">
+                <span className="size-2 rounded-full bg-emerald-300" />
+                En curso
+              </h2>
+              <button
+                type="button"
+                className={`${primary} text-sm`}
+                onClick={() => {
+                  setNames(["Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4"])
+                  setPlayerKeys(
+                    Array.from({ length: 4 }, () => crypto.randomUUID())
+                  )
+                  setDealerIndex(0)
+                  setMaximum(10)
+                  setOpeningRepeats(4)
+                  setMaximumRepeats(4)
+                  setClosingRepeats(4)
+                  setPreview(null)
+                  setScreen("create")
+                }}
+              >
+                Crear partida
+              </button>
+            </div>
+            {loading ? (
+              <p role="status" className="mt-2 text-sm">
+                Cargando partidas…
+              </p>
+            ) : null}
             {activeGames.length === 0 && !loading ? (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-2 text-sm text-emerald-100/85">
                 Todavía no hay partidas en curso.
               </p>
             ) : (
-              <div className="grid gap-1.5 sm:grid-cols-2">
+              <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                 {activeGames.map((item) => (
                   <button
                     type="button"
                     key={item.id}
                     onClick={() => void openGame(item.id)}
-                    className={`${panel} text-left transition hover:border-emerald-500`}
+                    className="min-w-0 rounded-lg bg-white/5 p-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-emerald-300"
                   >
-                    <span className="font-semibold">
-                      {item.players.map((player) => player.name).join(" · ")}
+                    <span className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
+                      {item.players.map((player, index) => (
+                        <span
+                          className="min-w-0 break-words"
+                          key={player.id}
+                          style={{ color: playerColors[index] }}
+                        >
+                          {player.name}
+                        </span>
+                      ))}
                     </span>
-                    <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
+                    <span className="mt-1 block break-words text-sm text-emerald-100/85">
                       Ronda {item.rounds.length} de {item.schedule.length} ·{" "}
                       Inicio {dateTimeLabel(item.startedAt)}
                     </span>
@@ -767,10 +762,10 @@ export function HomeScreen() {
               </div>
             )}
           </section>
-          <div className="flex flex-wrap gap-1.5">
+          <div className={`${panel} grid grid-cols-2 gap-1.5 sm:grid-cols-3`}>
             <button
               type="button"
-              className={secondary}
+              className={`${secondary} col-span-2 sm:col-span-1`}
               onClick={() => setScreen("history")}
             >
               Ver historial ({finishedGames.length})
@@ -798,7 +793,7 @@ export function HomeScreen() {
               aria-label="Seleccionar copia de seguridad"
             />
           </div>
-          <p className="text-xs leading-5 text-zinc-500">
+          <p className="px-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">
             Las partidas pertenecen a este navegador y pueden perderse si borras
             los datos del sitio. Exporta una copia para guardarla fuera del
             dispositivo.
@@ -820,13 +815,21 @@ export function HomeScreen() {
                 <article key={item.id} className={panel}>
                   <button
                     type="button"
-                    className="w-full text-left"
+                    className="w-full text-left focus-visible:outline-2 focus-visible:outline-emerald-300"
                     onClick={() => void openGame(item.id)}
                   >
-                    <span className="font-semibold">
-                      {item.players.map((player) => player.name).join(" · ")}
+                    <span className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
+                      {item.players.map((player, index) => (
+                        <span
+                          className="min-w-0 break-words"
+                          key={player.id}
+                          style={{ color: playerColors[index] }}
+                        >
+                          {player.name}
+                        </span>
+                      ))}
                     </span>
-                    <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
+                    <span className="mt-1 block break-words text-sm text-emerald-100/85">
                       Inicio {dateTimeLabel(item.startedAt)} · Fin{" "}
                       {dateLabel(item.updatedAt)} · Ganador
                       {scores.filter((score) => score === high).length > 1
@@ -856,216 +859,214 @@ export function HomeScreen() {
       {screen === "home" && game ? (
         <>
           {currentRound ? (
-            <>
-              <section className={panel}>
-                <div className="flex flex-wrap items-baseline justify-between gap-1.5">
-                  <h2 className="text-xl font-bold">
-                    Ronda {currentRoundIndex + 1}{" "}
-                    <span className="text-sm font-medium text-zinc-500">
-                      de {game.schedule.length}
-                    </span>
+            <section className={panel}>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 font-semibold">
+                  <span className="size-2 rounded-full bg-emerald-300" />
+                  Ronda {currentRoundIndex + 1}
+                  <span className="text-sm font-normal text-emerald-100/85">
+                    de {game.schedule.length}
+                  </span>
+                </h2>
+                <span className="text-sm font-semibold text-emerald-300">
+                  {currentRound.cards}{" "}
+                  {currentRound.cards === 1 ? "baza" : "bazas"}
+                </span>
+              </div>
+              <p className="mt-1 break-words text-sm text-emerald-100/85">
+                Reparte {game.players[currentRound.dealerIndex].name}
+                {currentRound.status === "bidding" && (
+                  <>
+                    {" "}
+                    · Pide primero{" "}
+                    {
+                      game.players[(currentRound.dealerIndex + 1) % playerCount]
+                        .name
+                    }
+                  </>
+                )}
+              </p>
+              <div className="mt-2 flex items-start justify-between gap-2 border-t border-white/10 pt-2">
+                <div>
+                  <h2
+                    ref={currentEntry}
+                    tabIndex={-1}
+                    className="font-semibold"
+                  >
+                    {currentRound.status === "bidding"
+                      ? "Bazas pedidas"
+                      : "Bazas conseguidas"}
                   </h2>
-                  <p className="font-semibold text-emerald-800 dark:text-emerald-300">
-                    {currentRound.cards}{" "}
-                    {currentRound.cards === 1 ? "baza" : "bazas"}
+                  <p className="mt-0.5 text-sm text-emerald-100/85">
+                    {roundHint(currentRound, playerCount)}
                   </p>
                 </div>
-                <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                  Reparte {game.players[currentRound.dealerIndex].name}. Pide
-                  primero{" "}
-                  {
-                    game.players[
-                      (currentRound.dealerIndex + 1) % game.players.length
-                    ].name
-                  }
-                  ; el repartidor pide último.
-                </p>
-              </section>
-              <section className={panel}>
-                <div className="flex items-start justify-between gap-1.5">
-                  <div>
-                    <h2
-                      ref={currentEntry}
-                      tabIndex={-1}
-                      className="text-lg font-semibold"
-                    >
-                      {currentRound.status === "bidding"
-                        ? "Bazas pedidas"
-                        : "Bazas conseguidas"}
-                    </h2>
-                    <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                      {roundHint(currentRound, playerCount)}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-zinc-100 px-1.5 py-1 text-sm font-semibold dark:bg-zinc-800">
-                    {(currentRound.status === "bidding"
-                      ? currentRound.bids
-                      : currentRound.tricks
-                    ).reduce<number>(
-                      (sum, value) => sum + (value ?? 0),
-                      0
-                    )}{" "}
-                    / {currentRound.cards}
+                <span className="shrink-0 rounded-full bg-white/10 px-2 py-1 text-sm font-semibold tabular-nums text-emerald-100">
+                  {(currentRound.status === "bidding"
+                    ? currentRound.bids
+                    : currentRound.tricks
+                  ).reduce<number>((sum, value) => sum + (value ?? 0), 0)}{" "}
+                  / {currentRound.cards}
+                </span>
+              </div>
+              {currentRound.status === "playing" && (
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    className={`${secondary} my-1 text-emerald-300`}
+                    onClick={() => {
+                      setBidDraft(currentRound)
+                      bidDialog.current?.showModal()
+                    }}
+                  >
+                    Editar pedidas
+                  </button>
+                  <span className="text-xs text-emerald-100/85">
+                    Puntos provisionales
                   </span>
                 </div>
-                {currentRound.status === "playing" && (
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      className={`${secondary} my-1 text-sm text-emerald-700 dark:text-emerald-300`}
-                      onClick={() => {
-                        setBidDraft(currentRound)
-                        bidDialog.current?.showModal()
-                      }}
+              )}
+              <div className="mt-0.5 flex flex-col gap-1.5">
+                {biddingOrder(
+                  currentRound.dealerIndex,
+                  game.players.length
+                ).map((playerIndex) => {
+                  const player = game.players[playerIndex]
+                  const score = possibleScore(currentRound, playerIndex)
+                  const values =
+                    currentRound.status === "bidding"
+                      ? currentRound.bids
+                      : currentRound.tricks
+                  return (
+                    <div
+                      key={player.id}
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 rounded-lg bg-white/5 px-2 py-1.5"
                     >
-                      Editar pedidas
-                    </button>
-                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                      Puntos provisionales
-                    </span>
-                  </div>
-                )}
-                <div className="mt-0.5 flex flex-col gap-1.5">
-                  {biddingOrder(
-                    currentRound.dealerIndex,
-                    game.players.length
-                  ).map((playerIndex) => {
-                    const player = game.players[playerIndex]
-                    const score = possibleScore(currentRound, playerIndex)
-                    const values =
-                      currentRound.status === "bidding"
-                        ? currentRound.bids
-                        : currentRound.tricks
-                    return (
+                      <span className="min-w-0 break-words font-medium">
+                        <span
+                          className="mr-2 inline-block size-2.5 rounded-full"
+                          style={{ backgroundColor: playerColors[playerIndex] }}
+                        />
+                        {player.name}
+                        {currentRound.status === "playing" && (
+                          <span className="block text-sm text-emerald-100/85">
+                            Pidió {currentRound.bids[playerIndex] ?? "—"}
+                            <span
+                              className={`ml-2 font-semibold tabular-nums ${score !== null && score < 0 ? "text-red-300" : "text-emerald-300"}`}
+                            >
+                              {score !== null && score > 0 ? "+" : ""}
+                              {score ?? "—"} pts
+                            </span>
+                          </span>
+                        )}
+                        {playerIndex === currentRound.dealerIndex &&
+                        currentRound.status === "bidding" ? (
+                          <span className="ml-1 text-xs text-emerald-100/85">
+                            último
+                          </span>
+                        ) : null}
+                      </span>
+                      <NumberStepper
+                        label={`${player.name}: ${currentRound.status === "bidding" ? "bazas pedidas" : "bazas conseguidas"}`}
+                        value={values[playerIndex]}
+                        min={0}
+                        max={currentRound.cards}
+                        onChange={(value) =>
+                          changeEntry(
+                            playerIndex,
+                            currentRound.status === "bidding"
+                              ? "bids"
+                              : "tricks",
+                            value === null ? "" : String(value)
+                          )
+                        }
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+              <button
+                type="button"
+                className={`${primary} mt-2 w-full`}
+                disabled={!canAdvance}
+                onClick={() => void advanceRound()}
+              >
+                {currentRound.status === "bidding"
+                  ? "Guardar pedidas"
+                  : "Cerrar ronda"}
+              </button>
+              <dialog
+                ref={bidDialog}
+                aria-labelledby={bidTitle}
+                className={dialogStyle}
+                onClose={() => setBidDraft(null)}
+                onCancel={(event) => {
+                  if (savingBids) event.preventDefault()
+                }}
+              >
+                <h2 id={bidTitle} className="text-lg font-bold">
+                  Pedidas · Ronda {currentRoundIndex + 1}
+                </h2>
+                {bidDraft !== null && (
+                  <fieldset disabled={savingBids} className="grid gap-2">
+                    <p className="text-sm text-emerald-100/85">
+                      {bidDraft.bids.includes(null)
+                        ? "Completa las pedidas de todos los jugadores."
+                        : `La suma debe ser distinta de ${bidDraft.cards}.`}
+                    </p>
+                    {biddingOrder(
+                      bidDraft.dealerIndex,
+                      game.players.length
+                    ).map((index) => (
                       <div
-                        key={player.id}
-                        className="grid grid-cols-[1fr_auto] items-center gap-1.5 rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-800"
+                        key={game.players[index].id}
+                        className="flex items-center justify-between gap-2"
                       >
                         <span className="min-w-0 break-words font-medium">
-                          {player.name}
-                          {currentRound.status === "playing" && (
-                            <span className="block text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                              Pidió {currentRound.bids[playerIndex] ?? "—"}
-                              <span
-                                className={`ml-2 tabular-nums ${score !== null && score < 0 ? "text-red-700 dark:text-red-300" : ""}`}
-                              >
-                                {score !== null && score > 0 ? "+" : ""}
-                                {score ?? "—"} pts
-                              </span>
-                            </span>
-                          )}
-                          {playerIndex === currentRound.dealerIndex &&
-                          currentRound.status === "bidding" ? (
-                            <span className="ml-1 text-xs text-zinc-500">
-                              reparte · último
-                            </span>
-                          ) : null}
+                          {game.players[index].name}
                         </span>
                         <NumberStepper
-                          label={`${player.name}: ${currentRound.status === "bidding" ? "bazas pedidas" : "bazas conseguidas"}`}
-                          value={values[playerIndex]}
+                          label={`${game.players[index].name}: bazas pedidas`}
+                          value={bidDraft.bids[index]}
                           min={0}
-                          max={currentRound.cards}
-                          onChange={(value) =>
-                            changeEntry(
-                              playerIndex,
-                              currentRound.status === "bidding"
-                                ? "bids"
-                                : "tricks",
-                              value === null ? "" : String(value)
-                            )
-                          }
+                          max={bidDraft.cards}
+                          onChange={(value) => {
+                            setBidDraft({
+                              ...bidDraft,
+                              bids: bidDraft.bids.map((bid, i) =>
+                                i === index ? value : bid
+                              ),
+                            })
+                          }}
                         />
                       </div>
-                    )
-                  })}
-                </div>
-                <button
-                  type="button"
-                  className={`${primary} mt-0.5 w-full sm:w-auto`}
-                  disabled={!canAdvance}
-                  onClick={() => void advanceRound()}
-                >
-                  {currentRound.status === "bidding"
-                    ? "Guardar pedidas"
-                    : "Cerrar ronda"}
-                </button>
-                <dialog
-                  ref={bidDialog}
-                  aria-labelledby={bidTitle}
-                  className="m-auto max-h-[90dvh] w-[min(94vw,26rem)] rounded-2xl bg-white p-3 text-zinc-900 shadow-xl backdrop:bg-zinc-950/60 dark:bg-zinc-900 dark:text-white"
-                  onClose={() => setBidDraft(null)}
-                  onCancel={(event) => {
-                    if (savingBids) event.preventDefault()
-                  }}
-                >
-                  <h2 id={bidTitle} className="text-lg font-bold">
-                    Pedidas · Ronda {currentRoundIndex + 1}
-                  </h2>
-                  {bidDraft !== null && (
-                    <fieldset disabled={savingBids} className="grid gap-2">
-                      <p className="text-sm text-zinc-600 dark:text-zinc-300">
-                        {bidDraft.bids.includes(null)
-                          ? "Completa las pedidas de todos los jugadores."
-                          : `La suma debe ser distinta de ${bidDraft.cards}.`}
+                    ))}
+                    {Boolean(error) && (
+                      <p role="alert" className="text-sm text-rose-300">
+                        {error}
                       </p>
-                      {biddingOrder(
-                        bidDraft.dealerIndex,
-                        game.players.length
-                      ).map((index) => (
-                        <div
-                          key={game.players[index].id}
-                          className="flex items-center justify-between gap-2"
-                        >
-                          <span className="min-w-0 break-words font-medium">
-                            {game.players[index].name}
-                          </span>
-                          <NumberStepper
-                            label={`${game.players[index].name}: bazas pedidas`}
-                            value={bidDraft.bids[index]}
-                            min={0}
-                            max={bidDraft.cards}
-                            onChange={(value) => {
-                              setBidDraft({
-                                ...bidDraft,
-                                bids: bidDraft.bids.map((bid, i) =>
-                                  i === index ? value : bid
-                                ),
-                              })
-                            }}
-                          />
-                        </div>
-                      ))}
-                      {Boolean(error) && (
-                        <p
-                          role="alert"
-                          className="text-sm text-rose-600 dark:text-rose-300"
-                        >
-                          {error}
-                        </p>
-                      )}
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          className={secondary}
-                          onClick={() => bidDialog.current?.close()}
-                        >
-                          Cancelar
-                        </button>
-                        <button
-                          type="button"
-                          className={primary}
-                          disabled={!canSaveBids}
-                          onClick={() => void saveBids()}
-                        >
-                          Guardar pedidas
-                        </button>
-                      </div>
-                    </fieldset>
-                  )}
-                </dialog>
-              </section>
-            </>
+                    )}
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        className={secondary}
+                        onClick={() => bidDialog.current?.close()}
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        className={primary}
+                        disabled={!canSaveBids}
+                        onClick={() => void saveBids()}
+                      >
+                        Guardar pedidas
+                      </button>
+                    </div>
+                  </fieldset>
+                )}
+              </dialog>
+            </section>
           ) : null}
           <Standings
             players={game.players}
@@ -1081,7 +1082,7 @@ export function HomeScreen() {
           <dialog
             ref={correctionDialog}
             aria-labelledby={correctionTitle}
-            className="m-auto max-h-[90dvh] w-[min(96vw,28rem)] rounded-2xl bg-white p-3 text-zinc-900 shadow-xl backdrop:bg-zinc-950/60 dark:bg-zinc-900 dark:text-white"
+            className={dialogStyle}
             onCancel={(event) => {
               if (savingCorrection) event.preventDefault()
             }}
@@ -1125,21 +1126,18 @@ export function HomeScreen() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-0.5 text-xs text-zinc-500">
+                <p className="mt-0.5 text-xs text-emerald-100/85">
                   Pedidas / conseguidas.{" "}
                   {draft.bids.includes(null) || draft.tricks.includes(null)
                     ? "Completa todos los campos."
                     : `Las pedidas deben sumar una cantidad distinta de ${draft.cards} y las conseguidas deben sumar ${draft.cards}.`}
                 </p>
                 {error ? (
-                  <p
-                    role="alert"
-                    className="text-sm text-red-600 dark:text-red-300"
-                  >
+                  <p role="alert" className="text-sm text-red-300">
                     {error}
                   </p>
                 ) : null}
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     className={primary}
@@ -1164,7 +1162,7 @@ export function HomeScreen() {
           </dialog>
           <button
             type="button"
-            className={`${secondary} self-start`}
+            className="min-h-10 self-start rounded-lg px-2 text-sm font-semibold text-red-700 dark:text-red-300"
             onClick={() => void removeGame(game)}
           >
             Eliminar partida
@@ -1179,7 +1177,7 @@ export function HomeScreen() {
                   .map((index) => game.players[index].name)
                   .join(", ")}
               </h2>
-              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-0.5 text-sm text-emerald-100/85">
                 Comparte la victoria o juega una ronda de desempate con una
                 carta.
               </p>

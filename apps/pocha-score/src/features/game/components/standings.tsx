@@ -9,7 +9,7 @@ type StandingsProps = {
 }
 
 const columns =
-  "grid grid-cols-[minmax(0,1fr)_6.5rem_3.25rem] items-center gap-2 px-2"
+  "grid grid-cols-[minmax(0,1fr)_6.5rem_2.5rem] items-center gap-2 px-2 sm:grid-cols-[minmax(0,1fr)_6.5rem_3.25rem]"
 
 export function Standings({ players, progress, message }: StandingsProps) {
   const totals = progress[progress.length - 1]

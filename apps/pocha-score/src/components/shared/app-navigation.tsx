@@ -4,7 +4,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { HomeIcon } from "@/components/ui/home-icon"
 import { SettingsIcon } from "@/components/ui/settings-icon"
-import { appConfig } from "@/config/app"
 import { navigationDestinations } from "@/config/navigation"
 
 export function AppNavigation() {
@@ -12,18 +11,16 @@ export function AppNavigation() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200 bg-white px-1.5 pt-0.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:sticky md:top-0 md:border-t-0 md:border-b md:px-1.5 md:py-1 dark:border-zinc-800 dark:bg-zinc-900"
+      className="fixed inset-x-0 bottom-0 z-30 bg-linear-to-br from-[#0c302c] to-[#101e2c] px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] shadow-sm md:sticky md:top-0 md:pb-1"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-1.5">
-        <Link
-          href="/"
-          className="hidden rounded text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 md:block"
-        >
-          {appConfig.name}
-        </Link>
-        <ul className="flex min-w-0 flex-1 items-stretch gap-0.5 md:flex-none">
-          {navigationDestinations.map((destination) => (
-            <li key={destination.id} className="min-w-0 flex-1 md:flex-none">
+      <ul className="mx-auto flex max-w-4xl gap-1">
+        {navigationDestinations.map((destination) => {
+          const active =
+            pathname === destination.href ||
+            (destination.href !== "/" &&
+              pathname.startsWith(`${destination.href}/`))
+          return (
+            <li key={destination.id} className="flex-1">
               <Link
                 href={destination.href}
                 onClick={
@@ -31,26 +28,20 @@ export function AppNavigation() {
                     ? () => window.dispatchEvent(new Event("pocha:home"))
                     : undefined
                 }
-                aria-current={
-                  pathname === destination.href ||
-                  (destination.href !== "/" &&
-                    pathname.startsWith(`${destination.href}/`))
-                    ? "page"
-                    : undefined
-                }
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:flex-row md:gap-1.5 md:text-sm ${pathname === destination.href || (destination.href !== "/" && pathname.startsWith(`${destination.href}/`)) ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
+                aria-current={active ? "page" : undefined}
+                className="flex min-h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-emerald-300 aria-[current=page]:bg-emerald-300/15 aria-[current=page]:text-emerald-300"
               >
                 {destination.id === "settings" ? (
                   <SettingsIcon />
                 ) : (
                   <HomeIcon />
                 )}
-                <span>{destination.label}</span>
+                {destination.label}
               </Link>
             </li>
-          ))}
-        </ul>
-      </div>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

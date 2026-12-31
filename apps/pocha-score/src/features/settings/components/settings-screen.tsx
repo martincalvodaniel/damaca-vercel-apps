@@ -4,7 +4,7 @@ import { ThemeSettings } from "@/features/settings/components/theme-settings"
 export function SettingsScreen() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-1.5 p-1.5 sm:gap-1.5 sm:p-1.5">
-      <h1 className="text-2xl font-semibold tracking-tight">Ajustes</h1>
+      <h1 className="sr-only">Ajustes</h1>
       <ThemeSettings />
       <InstallSettings />
       <section

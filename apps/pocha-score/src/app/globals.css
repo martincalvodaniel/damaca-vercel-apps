@@ -15,6 +15,7 @@
   color-scheme: light;
   --background: #fafafa;
   --foreground: #18181b;
+  --navigation-height: calc(3rem + env(safe-area-inset-bottom));
 }
 
 @theme inline {
@@ -45,12 +46,12 @@ body {
 }
 
 html {
-  scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  scroll-padding-bottom: var(--navigation-height);
 }
 
 @media (min-width: 768px) {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 3rem;
     scroll-padding-bottom: 0;
   }
 }

@@ -35,7 +35,7 @@ export function NumberStepper({
   const increment = useCallback(() => step(1), [step])
 
   const buttonClass =
-    "grid size-9 shrink-0 place-items-center rounded-lg border border-zinc-300 text-lg font-semibold leading-none hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:opacity-35 dark:border-zinc-700 dark:hover:bg-zinc-800"
+    "grid size-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-lg font-semibold leading-none hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:opacity-35"
 
   return (
     <div className="flex items-center gap-0.5">
@@ -55,7 +55,7 @@ export function NumberStepper({
         step={1}
         value={value ?? ""}
         onChange={handleChange}
-        className="min-h-9 w-10 rounded-lg border border-zinc-300 bg-transparent px-0.5 text-center text-lg font-bold tabular-nums dark:border-zinc-700"
+        className="min-h-9 w-10 rounded-lg bg-black/20 px-0.5 text-center text-lg font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-emerald-300"
       />
       <IconButton
         icon="+"
