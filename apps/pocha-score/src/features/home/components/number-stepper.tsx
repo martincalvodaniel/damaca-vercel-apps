@@ -38,7 +38,7 @@ export function NumberStepper({
     "grid size-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-lg font-semibold leading-none hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-1 disabled:opacity-35"
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center justify-self-center gap-0.5">
       <IconButton
         icon="−"
         className={buttonClass}

@@ -46,7 +46,7 @@ export function createRound(
     dealerIndex,
     bids: Array(playerCount).fill(0),
     tricks: Array(playerCount).fill(0),
-    status: "bidding",
+    status: "playing",
   }
 }
 
@@ -64,7 +64,7 @@ export function scoreRound(bid: number, tricks: number) {
 export function possibleScore(round: PochaRound, playerIndex: number) {
   const bid = round.bids[playerIndex]
   const tricks = round.tricks[playerIndex]
-  if (round.status === "bidding" || bid === null || tricks === null) return null
+  if (bid === null || tricks === null) return null
   return scoreRound(bid, tricks)
 }
 
@@ -138,6 +138,12 @@ export function validateTricks(round: PochaRound, playerCount: number) {
     return `Tricks must add up to ${round.cards}.`
   }
   return undefined
+}
+
+export function canCompleteRound(round: PochaRound, playerCount: number) {
+  return (
+    !validateBids(round, playerCount) && !validateTricks(round, playerCount)
+  )
 }
 
 export function isGameComplete(game: PochaGame) {

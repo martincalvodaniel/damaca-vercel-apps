@@ -2,27 +2,21 @@
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
-import { RoundPreview } from "@/features/game/components/round-preview"
 import { RoundTable } from "@/features/game/components/round-table"
-import {
-  playerColors,
-  scorePanel,
-} from "@/features/game/components/score-style"
+import { scorePanel } from "@/features/game/components/score-style"
 import { Standings } from "@/features/game/components/standings"
 import {
-  biddingOrder,
+  canCompleteRound,
   createRound,
   createSchedule,
   defaultMaximumByPlayers,
   isGameComplete,
   leaders,
-  possibleScore,
   scoreProgress,
-  validateBids,
-  validateTricks,
 } from "@/features/game/lib/rules"
 import { GameRow } from "@/features/home/components/game-row"
 import { NumberStepper } from "@/features/home/components/number-stepper"
+import { RoundEditor } from "@/features/home/components/round-editor"
 import {
   createGame,
   deleteGame,
@@ -55,27 +49,6 @@ const dateTimeLabel = (date: string) =>
     timeStyle: "short",
   }).format(new Date(date))
 
-function roundHint(round: PochaRound, playerCount: number) {
-  if (round.status === "bidding") {
-    if (round.bids.includes(null))
-      return "Completa las pedidas de todos los jugadores."
-    const otherBids = round.bids.reduce<number>(
-      (sum, bid, index) =>
-        index === round.dealerIndex ? sum : sum + (bid ?? 0),
-      0
-    )
-    const forbidden = round.cards - otherBids
-    const dealerHint =
-      forbidden >= 0 ? ` · Repartidor, evita el ${forbidden}` : ""
-    return `Suma distinta de ${round.cards}${dealerHint}`
-  }
-  if (validateBids(round, playerCount))
-    return "Revisa las pedidas antes de cerrar la ronda."
-  if (round.tricks.includes(null))
-    return "Completa las conseguidas de todos los jugadores."
-  return `Deben sumar ${round.cards}`
-}
-
 export function HomeScreen() {
   const [screen, setScreen] = useState<Screen>("home")
   const [games, setGames] = useState<PochaGame[]>([])
@@ -96,10 +69,6 @@ export function HomeScreen() {
   const [savingCorrection, setSavingCorrection] = useState(false)
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
   const [draft, setDraft] = useState<PochaRound | null>(null)
-  const bidTitle = useId()
-  const bidDialog = useRef<HTMLDialogElement>(null)
-  const [bidDraft, setBidDraft] = useState<PochaRound | null>(null)
-  const [savingBids, setSavingBids] = useState(false)
   const [names, setNames] = useState([
     "Jugador 1",
     "Jugador 2",
@@ -216,51 +185,21 @@ export function HomeScreen() {
     game && currentRoundIndex >= 0 ? game.rounds[currentRoundIndex] : null
   const playerCount = game?.players.length ?? 0
   const canAdvance =
-    currentRound !== null &&
-    !validateBids(currentRound, playerCount) &&
-    (currentRound.status === "bidding" ||
-      !validateTricks(currentRound, playerCount))
-  const canSaveBids =
-    bidDraft !== null && !savingBids && !validateBids(bidDraft, playerCount)
+    currentRound !== null && canCompleteRound(currentRound, playerCount)
   const canSaveCorrection =
-    !savingCorrection &&
-    draft !== null &&
-    !validateBids(draft, playerCount) &&
-    !validateTricks(draft, playerCount)
+    !savingCorrection && draft !== null && canCompleteRound(draft, playerCount)
   const progress = game ? scoreProgress(game) : []
   const totals = progress[progress.length - 1] ?? []
   const leadersList = game ? leaders(game) : []
   const activeGames = games.filter((item) => item.status === "active")
   const finishedGames = games.filter((item) => item.status === "finished")
 
-  function updateRound(
-    index: number,
-    change: (round: PochaRound) => PochaRound
-  ) {
+  function updateRound(round: PochaRound) {
     const current = gameRef.current
-    if (!current) return
-    const next = {
-      ...current,
-      rounds: current.rounds.map((round, itemIndex) =>
-        itemIndex === index ? change(round) : round
-      ),
-    }
-    persist(next)
-  }
-
-  async function saveBids() {
-    if (!game || !bidDraft || !canSaveBids) return
-    setSavingBids(true)
-    const next = {
-      ...game,
-      rounds: game.rounds.map((round) =>
-        round.id === bidDraft.id ? { ...round, bids: bidDraft.bids } : round
-      ),
-    }
-    await persist(next, "Pedidas actualizadas", () =>
-      bidDialog.current?.close()
-    )
-    setSavingBids(false)
+    if (!current || current.rounds[currentRoundIndex]?.id !== round.id) return
+    const rounds = [...current.rounds]
+    rounds[currentRoundIndex] = { ...round, status: "playing" }
+    persist({ ...current, rounds })
   }
 
   async function submitConfiguration(event: React.FormEvent<HTMLFormElement>) {
@@ -321,13 +260,6 @@ export function HomeScreen() {
   async function advanceRound() {
     if (!game || !currentRound || !canAdvance) return
     setError("")
-    if (currentRound.status === "bidding") {
-      updateRound(currentRoundIndex, (round) => ({
-        ...round,
-        status: "playing",
-      }))
-      return
-    }
     const next: PochaGame = {
       ...game,
       rounds: game.rounds.map((round, index) =>
@@ -373,25 +305,6 @@ export function HomeScreen() {
       },
       "Ronda de desempate añadida"
     )
-  }
-
-  function changeEntry(
-    playerIndex: number,
-    field: "bids" | "tricks",
-    raw: string
-  ) {
-    if (!currentRound) return
-    const value = raw === "" ? null : Number(raw)
-    if (
-      value !== null &&
-      (!Number.isInteger(value) || value < 0 || value > currentRound.cards)
-    )
-      return
-    updateRound(currentRoundIndex, (round) => {
-      const values = [...round[field]]
-      values[playerIndex] = value
-      return { ...round, [field]: values }
-    })
   }
 
   function editRound(index: number) {
@@ -883,182 +796,19 @@ export function HomeScreen() {
                     Reparte {game.players[currentRound.dealerIndex].name}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center justify-between gap-1">
-                  <h2 className="text-sm font-semibold">
-                    {currentRound.status === "bidding"
-                      ? "Bazas pedidas"
-                      : "Bazas conseguidas"}
-                    <span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 tabular-nums text-emerald-100">
-                      {(currentRound.status === "bidding"
-                        ? currentRound.bids
-                        : currentRound.tricks
-                      ).reduce<number>((sum, value) => sum + (value ?? 0), 0)}
-                      /{currentRound.cards}
-                    </span>
-                  </h2>
-                  {currentRound.status === "playing" && (
-                    <button
-                      type="button"
-                      className={`${secondary} shrink-0 text-xs sm:text-sm`}
-                      onClick={() => {
-                        setBidDraft(currentRound)
-                        bidDialog.current?.showModal()
-                      }}
-                    >
-                      Editar pedidas
-                    </button>
-                  )}
-                </div>
-                <p className="mb-1 text-xs text-emerald-100/85">
-                  {roundHint(currentRound, playerCount)}
-                  {currentRound.status === "playing" &&
-                    " · Puntos provisionales"}
-                </p>
-                <div className="flex flex-col gap-0.5">
-                  {biddingOrder(
-                    currentRound.dealerIndex,
-                    game.players.length
-                  ).map((playerIndex) => {
-                    const player = game.players[playerIndex]
-                    const score = possibleScore(currentRound, playerIndex)
-                    const values =
-                      currentRound.status === "bidding"
-                        ? currentRound.bids
-                        : currentRound.tricks
-                    return (
-                      <div
-                        key={player.id}
-                        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 rounded-lg bg-white/5 px-1.5 py-0.5"
-                      >
-                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-sm font-medium leading-4">
-                          <span className="min-w-0 break-words">
-                            <span
-                              className="mr-1 inline-block size-2 rounded-full"
-                              style={{
-                                backgroundColor: playerColors[playerIndex],
-                              }}
-                            />
-                            {player.name}
-                          </span>
-                          {currentRound.status === "playing" && (
-                            <span className="whitespace-nowrap text-xs text-emerald-100/85">
-                              Pidió {currentRound.bids[playerIndex] ?? "—"}
-                              <span
-                                className={`ml-1 font-semibold tabular-nums ${score !== null && score < 0 ? "text-red-300" : "text-emerald-300"}`}
-                              >
-                                {score !== null && score > 0 ? "+" : ""}
-                                {score ?? "—"} pts
-                              </span>
-                            </span>
-                          )}
-                          {currentRound.status === "bidding" &&
-                            playerIndex ===
-                              (currentRound.dealerIndex + 1) % playerCount && (
-                              <span className="text-xs text-emerald-100/85">
-                                primero
-                              </span>
-                            )}
-                        </span>
-                        <NumberStepper
-                          label={`${player.name}: ${currentRound.status === "bidding" ? "bazas pedidas" : "bazas conseguidas"}`}
-                          value={values[playerIndex]}
-                          min={0}
-                          max={currentRound.cards}
-                          onChange={(value) =>
-                            changeEntry(
-                              playerIndex,
-                              currentRound.status === "bidding"
-                                ? "bids"
-                                : "tricks",
-                              value === null ? "" : String(value)
-                            )
-                          }
-                        />
-                      </div>
-                    )
-                  })}
-                </div>
+                <RoundEditor
+                  round={currentRound}
+                  players={game.players}
+                  onChange={updateRound}
+                />
                 <button
                   type="button"
                   className={`${primary} mt-1 w-full`}
                   disabled={!canAdvance}
                   onClick={() => void advanceRound()}
                 >
-                  {currentRound.status === "bidding"
-                    ? "Guardar pedidas"
-                    : "Cerrar ronda"}
+                  Cerrar ronda
                 </button>
-                <dialog
-                  ref={bidDialog}
-                  aria-labelledby={bidTitle}
-                  className={dialogStyle}
-                  onClose={() => setBidDraft(null)}
-                  onCancel={(event) => {
-                    if (savingBids) event.preventDefault()
-                  }}
-                >
-                  <h2 id={bidTitle} className="font-semibold">
-                    Pedidas · Ronda {currentRoundIndex + 1}
-                  </h2>
-                  {bidDraft !== null && (
-                    <fieldset disabled={savingBids} className="grid gap-1">
-                      <p className="text-sm text-emerald-100/85">
-                        {bidDraft.bids.includes(null)
-                          ? "Completa las pedidas de todos los jugadores."
-                          : `La suma debe ser distinta de ${bidDraft.cards}.`}
-                      </p>
-                      {biddingOrder(
-                        bidDraft.dealerIndex,
-                        game.players.length
-                      ).map((index) => (
-                        <div
-                          key={game.players[index].id}
-                          className="flex items-center justify-between gap-2"
-                        >
-                          <span className="min-w-0 break-words font-medium">
-                            {game.players[index].name}
-                          </span>
-                          <NumberStepper
-                            label={`${game.players[index].name}: bazas pedidas`}
-                            value={bidDraft.bids[index]}
-                            min={0}
-                            max={bidDraft.cards}
-                            onChange={(value) => {
-                              setBidDraft({
-                                ...bidDraft,
-                                bids: bidDraft.bids.map((bid, i) =>
-                                  i === index ? value : bid
-                                ),
-                              })
-                            }}
-                          />
-                        </div>
-                      ))}
-                      {Boolean(error) && (
-                        <p role="alert" className="text-sm text-rose-300">
-                          {error}
-                        </p>
-                      )}
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          className={secondary}
-                          onClick={() => bidDialog.current?.close()}
-                        >
-                          Cancelar
-                        </button>
-                        <button
-                          type="button"
-                          className={primary}
-                          disabled={!canSaveBids}
-                          onClick={() => void saveBids()}
-                        >
-                          Guardar pedidas
-                        </button>
-                      </div>
-                    </fieldset>
-                  )}
-                </dialog>
               </section>
             ) : null}
             <div className="grid min-w-0 gap-1">
@@ -1089,49 +839,11 @@ export function HomeScreen() {
                   Corregir ronda {editingIndex + 1} · {draft.cards}{" "}
                   {draft.cards === 1 ? "baza" : "bazas"}
                 </h2>
-                <RoundPreview round={draft} playerCount={playerCount} />
-                <div className="grid gap-1">
-                  {game.players.map((player, index) => {
-                    const score = possibleScore(draft, index)
-                    const hit = score !== null && score > 0
-                    return (
-                      <div
-                        key={player.id}
-                        className="grid grid-cols-[auto_auto] items-center justify-between gap-1 rounded-lg bg-white/5 px-1.5 py-1 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
-                      >
-                        <div className="col-span-2 flex min-w-0 items-center justify-between gap-1 sm:col-span-1 sm:flex-col sm:items-start sm:gap-0">
-                          <span className="min-w-0 break-words text-sm font-medium">
-                            {player.name}
-                          </span>
-                          <span
-                            className={`shrink-0 text-xs font-semibold tabular-nums ${score === null ? "text-zinc-300" : hit ? "text-emerald-300" : "text-red-300"}`}
-                          >
-                            {score === null
-                              ? "Pendiente"
-                              : `${hit ? "Acierto +" : "Fallo "}${score} pts`}
-                          </span>
-                        </div>
-                        {(["bids", "tricks"] as const).map((field) => (
-                          <NumberStepper
-                            key={field}
-                            label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
-                            value={draft[field][index]}
-                            min={0}
-                            max={draft.cards}
-                            onChange={(value) => {
-                              setDraft({
-                                ...draft,
-                                [field]: draft[field].map((item, i) =>
-                                  i === index ? value : item
-                                ),
-                              })
-                            }}
-                          />
-                        ))}
-                      </div>
-                    )
-                  })}
-                </div>
+                <RoundEditor
+                  round={draft}
+                  players={game.players}
+                  onChange={setDraft}
+                />
                 {error ? (
                   <p role="alert" className="text-sm text-red-300">
                     {error}
