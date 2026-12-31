@@ -2,6 +2,7 @@
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { RoundTable } from "@/features/game/components/round-table"
 import { ScoreChart } from "@/features/game/components/score-chart"
 import { Standings } from "@/features/game/components/standings"
 import {
@@ -12,7 +13,7 @@ import {
   gameTotals,
   isGameComplete,
   leaders,
-  roundScores,
+  possibleScore,
   scoreProgress,
   validateBids,
   validateTricks,
@@ -80,6 +81,10 @@ export function HomeScreen() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
+  const currentEntry = useRef<HTMLHeadingElement>(null)
+  const correctionDialog = useRef<HTMLDialogElement>(null)
+  const correctionTitle = useId()
+  const [savingCorrection, setSavingCorrection] = useState(false)
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
   const [draft, setDraft] = useState<PochaRound | null>(null)
   const bidTitle = useId()
@@ -206,6 +211,7 @@ export function HomeScreen() {
   const canSaveBids =
     bidDraft !== null && !savingBids && !validateBids(bidDraft, playerCount)
   const canSaveCorrection =
+    !savingCorrection &&
     draft !== null &&
     !validateBids(draft, playerCount) &&
     !validateTricks(draft, playerCount)
@@ -375,6 +381,19 @@ export function HomeScreen() {
     })
   }
 
+  function editRound(index: number) {
+    if (!game) return
+    const round = game.rounds[index]
+    if (round.status !== "complete") {
+      currentEntry.current?.focus()
+      return
+    }
+    setEditingIndex(index)
+    setDraft(round)
+    setError("")
+    correctionDialog.current?.showModal()
+  }
+
   async function saveCorrection() {
     if (!game || editingIndex === null || !draft || !canSaveCorrection) return
     const next: PochaGame = {
@@ -387,9 +406,11 @@ export function HomeScreen() {
     }
     if (isGameComplete(next) && leaders(next).length === 1)
       next.status = "finished"
-    await persist(next, "Corrección guardada")
-    setEditingIndex(null)
-    setDraft(null)
+    setSavingCorrection(true)
+    await persist(next, "Corrección guardada", () =>
+      correctionDialog.current?.close()
+    )
+    setSavingCorrection(false)
   }
 
   async function removeGame(target: PochaGame) {
@@ -863,7 +884,11 @@ export function HomeScreen() {
               <section className={panel}>
                 <div className="flex items-start justify-between gap-1.5">
                   <div>
-                    <h2 className="text-lg font-semibold">
+                    <h2
+                      ref={currentEntry}
+                      tabIndex={-1}
+                      className="text-lg font-semibold"
+                    >
                       {currentRound.status === "bidding"
                         ? "Bazas pedidas"
                         : "Bazas conseguidas"}
@@ -884,16 +909,21 @@ export function HomeScreen() {
                   </span>
                 </div>
                 {currentRound.status === "playing" && (
-                  <button
-                    type="button"
-                    className={`${secondary} my-1 text-sm text-emerald-700 dark:text-emerald-300`}
-                    onClick={() => {
-                      setBidDraft(currentRound)
-                      bidDialog.current?.showModal()
-                    }}
-                  >
-                    Editar pedidas
-                  </button>
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      className={`${secondary} my-1 text-sm text-emerald-700 dark:text-emerald-300`}
+                      onClick={() => {
+                        setBidDraft(currentRound)
+                        bidDialog.current?.showModal()
+                      }}
+                    >
+                      Editar pedidas
+                    </button>
+                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                      Puntos provisionales
+                    </span>
+                  </div>
                 )}
                 <div className="mt-0.5 flex flex-col gap-1.5">
                   {biddingOrder(
@@ -901,6 +931,7 @@ export function HomeScreen() {
                     game.players.length
                   ).map((playerIndex) => {
                     const player = game.players[playerIndex]
+                    const score = possibleScore(currentRound, playerIndex)
                     const values =
                       currentRound.status === "bidding"
                         ? currentRound.bids
@@ -915,6 +946,12 @@ export function HomeScreen() {
                           {currentRound.status === "playing" && (
                             <span className="block text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                               Pidió {currentRound.bids[playerIndex] ?? "—"}
+                              <span
+                                className={`ml-2 tabular-nums ${score !== null && score < 0 ? "text-red-700 dark:text-red-300" : ""}`}
+                              >
+                                {score !== null && score > 0 ? "+" : ""}
+                                {score ?? "—"} pts
+                              </span>
                             </span>
                           )}
                           {playerIndex === currentRound.dealerIndex &&
@@ -1040,136 +1077,91 @@ export function HomeScreen() {
             players={game.players}
             progress={progress}
           />
-          <section className={panel}>
-            <h2 className="text-lg font-semibold">Rondas anotadas</h2>
-            <div className="mt-0.5 overflow-x-auto">
-              <table className="w-full min-w-[36rem] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                    <th className="py-1 pr-1">#</th>
-                    {game.players.map((player) => (
-                      <th key={player.id} className="px-1.5 py-1">
-                        {player.name}
-                      </th>
-                    ))}
-                    <th className="py-1 pl-1">Editar</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {game.rounds.map((round, index) => (
-                    <tr
-                      key={round.id}
-                      className="border-b border-zinc-100 dark:border-zinc-800"
+          <RoundTable game={game} onEdit={editRound} />
+          <dialog
+            ref={correctionDialog}
+            aria-labelledby={correctionTitle}
+            className="m-auto max-h-[90dvh] w-[min(96vw,28rem)] rounded-2xl bg-white p-3 text-zinc-900 shadow-xl backdrop:bg-zinc-950/60 dark:bg-zinc-900 dark:text-white"
+            onCancel={(event) => {
+              if (savingCorrection) event.preventDefault()
+            }}
+            onClose={() => {
+              setEditingIndex(null)
+              setDraft(null)
+            }}
+          >
+            {editingIndex !== null && draft ? (
+              <fieldset disabled={savingCorrection} className="grid gap-2">
+                <h2 id={correctionTitle} className="text-lg font-semibold">
+                  Corregir ronda {editingIndex + 1} · {draft.cards}{" "}
+                  {draft.cards === 1 ? "baza" : "bazas"}
+                </h2>
+                <div className="grid gap-1.5">
+                  {game.players.map((player, index) => (
+                    <div
+                      key={player.id}
+                      className="grid grid-cols-[auto_auto] items-center justify-between gap-1 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
                     >
-                      <th className="py-1 pr-1 font-medium">
-                        {index + 1} · {round.cards}
-                      </th>
-                      {game.players.map((player, playerIndex) => {
-                        const score = roundScores(round, game.players.length)[
-                          playerIndex
-                        ]
-                        return (
-                          <td
-                            key={player.id}
-                            className="px-1.5 py-1 tabular-nums"
-                          >
-                            {round.status === "complete"
-                              ? round.bids[playerIndex] +
-                                " / " +
-                                round.tricks[playerIndex] +
-                                " · " +
-                                (score > 0 ? "+" : "") +
-                                score
-                              : round.status === "playing"
-                                ? `Pidió ${round.bids[playerIndex] ?? "—"}`
-                                : "En curso"}
-                          </td>
-                        )
-                      })}
-                      <td className="py-1 pl-1">
-                        {round.status === "complete" ? (
-                          <button
-                            type="button"
-                            className="underline"
-                            onClick={() => {
-                              setEditingIndex(index)
-                              setDraft(structuredClone(round))
-                              setError("")
-                            }}
-                          >
-                            Editar
-                          </button>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                    </tr>
+                      <span className="col-span-2 break-words text-sm font-medium sm:col-span-1">
+                        {player.name}
+                      </span>
+                      {(["bids", "tricks"] as const).map((field) => (
+                        <NumberStepper
+                          key={field}
+                          label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
+                          value={draft[field][index]}
+                          min={0}
+                          max={draft.cards}
+                          onChange={(value) => {
+                            setDraft({
+                              ...draft,
+                              [field]: draft[field].map((item, i) =>
+                                i === index ? value : item
+                              ),
+                            })
+                          }}
+                        />
+                      ))}
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-          {editingIndex !== null && draft ? (
-            <section className={`${panel} border-amber-400`}>
-              <h2 className="text-lg font-semibold">
-                Corregir ronda {editingIndex + 1}
-              </h2>
-              <div className="mt-0.5 grid gap-1.5 sm:grid-cols-2">
-                {game.players.map((player, index) => (
-                  <div
-                    key={player.id}
-                    className="grid grid-cols-[minmax(3.5rem,1fr)_auto_auto] items-center gap-0.5"
+                </div>
+                <p className="mt-0.5 text-xs text-zinc-500">
+                  Pedidas / conseguidas.{" "}
+                  {draft.bids.includes(null) || draft.tricks.includes(null)
+                    ? "Completa todos los campos."
+                    : `Las pedidas deben sumar una cantidad distinta de ${draft.cards} y las conseguidas deben sumar ${draft.cards}.`}
+                </p>
+                {error ? (
+                  <p
+                    role="alert"
+                    className="text-sm text-red-600 dark:text-red-300"
                   >
-                    <span className="text-sm font-medium">{player.name}</span>
-                    {(["bids", "tricks"] as const).map((field) => (
-                      <NumberStepper
-                        key={field}
-                        label={`${player.name}${field === "bids" ? ": pedidas" : ": conseguidas"}`}
-                        value={draft[field][index]}
-                        min={0}
-                        max={draft.cards}
-                        onChange={(value) => {
-                          setDraft({
-                            ...draft,
-                            [field]: draft[field].map((item, i) =>
-                              i === index ? value : item
-                            ),
-                          })
-                        }}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <p className="mt-0.5 text-xs text-zinc-500">
-                Pedidas / conseguidas.{" "}
-                {draft.bids.includes(null) || draft.tricks.includes(null)
-                  ? "Completa todos los campos."
-                  : `Las pedidas deben sumar una cantidad distinta de ${draft.cards} y las conseguidas deben sumar ${draft.cards}.`}
-              </p>
-              <div className="mt-0.5 flex gap-1.5">
-                <button
-                  type="button"
-                  className={primary}
-                  disabled={!canSaveCorrection}
-                  onClick={() => void saveCorrection()}
-                >
-                  Guardar corrección
-                </button>
-                <button
-                  type="button"
-                  className={secondary}
-                  onClick={() => {
-                    setEditingIndex(null)
-                    setDraft(null)
-                    setError("")
-                  }}
-                >
-                  Cancelar
-                </button>
-              </div>
-            </section>
-          ) : null}
+                    {error}
+                  </p>
+                ) : null}
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    className={primary}
+                    disabled={!canSaveCorrection}
+                    onClick={() => void saveCorrection()}
+                  >
+                    Guardar corrección
+                  </button>
+                  <button
+                    type="button"
+                    className={secondary}
+                    onClick={() => {
+                      correctionDialog.current?.close()
+                      setError("")
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </fieldset>
+            ) : null}
+          </dialog>
           <button
             type="button"
             className={`${secondary} self-start`}

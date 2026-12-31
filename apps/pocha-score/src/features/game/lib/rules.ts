@@ -61,13 +61,16 @@ export function scoreRound(bid: number, tricks: number) {
   return bid === tricks ? 10 + 5 * tricks : -5 * Math.abs(bid - tricks)
 }
 
+export function possibleScore(round: PochaRound, playerIndex: number) {
+  const bid = round.bids[playerIndex]
+  const tricks = round.tricks[playerIndex]
+  if (round.status === "bidding" || bid === null || tricks === null) return null
+  return scoreRound(bid, tricks)
+}
+
 export function roundScores(round: PochaRound, playerCount: number) {
   return Array.from({ length: playerCount }, (_, index) => {
-    const bid = round.bids[index]
-    const tricks = round.tricks[index]
-    return round.status === "complete" && bid !== null && tricks !== null
-      ? scoreRound(bid, tricks)
-      : 0
+    return round.status === "complete" ? (possibleScore(round, index) ?? 0) : 0
   })
 }
 

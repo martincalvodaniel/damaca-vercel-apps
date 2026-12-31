@@ -6,6 +6,7 @@ import {
   currentStreak,
   gameTotals,
   leaders,
+  possibleScore,
   scoreProgress,
   scoreRound,
   validateBids,
@@ -40,6 +41,21 @@ it("scores exact bids and misses on either side", () => {
   expect(scoreRound(3, 3)).toBe(25)
   expect(scoreRound(1, 3)).toBe(-10)
   expect(scoreRound(4, 2)).toBe(-10)
+})
+
+it("previews points while entering tricks without changing the standings", () => {
+  const round = createRound(3, 0, 3)
+  round.bids = [2, 0, 0]
+  expect(possibleScore(round, 0)).toBeNull()
+  round.status = "playing"
+  expect(possibleScore(round, 0)).toBe(-10)
+  round.tricks[0] = 2
+  expect(possibleScore(round, 0)).toBe(20)
+  round.tricks[0] = null
+  expect(possibleScore(round, 0)).toBeNull()
+  round.tricks[0] = 2
+  round.bids[0] = 1
+  expect(possibleScore(round, 0)).toBe(-5)
 })
 
 it("orders bids after the dealer and makes the dealer last", () => {
@@ -109,6 +125,7 @@ it("recalculates cumulative scores and reports every tied leader", () => {
   expect(leaders(game)).toEqual([1, 2])
   const second = { ...round, tricks: [0, 1, 0] }
   const playing = { ...createRound(1, 1, 3), status: "playing" as const }
+  expect(possibleScore(playing, 0)).toBe(10)
   const ongoing = {
     ...game,
     status: "active" as const,
