@@ -10,7 +10,7 @@ type StandingsProps = {
 }
 
 const columns =
-  "grid grid-cols-[minmax(0,1fr)_6.5rem_2.5rem] items-center gap-1 px-1.5 sm:grid-cols-[minmax(0,1fr)_6.5rem_3.25rem]"
+  "grid grid-cols-[minmax(0,1fr)_2.5rem_3.25rem_2.5rem] items-center gap-1 px-1.5 sm:grid-cols-[minmax(0,1fr)_3.25rem_4rem_3.25rem]"
 
 export function Standings({ players, progress, message }: StandingsProps) {
   const totals = progress[progress.length - 1]
@@ -36,11 +36,15 @@ export function Standings({ players, progress, message }: StandingsProps) {
           </span>
         </div>
         <span className="text-center">Racha</span>
+        <span className="text-right">
+          Puntos<span className="sr-only"> de la racha</span>
+        </span>
         <span className="text-right">Total</span>
       </div>
       <ol className="grid gap-0.5 tabular-nums">
         {ranking.map(({ player, score, color, streak }, index) => {
           const positive = streak.points > 0
+          const streakColor = positive ? "text-emerald-300" : "text-red-300"
           const signedPoints = positive
             ? `+${streak.points}`
             : String(streak.points)
@@ -60,20 +64,27 @@ export function Standings({ players, progress, message }: StandingsProps) {
                 </span>
               </div>
               {streak.rounds > 0 ? (
-                <span
-                  className={`justify-self-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-sm font-semibold ${positive ? "bg-emerald-400/10 text-emerald-300" : "bg-red-400/10 text-red-300"}`}
-                >
+                <>
                   <span className="sr-only">
                     Racha de {streak.rounds}{" "}
                     {streak.rounds === 1 ? "ronda" : "rondas"}, {signedPoints}{" "}
                     puntos
                   </span>
-                  <span aria-hidden="true">
-                    {positive ? "↗" : "↘"} {streak.rounds} · {signedPoints}
+                  <span
+                    aria-hidden="true"
+                    className={`text-center text-sm font-semibold ${streakColor}`}
+                  >
+                    {streak.rounds}
                   </span>
-                </span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-right text-sm font-semibold ${streakColor}`}
+                  >
+                    {signedPoints}
+                  </span>
+                </>
               ) : (
-                <span className="text-center text-zinc-400">—</span>
+                <span className="col-span-2 text-center text-zinc-400">—</span>
               )}
               <strong className="text-right text-base" style={{ color }}>
                 {score}
