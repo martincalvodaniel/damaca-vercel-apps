@@ -47,6 +47,27 @@ const dateTimeLabel = (date: string) =>
     timeStyle: "short",
   }).format(new Date(date))
 
+function roundHint(round: PochaRound, playerCount: number) {
+  if (round.status === "bidding") {
+    if (round.bids.includes(null))
+      return "Completa las pedidas de todos los jugadores."
+    const otherBids = round.bids.reduce<number>(
+      (sum, bid, index) =>
+        index === round.dealerIndex ? sum : sum + (bid ?? 0),
+      0
+    )
+    const forbidden = round.cards - otherBids
+    const dealerHint =
+      forbidden >= 0 ? ` El repartidor no puede pedir ${forbidden}.` : ""
+    return `Las pedidas deben sumar una cantidad distinta de ${round.cards}.${dealerHint}`
+  }
+  if (validateBids(round, playerCount))
+    return "Revisa las pedidas antes de cerrar la ronda."
+  if (round.tricks.includes(null))
+    return "Completa las conseguidas de todos los jugadores."
+  return `Las conseguidas deben sumar ${round.cards}.`
+}
+
 export function HomeScreen() {
   const [screen, setScreen] = useState<Screen>("home")
   const [games, setGames] = useState<PochaGame[]>([])
@@ -63,7 +84,6 @@ export function HomeScreen() {
   const bidTitle = useId()
   const bidDialog = useRef<HTMLDialogElement>(null)
   const [bidDraft, setBidDraft] = useState<PochaRound | null>(null)
-  const [bidError, setBidError] = useState("")
   const [savingBids, setSavingBids] = useState(false)
   const [names, setNames] = useState([
     "Jugador 1",
@@ -176,15 +196,18 @@ export function HomeScreen() {
     game?.rounds.findIndex((round) => round.status !== "complete") ?? -1
   const currentRound =
     game && currentRoundIndex >= 0 ? game.rounds[currentRoundIndex] : null
-  const bidTotalBeforeDealer =
-    currentRound?.bids.reduce<number>(
-      (sum, bid, index) =>
-        sum + (index === currentRound.dealerIndex ? 0 : (bid ?? 0)),
-      0
-    ) ?? 0
-  const dealerForbiddenBid = currentRound
-    ? currentRound.cards - bidTotalBeforeDealer
-    : null
+  const playerCount = game?.players.length ?? 0
+  const canAdvance =
+    currentRound !== null &&
+    !validateBids(currentRound, playerCount) &&
+    (currentRound.status === "bidding" ||
+      !validateTricks(currentRound, playerCount))
+  const canSaveBids =
+    bidDraft !== null && !savingBids && !validateBids(bidDraft, playerCount)
+  const canSaveCorrection =
+    draft !== null &&
+    !validateBids(draft, playerCount) &&
+    !validateTricks(draft, playerCount)
   const progress = game ? scoreProgress(game) : []
   const totals = progress[progress.length - 1] ?? []
   const leadersList = game ? leaders(game) : []
@@ -207,15 +230,8 @@ export function HomeScreen() {
   }
 
   async function saveBids() {
-    if (!game || !bidDraft || savingBids) return
-    if (validateBids(bidDraft, game.players.length)) {
-      setBidError(
-        `Completa todas las pedidas. La suma debe ser distinta de ${bidDraft.cards}.`
-      )
-      return
-    }
+    if (!game || !bidDraft || !canSaveBids) return
     setSavingBids(true)
-    setBidError("")
     const next = {
       ...game,
       rounds: game.rounds.map((round) =>
@@ -283,19 +299,7 @@ export function HomeScreen() {
   }
 
   async function advanceRound() {
-    if (!game || !currentRound) return
-    const issue =
-      currentRound.status === "bidding"
-        ? validateBids(currentRound, game.players.length)
-        : validateTricks(currentRound, game.players.length)
-    if (issue) {
-      setError(
-        issue.includes("bids") || issue.includes("bid")
-          ? "Completa las pedidas. No pueden sumar las bazas disponibles."
-          : `Las bazas conseguidas deben sumar ${currentRound.cards}.`
-      )
-      return
-    }
+    if (!game || !currentRound || !canAdvance) return
     setError("")
     if (currentRound.status === "bidding") {
       updateRound(currentRoundIndex, (round) => ({
@@ -371,16 +375,7 @@ export function HomeScreen() {
   }
 
   async function saveCorrection() {
-    if (!game || editingIndex === null || !draft) return
-    const issue =
-      validateBids(draft, game.players.length) ??
-      validateTricks(draft, game.players.length)
-    if (issue)
-      return setError(
-        "Revisa las pedidas y las conseguidas; estas últimas deben sumar " +
-          draft.cards +
-          "."
-      )
+    if (!game || editingIndex === null || !draft || !canSaveCorrection) return
     const next: PochaGame = {
       ...game,
       rounds: game.rounds.map((round, index) =>
@@ -873,9 +868,7 @@ export function HomeScreen() {
                         : "Bazas conseguidas"}
                     </h2>
                     <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                      {currentRound.status === "bidding"
-                        ? `La suma de las pedidas no puede coincidir con las bazas de la ronda.${dealerForbiddenBid !== null && dealerForbiddenBid >= 0 && dealerForbiddenBid <= currentRound.cards ? ` El repartidor no puede pedir ${dealerForbiddenBid}.` : ""}`
-                        : `Las conseguidas deben sumar ${currentRound.cards}.`}
+                      {roundHint(currentRound, playerCount)}
                     </p>
                   </div>
                   <span className="rounded-full bg-zinc-100 px-1.5 py-1 text-sm font-semibold dark:bg-zinc-800">
@@ -895,7 +888,6 @@ export function HomeScreen() {
                     className={`${secondary} my-1 text-sm text-emerald-700 dark:text-emerald-300`}
                     onClick={() => {
                       setBidDraft(currentRound)
-                      setBidError("")
                       bidDialog.current?.showModal()
                     }}
                   >
@@ -953,6 +945,7 @@ export function HomeScreen() {
                 <button
                   type="button"
                   className={`${primary} mt-0.5 w-full sm:w-auto`}
+                  disabled={!canAdvance}
                   onClick={() => void advanceRound()}
                 >
                   {currentRound.status === "bidding"
@@ -974,7 +967,9 @@ export function HomeScreen() {
                   {bidDraft !== null && (
                     <fieldset disabled={savingBids} className="grid gap-2">
                       <p className="text-sm text-zinc-600 dark:text-zinc-300">
-                        La suma debe ser distinta de {bidDraft.cards}.
+                        {bidDraft.bids.includes(null)
+                          ? "Completa las pedidas de todos los jugadores."
+                          : `La suma debe ser distinta de ${bidDraft.cards}.`}
                       </p>
                       {biddingOrder(
                         bidDraft.dealerIndex,
@@ -993,7 +988,6 @@ export function HomeScreen() {
                             min={0}
                             max={bidDraft.cards}
                             onChange={(value) => {
-                              setBidError("")
                               setBidDraft({
                                 ...bidDraft,
                                 bids: bidDraft.bids.map((bid, i) =>
@@ -1004,12 +998,12 @@ export function HomeScreen() {
                           />
                         </div>
                       ))}
-                      {Boolean(bidError || error) && (
+                      {Boolean(error) && (
                         <p
                           role="alert"
                           className="text-sm text-rose-600 dark:text-rose-300"
                         >
-                          {bidError || error}
+                          {error}
                         </p>
                       )}
                       <div className="flex justify-end gap-2">
@@ -1023,6 +1017,7 @@ export function HomeScreen() {
                         <button
                           type="button"
                           className={primary}
+                          disabled={!canSaveBids}
                           onClick={() => void saveBids()}
                         >
                           Guardar pedidas
@@ -1165,12 +1160,16 @@ export function HomeScreen() {
                 ))}
               </div>
               <p className="mt-0.5 text-xs text-zinc-500">
-                Los campos aparecen como pedidas / conseguidas.
+                Pedidas / conseguidas.{" "}
+                {draft.bids.includes(null) || draft.tricks.includes(null)
+                  ? "Completa todos los campos."
+                  : `Las pedidas deben sumar una cantidad distinta de ${draft.cards} y las conseguidas deben sumar ${draft.cards}.`}
               </p>
               <div className="mt-0.5 flex gap-1.5">
                 <button
                   type="button"
                   className={primary}
+                  disabled={!canSaveCorrection}
                   onClick={() => void saveCorrection()}
                 >
                   Guardar corrección
