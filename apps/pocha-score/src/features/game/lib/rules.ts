@@ -71,14 +71,20 @@ export function roundScores(round: PochaRound, playerCount: number) {
   })
 }
 
+export function scoreProgress(game: PochaGame) {
+  const progress = [game.players.map(() => 0)]
+  for (const round of game.rounds) {
+    if (round.status !== "complete") continue
+    const previous = progress[progress.length - 1]
+    const scores = roundScores(round, game.players.length)
+    progress.push(scores.map((score, index) => previous[index] + score))
+  }
+  return progress
+}
+
 export function gameTotals(game: PochaGame) {
-  return Array.from({ length: game.players.length }, (_, playerIndex) =>
-    game.rounds.reduce(
-      (total, round) =>
-        total + roundScores(round, game.players.length)[playerIndex],
-      0
-    )
-  )
+  const progress = scoreProgress(game)
+  return progress[progress.length - 1]
 }
 
 export function leaders(game: PochaGame) {

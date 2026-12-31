@@ -1,7 +1,8 @@
 // biome-ignore-all lint/performance/noJsxPropsBind: These handlers update this screen directly and are not passed to memoized children.
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { ScoreChart } from "@/features/game/components/score-chart"
 import {
   biddingOrder,
   createRound,
@@ -11,6 +12,7 @@ import {
   isGameComplete,
   leaders,
   roundScores,
+  scoreProgress,
   validateBids,
   validateTricks,
 } from "@/features/game/lib/rules"
@@ -58,6 +60,11 @@ export function HomeScreen() {
   const [error, setError] = useState("")
   const [editingIndex, setEditingIndex] = useState<number | null>(null)
   const [draft, setDraft] = useState<PochaRound | null>(null)
+  const bidTitle = useId()
+  const bidDialog = useRef<HTMLDialogElement>(null)
+  const [bidDraft, setBidDraft] = useState<PochaRound | null>(null)
+  const [bidError, setBidError] = useState("")
+  const [savingBids, setSavingBids] = useState(false)
   const [names, setNames] = useState([
     "Jugador 1",
     "Jugador 2",
@@ -120,9 +127,15 @@ export function HomeScreen() {
   }, [])
 
   const persist = useCallback(
-    (candidate: PochaGame, successMessage = "Guardado") => {
-      gameRef.current = candidate
-      setGame(candidate)
+    (
+      candidate: PochaGame,
+      successMessage = "Guardado",
+      onSaved?: () => void
+    ) => {
+      if (!onSaved) {
+        gameRef.current = candidate
+        setGame(candidate)
+      }
       setMessage("Guardando…")
       setError("")
       queueRef.current = queueRef.current
@@ -133,7 +146,7 @@ export function HomeScreen() {
           revisionsRef.current[saved.id] = saved.revision
           if (gameRef.current?.id === saved.id) {
             const current = {
-              ...gameRef.current,
+              ...(onSaved ? saved : gameRef.current),
               revision: saved.revision,
               updatedAt: saved.updatedAt,
             }
@@ -144,6 +157,7 @@ export function HomeScreen() {
             items.map((item) => (item.id === saved.id ? saved : item))
           )
           setMessage(successMessage)
+          onSaved?.()
         })
         .catch((reason: unknown) => {
           setMessage("")
@@ -171,7 +185,8 @@ export function HomeScreen() {
   const dealerForbiddenBid = currentRound
     ? currentRound.cards - bidTotalBeforeDealer
     : null
-  const totals = game ? gameTotals(game) : []
+  const progress = game ? scoreProgress(game) : []
+  const totals = progress[progress.length - 1] ?? []
   const leadersList = game ? leaders(game) : []
   const activeGames = games.filter((item) => item.status === "active")
   const finishedGames = games.filter((item) => item.status === "finished")
@@ -189,6 +204,28 @@ export function HomeScreen() {
       ),
     }
     persist(next)
+  }
+
+  async function saveBids() {
+    if (!game || !bidDraft || savingBids) return
+    if (validateBids(bidDraft, game.players.length)) {
+      setBidError(
+        `Completa todas las pedidas. La suma debe ser distinta de ${bidDraft.cards}.`
+      )
+      return
+    }
+    setSavingBids(true)
+    setBidError("")
+    const next = {
+      ...game,
+      rounds: game.rounds.map((round) =>
+        round.id === bidDraft.id ? { ...round, bids: bidDraft.bids } : round
+      ),
+    }
+    await persist(next, "Pedidas actualizadas", () =>
+      bidDialog.current?.close()
+    )
+    setSavingBids(false)
   }
 
   async function submitConfiguration(event: React.FormEvent<HTMLFormElement>) {
@@ -474,7 +511,7 @@ export function HomeScreen() {
           </button>
         </div>
       ) : null}
-      {message ? (
+      {message && !game ? (
         <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
           {message}
         </p>
@@ -852,6 +889,19 @@ export function HomeScreen() {
                     / {currentRound.cards}
                   </span>
                 </div>
+                {currentRound.status === "playing" && (
+                  <button
+                    type="button"
+                    className={`${secondary} my-1 text-sm text-emerald-700 dark:text-emerald-300`}
+                    onClick={() => {
+                      setBidDraft(currentRound)
+                      setBidError("")
+                      bidDialog.current?.showModal()
+                    }}
+                  >
+                    Editar pedidas
+                  </button>
+                )}
                 <div className="mt-0.5 flex flex-col gap-1.5">
                   {biddingOrder(
                     currentRound.dealerIndex,
@@ -867,8 +917,13 @@ export function HomeScreen() {
                         key={player.id}
                         className="grid grid-cols-[1fr_auto] items-center gap-1.5 rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-800"
                       >
-                        <span className="font-medium">
+                        <span className="min-w-0 break-words font-medium">
                           {player.name}
+                          {currentRound.status === "playing" && (
+                            <span className="block text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                              Pidió {currentRound.bids[playerIndex] ?? "—"}
+                            </span>
+                          )}
                           {playerIndex === currentRound.dealerIndex &&
                           currentRound.status === "bidding" ? (
                             <span className="ml-1 text-xs text-zinc-500">
@@ -904,13 +959,85 @@ export function HomeScreen() {
                     ? "Guardar pedidas"
                     : "Cerrar ronda"}
                 </button>
+                <dialog
+                  ref={bidDialog}
+                  aria-labelledby={bidTitle}
+                  className="m-auto max-h-[90dvh] w-[min(94vw,26rem)] rounded-2xl bg-white p-3 text-zinc-900 shadow-xl backdrop:bg-zinc-950/60 dark:bg-zinc-900 dark:text-white"
+                  onClose={() => setBidDraft(null)}
+                  onCancel={(event) => {
+                    if (savingBids) event.preventDefault()
+                  }}
+                >
+                  <h2 id={bidTitle} className="text-lg font-bold">
+                    Pedidas · Ronda {currentRoundIndex + 1}
+                  </h2>
+                  {bidDraft !== null && (
+                    <fieldset disabled={savingBids} className="grid gap-2">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-300">
+                        La suma debe ser distinta de {bidDraft.cards}.
+                      </p>
+                      {biddingOrder(
+                        bidDraft.dealerIndex,
+                        game.players.length
+                      ).map((index) => (
+                        <div
+                          key={game.players[index].id}
+                          className="flex items-center justify-between gap-2"
+                        >
+                          <span className="min-w-0 break-words font-medium">
+                            {game.players[index].name}
+                          </span>
+                          <NumberStepper
+                            label={`${game.players[index].name}: bazas pedidas`}
+                            value={bidDraft.bids[index]}
+                            min={0}
+                            max={bidDraft.cards}
+                            onChange={(value) => {
+                              setBidError("")
+                              setBidDraft({
+                                ...bidDraft,
+                                bids: bidDraft.bids.map((bid, i) =>
+                                  i === index ? value : bid
+                                ),
+                              })
+                            }}
+                          />
+                        </div>
+                      ))}
+                      {Boolean(bidError || error) && (
+                        <p
+                          role="alert"
+                          className="text-sm text-rose-600 dark:text-rose-300"
+                        >
+                          {bidError || error}
+                        </p>
+                      )}
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          className={secondary}
+                          onClick={() => bidDialog.current?.close()}
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          className={primary}
+                          onClick={() => void saveBids()}
+                        >
+                          Guardar pedidas
+                        </button>
+                      </div>
+                    </fieldset>
+                  )}
+                </dialog>
               </section>
             </>
           ) : null}
           <section className={panel}>
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <h2 className="text-lg font-semibold">Clasificación</h2>
-              <span className="text-sm text-zinc-500">
+              <span role="status" className="text-sm text-zinc-500">
                 {message || "Acumulado"}
               </span>
             </div>
@@ -931,6 +1058,11 @@ export function HomeScreen() {
                 ))}
             </ol>
           </section>
+          <ScoreChart
+            key={game.id}
+            players={game.players}
+            progress={progress}
+          />
           <section className={panel}>
             <h2 className="text-lg font-semibold">Rondas anotadas</h2>
             <div className="mt-0.5 overflow-x-auto">
@@ -971,7 +1103,9 @@ export function HomeScreen() {
                                 " · " +
                                 (score > 0 ? "+" : "") +
                                 score
-                              : "En curso"}
+                              : round.status === "playing"
+                                ? `Pidió ${round.bids[playerIndex] ?? "—"}`
+                                : "En curso"}
                           </td>
                         )
                       })}

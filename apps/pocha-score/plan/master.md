@@ -12,6 +12,7 @@ Pocha Score es un marcador local, estático e instalable para partidas presencia
 - Rotar repartidor; quien pide después del repartidor abre y este pide último. Las pedidas no pueden sumar exactamente las bazas disponibles.
 - Calcular acierto como 10 + 5 por baza y fallo como -5 por baza de diferencia. Completar rondas solo cuando las bazas conseguidas suman el total disponible.
 - Guardar automáticamente rondas y borradores, reanudar, corregir cualquier ronda cerrada con recálculo posterior, consultar historial y decidir empates finales con victoria compartida o ronda extra de una carta.
+- Durante la anotación de conseguidas se muestran las pedidas de cada jugador. Se pueden corregir con las mismas reglas de validación sin perder las conseguidas. El gráfico plegable permite ampliar y consultar los puntos acumulados tras cada ronda cerrada, incluidos los desempates.
 - Exportar todas las partidas a JSON validado e importar como copias nuevas sin sobreescritura.
 - Priorizar el uso móvil con márgenes y separaciones compactos, texto legible y diseño responsive. Los campos numéricos usan controles táctiles minimalistas con decremento a la izquierda e incremento a la derecha.
 - Las pedidas y bazas conseguidas de las rondas nuevas empiezan en cero. La interfaz reduce aún más márgenes, rellenos y separaciones en todas las vistas.

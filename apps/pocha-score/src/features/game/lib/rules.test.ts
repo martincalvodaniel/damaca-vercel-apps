@@ -5,6 +5,7 @@ import {
   createSchedule,
   gameTotals,
   leaders,
+  scoreProgress,
   scoreRound,
   validateBids,
   validateTricks,
@@ -85,4 +86,19 @@ it("recalculates cumulative scores and reports every tied leader", () => {
   }
   expect(gameTotals(game)).toEqual([-5, 10, 10])
   expect(leaders(game)).toEqual([1, 2])
+  const second = { ...round, tricks: [0, 1, 0] }
+  const playing = { ...createRound(1, 1, 3), status: "playing" as const }
+  const ongoing = {
+    ...game,
+    status: "active" as const,
+    schedule: [1, 1, 1],
+    rounds: [round, second, playing],
+  }
+  expect(scoreProgress(ongoing)).toEqual([
+    [0, 0, 0],
+    [-5, 10, 10],
+    [5, 5, 20],
+  ])
+  second.bids = [1, 1, 0]
+  expect(gameTotals(ongoing)).toEqual([-10, 25, 20])
 })
